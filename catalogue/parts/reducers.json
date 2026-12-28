@@ -1,0 +1,716 @@
+{
+  "version": "2026.11.1",
+  "category": "reducer",
+  "entries": [
+    {
+      "id": "askar-103apo-06x",
+      "vendor": "Askar",
+      "model": "103APO 0.6x Full-frame Reducer",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/82.html",
+      "checked": "2026-11-16",
+      "type": "reducerFlattener",
+      "factor": 0.6,
+      "backfocusMm": 55,
+      "imageCircleMm": 44,
+      "fits": [
+        "askar-103apo"
+      ]
+    },
+    {
+      "id": "askar-103apo-08x",
+      "vendor": "Askar",
+      "model": "103APO 0.8x Full-frame Reducer",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/81.html",
+      "checked": "2026-11-16",
+      "type": "reducerFlattener",
+      "factor": 0.8,
+      "backfocusMm": 55,
+      "imageCircleMm": 44,
+      "fits": [
+        "askar-103apo"
+      ]
+    },
+    {
+      "id": "askar-103apo-flattener",
+      "vendor": "Askar",
+      "model": "103APO 1x Full-frame Flattener",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/80.html",
+      "checked": "2026-11-16",
+      "type": "flattener",
+      "factor": 1,
+      "backfocusMm": 55,
+      "imageCircleMm": 44,
+      "fits": [
+        "askar-103apo"
+      ]
+    },
+    {
+      "id": "askar-phq-07x",
+      "vendor": "Askar",
+      "model": "107PHQ/130PHQ/151PHQ 0.7x Universal Reducer",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/41.html",
+      "checked": "2026-11-16",
+      "type": "reducer",
+      "factor": 0.7,
+      "backfocusMm": 55,
+      "fits": [
+        "askar-107phq",
+        "askar-130phq",
+        "askar-151phq"
+      ]
+    },
+    {
+      "id": "askar-120apo-08x",
+      "vendor": "Askar",
+      "model": "120APO 0.8x Full-frame Reducer",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/86.html",
+      "checked": "2026-11-16",
+      "type": "reducerFlattener",
+      "factor": 0.8,
+      "backfocusMm": 55,
+      "imageCircleMm": 44,
+      "fits": [
+        "askar-120apo"
+      ]
+    },
+    {
+      "id": "askar-120apo-flattener",
+      "vendor": "Askar",
+      "model": "120APO 1x Full-frame Flattener",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/85.html",
+      "checked": "2026-11-16",
+      "type": "flattener",
+      "factor": 1,
+      "backfocusMm": 55,
+      "imageCircleMm": 44,
+      "fits": [
+        "askar-120apo"
+      ]
+    },
+    {
+      "id": "askar-140apo-08x",
+      "vendor": "Askar",
+      "model": "140APO 0.8x Full-frame Reducer",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/92.html",
+      "checked": "2026-11-16",
+      "type": "reducerFlattener",
+      "factor": 0.8,
+      "backfocusMm": 55,
+      "imageCircleMm": 44,
+      "fits": [
+        "askar-140apo"
+      ]
+    },
+    {
+      "id": "askar-140apo-flattener",
+      "vendor": "Askar",
+      "model": "140APO 1x Full-frame Flattener",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/91.html",
+      "checked": "2026-11-16",
+      "type": "flattener",
+      "factor": 1,
+      "backfocusMm": 55,
+      "imageCircleMm": 44,
+      "fits": [
+        "askar-140apo"
+      ]
+    },
+    {
+      "id": "askar-71f-075x",
+      "vendor": "Askar",
+      "model": "71F 0.75x Reducer",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/71F_Reducer.html",
+      "checked": "2026-11-16",
+      "type": "reducer",
+      "factor": 0.75,
+      "backfocusMm": 55,
+      "imageCircleMm": 44,
+      "fits": [
+        "askar-71f"
+      ]
+    },
+    {
+      "id": "askar-f39-fra400-fra500",
+      "vendor": "Askar",
+      "model": "F3.9 Full Frame Reducer for FRA400/FRA500",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/52.html",
+      "checked": "2026-11-16",
+      "type": "reducer",
+      "factor": 0.7,
+      "backfocusMm": 55,
+      "fits": [
+        "askar-fra400",
+        "askar-fra500"
+      ]
+    },
+    {
+      "id": "askar-f39-fra600",
+      "vendor": "Askar",
+      "model": "F3.9 Full Frame Reducer for FRA600",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/51.html",
+      "checked": "2026-11-16",
+      "type": "reducer",
+      "factor": 0.7,
+      "backfocusMm": 55,
+      "fits": [
+        "askar-fra600"
+      ]
+    },
+    {
+      "id": "askar-fma230-084x",
+      "vendor": "Askar",
+      "model": "FMA230 0.84x Reducer",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/21.html",
+      "checked": "2026-11-16",
+      "type": "reducer",
+      "factor": 0.84,
+      "fits": [
+        "askar-fma230"
+      ]
+    },
+    {
+      "id": "sharpstar-61edph-iii-reducer",
+      "vendor": "Sharpstar",
+      "model": "61EDPH III f/4.4 Full-Frame Reducer",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/73.html",
+      "checked": "2026-11-16",
+      "type": "reducer",
+      "backfocusMm": 55,
+      "imageCircleMm": 44,
+      "fits": [
+        "sharpstar-61edph-iii"
+      ]
+    },
+    {
+      "id": "sharpstar-61edph-iii-flattener",
+      "vendor": "Sharpstar",
+      "model": "61EDPH III full frame flattener",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/74.html",
+      "checked": "2026-11-16",
+      "type": "flattener",
+      "backfocusMm": 55,
+      "imageCircleMm": 44,
+      "fits": [
+        "sharpstar-61edph-iii"
+      ]
+    },
+    {
+      "id": "sharpstar-76edph-reducer",
+      "vendor": "Sharpstar",
+      "model": "76EDPH f/4.5 Full-Frame Reducer",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/63.html",
+      "checked": "2026-11-16",
+      "type": "reducer",
+      "backfocusMm": 55,
+      "imageCircleMm": 44,
+      "fits": [
+        "sharpstar-76edph"
+      ]
+    },
+    {
+      "id": "sharpstar-94edph-reducer",
+      "vendor": "Sharpstar",
+      "model": "94EDPH f/4.4 Full-Frame Reducer",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/65.html",
+      "checked": "2026-11-16",
+      "type": "reducer",
+      "backfocusMm": 55,
+      "imageCircleMm": 50,
+      "fits": [
+        "sharpstar-94edph"
+      ]
+    },
+    {
+      "id": "sharpstar-140ph-073x",
+      "vendor": "Sharpstar",
+      "model": "AL-140PH 0.73x Reducer",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/50.html",
+      "checked": "2026-11-16",
+      "type": "reducer",
+      "factor": 0.73,
+      "fits": [
+        "sharpstar-140ph"
+      ]
+    },
+    {
+      "id": "skywatcher-esprit-120ed-reducer-flattener",
+      "vendor": "Sky-Watcher",
+      "model": "0.77x Reducer/Flattener for Esprit 120",
+      "dataSheet": "https://www.skywatcherusa.com/products/0-77x-reducer-flattener-for-esprit-120",
+      "checked": "2026-11-16",
+      "type": "reducerFlattener",
+      "factor": 0.77,
+      "fits": [
+        "skywatcher-esprit-120ed"
+      ]
+    },
+    {
+      "id": "skywatcher-esprit-150ed-reducer-flattener",
+      "vendor": "Sky-Watcher",
+      "model": "0.77x Reducer/Flattener for Esprit 150",
+      "dataSheet": "https://www.skywatcherusa.com/products/0-77x-reducer-flattener-for-esprit-150",
+      "checked": "2026-11-16",
+      "type": "reducerFlattener",
+      "factor": 0.77,
+      "fits": [
+        "skywatcher-esprit-150ed"
+      ]
+    },
+    {
+      "id": "skywatcher-evostar-100ed-reducer",
+      "vendor": "Sky-Watcher",
+      "model": "0.85x Reducer/Corrector for Evostar 100ED",
+      "dataSheet": "https://www.skywatcherusa.com/products/reducer-corrector-85x-for-evostar-100",
+      "checked": "2026-11-16",
+      "type": "reducerFlattener",
+      "factor": 0.85,
+      "backfocusMm": 55,
+      "fits": [
+        "skywatcher-evostar-100ed"
+      ]
+    },
+    {
+      "id": "skywatcher-evostar-120ed-reducer",
+      "vendor": "Sky-Watcher",
+      "model": "0.85x Reducer/Corrector for Evostar 120ED",
+      "dataSheet": "https://www.skywatcherusa.com/products/reducer-corrector-85x-for-evostar-120",
+      "checked": "2026-11-16",
+      "type": "reducerFlattener",
+      "factor": 0.85,
+      "backfocusMm": 55,
+      "fits": [
+        "skywatcher-evostar-120ed"
+      ]
+    },
+    {
+      "id": "skywatcher-evostar-80ed-reducer",
+      "vendor": "Sky-Watcher",
+      "model": "0.85x Reducer/Corrector for Evostar 80ED",
+      "dataSheet": "https://www.skywatcherusa.com/products/reducer-corrector-85x-for-evostar-80",
+      "checked": "2026-11-16",
+      "type": "reducerFlattener",
+      "factor": 0.85,
+      "backfocusMm": 55,
+      "fits": [
+        "skywatcher-evostar-80ed"
+      ]
+    },
+    {
+      "id": "skywatcher-evostar-72ed-reducer-flattener",
+      "vendor": "Sky-Watcher",
+      "model": "0.85x Reducer/Flattener for Evostar 72ED",
+      "dataSheet": "https://www.skywatcherusa.com/products/0-85x-reducer-flattener-for-evostar-72ed",
+      "checked": "2026-11-16",
+      "type": "reducerFlattener",
+      "factor": 0.85,
+      "backfocusMm": 55,
+      "fits": [
+        "skywatcher-evostar-72ed"
+      ]
+    },
+    {
+      "id": "skywatcher-evolux-62ed-reducer",
+      "vendor": "Sky-Watcher",
+      "model": "0.9x Reducer/Corrector for Evolux 62mm",
+      "dataSheet": "https://www.skywatcherusa.com/products/0-85x-reducer-corrector-for-evolux-62mm",
+      "checked": "2026-11-16",
+      "type": "reducerFlattener",
+      "factor": 0.9,
+      "backfocusMm": 55,
+      "imageCircleMm": 30,
+      "fits": [
+        "skywatcher-evolux-62ed"
+      ]
+    },
+    {
+      "id": "skywatcher-evolux-82ed-reducer",
+      "vendor": "Sky-Watcher",
+      "model": "0.9x Reducer/Corrector for Evolux 82mm",
+      "dataSheet": "https://www.skywatcherusa.com/products/0-85x-reducer-corrector-for-evolux-82mm",
+      "checked": "2026-11-16",
+      "type": "reducerFlattener",
+      "factor": 0.9,
+      "backfocusMm": 55,
+      "imageCircleMm": 36,
+      "fits": [
+        "skywatcher-evolux-82ed"
+      ]
+    },
+    {
+      "id": "skywatcher-esprit-100ed-flattener",
+      "vendor": "Sky-Watcher",
+      "model": "Esprit 100ED Field Flattener",
+      "dataSheet": "https://inter-static.skywatcher.com/upfiles/en_download_caty01390352363.pdf",
+      "checked": "2026-11-16",
+      "type": "flattener",
+      "factor": 1.0,
+      "backfocusMm": 63,
+      "imageCircleMm": 40,
+      "fits": [
+        "skywatcher-esprit-100ed"
+      ]
+    },
+    {
+      "id": "skywatcher-esprit-120ed-flattener",
+      "vendor": "Sky-Watcher",
+      "model": "Esprit 120ED Field Flattener",
+      "dataSheet": "https://inter-static.skywatcher.com/upfiles/en_download_caty01416868621.pdf",
+      "checked": "2026-11-16",
+      "type": "flattener",
+      "factor": 1.0,
+      "backfocusMm": 75,
+      "imageCircleMm": 44,
+      "fits": [
+        "skywatcher-esprit-120ed"
+      ]
+    },
+    {
+      "id": "skywatcher-esprit-150ed-flattener",
+      "vendor": "Sky-Watcher",
+      "model": "Esprit 150ED Field Flattener",
+      "dataSheet": "https://inter-static.skywatcher.com/upfiles/en_download_caty01416868668.pdf",
+      "checked": "2026-11-16",
+      "type": "flattener",
+      "factor": 1.0,
+      "backfocusMm": 100,
+      "imageCircleMm": 44,
+      "fits": [
+        "skywatcher-esprit-150ed"
+      ]
+    },
+    {
+      "id": "skywatcher-esprit-80ed-flattener",
+      "vendor": "Sky-Watcher",
+      "model": "Esprit 80ED Field Flattener",
+      "dataSheet": "https://inter-static.skywatcher.com/upfiles/en_download_caty01410467945.pdf",
+      "checked": "2026-11-16",
+      "type": "flattener",
+      "factor": 1.0,
+      "backfocusMm": 66,
+      "imageCircleMm": 33,
+      "fits": [
+        "skywatcher-esprit-80ed"
+      ]
+    },
+    {
+      "id": "skywatcher-f4-coma-corrector",
+      "vendor": "Sky-Watcher",
+      "model": "F4 Coma Corrector 2in",
+      "dataSheet": "https://www.skywatcher.com/product/f4-coma-corrector-2/",
+      "checked": "2026-11-16",
+      "type": "comaCorrector",
+      "factor": 1.0,
+      "backfocusMm": 55,
+      "fits": [
+        "skywatcher-quattro-150p",
+        "skywatcher-quattro-200p",
+        "skywatcher-quattro-250p"
+      ]
+    },
+    {
+      "id": "skywatcher-f5-coma-corrector",
+      "vendor": "Sky-Watcher",
+      "model": "F5 Coma Corrector 2in",
+      "dataSheet": "https://www.skywatcher.com/product/f5-coma-corrector-2/",
+      "checked": "2026-11-16",
+      "type": "comaCorrector",
+      "factor": 1.0,
+      "fits": [
+        "skywatcher-bk130pds",
+        "skywatcher-bk150pds",
+        "skywatcher-bk200pds"
+      ]
+    },
+    {
+      "id": "stellarvue-sffr-75-102t",
+      "vendor": "Stellarvue",
+      "model": "SFFR-75-102T Reducer Flattener",
+      "dataSheet": "https://www.stellarvue.com/product/reducer-flattener-for-svx102t",
+      "checked": "2026-11-16",
+      "type": "reducerFlattener",
+      "factor": 0.75,
+      "backfocusMm": 55,
+      "fits": [
+        "stellarvue-svx102t"
+      ]
+    },
+    {
+      "id": "takahashi-645rd-qe072",
+      "vendor": "Takahashi",
+      "model": "645RD QE0.72X focal reducer",
+      "dataSheet": "https://takahashi-europe.com/catalog/refractors/wide-field-astrograph-refractors/fsq-106edx4/fsq-106edx4",
+      "checked": "2026-11-16",
+      "type": "reducer",
+      "factor": 0.72,
+      "backfocusMm": 56.2,
+      "imageCircleMm": 60,
+      "fits": [
+        "takahashi-fsq-106edx4"
+      ]
+    },
+    {
+      "id": "takahashi-67fl",
+      "vendor": "Takahashi",
+      "model": "67FL field corrector",
+      "dataSheet": "https://takahashi-europe.com/catalog/refractors/triplets/toa-130/toa-130nfb",
+      "checked": "2026-11-16",
+      "type": "flattener",
+      "backfocusMm": 106.2,
+      "imageCircleMm": 92,
+      "fits": [
+        "takahashi-toa-130nfb"
+      ]
+    },
+    {
+      "id": "takahashi-76d-fl",
+      "vendor": "Takahashi",
+      "model": "76D-FL field corrector",
+      "dataSheet": "https://takahashi-europe.com/catalog/refractors/doublets/fc-100/fc-100df",
+      "checked": "2026-11-16",
+      "type": "flattener",
+      "backfocusMm": 56.2,
+      "imageCircleMm": 35,
+      "fits": [
+        "takahashi-fc-100df"
+      ]
+    },
+    {
+      "id": "takahashi-f3rd-06",
+      "vendor": "Takahashi",
+      "model": "F3RD 0.6X focal reducer",
+      "dataSheet": "https://takahashi-europe.com/catalog/refractors/wide-field-astrograph-refractors/fsq-106edx4/fsq-106edx4",
+      "checked": "2026-11-16",
+      "type": "reducer",
+      "factor": 0.6,
+      "backfocusMm": 56.2,
+      "imageCircleMm": 44,
+      "fits": [
+        "takahashi-fsq-106edx4"
+      ]
+    },
+    {
+      "id": "takahashi-fc-fs-mfl-104",
+      "vendor": "Takahashi",
+      "model": "FC/FS MFL1.04X field corrector",
+      "dataSheet": "https://takahashi-europe.com/catalog/refractors/doublets/fc-100/fc-100df",
+      "checked": "2026-11-16",
+      "alsoFrom": [
+        "https://takahashi-europe.com/catalog/refractors/doublets/fc-100dz/fc-100dz"
+      ],
+      "type": "flattener",
+      "factor": 1.04,
+      "backfocusMm": 71.2,
+      "imageCircleMm": 44,
+      "fits": [
+        "takahashi-fc-100df",
+        "takahashi-fc-100dz"
+      ]
+    },
+    {
+      "id": "takahashi-rd-qe073",
+      "vendor": "Takahashi",
+      "model": "RD QE0.73X focal reducer",
+      "dataSheet": "https://takahashi-europe.com/catalog/refractors/wide-field-astrograph-refractors/fsq-106edx4/fsq-106edx4",
+      "checked": "2026-11-16",
+      "alsoFrom": [
+        "https://takahashi-europe.com/catalog/refractors/wide-field-astrograph-refractors/fsq-85edx/fsq-85edx"
+      ],
+      "type": "reducer",
+      "factor": 0.73,
+      "backfocusMm": 72.2,
+      "imageCircleMm": 44,
+      "fits": [
+        "takahashi-fsq-106edx4",
+        "takahashi-fsq-85edx"
+      ]
+    },
+    {
+      "id": "takahashi-toa-35rd",
+      "vendor": "Takahashi",
+      "model": "TOA-35RD focal reducer",
+      "dataSheet": "https://takahashi-europe.com/catalog/refractors/triplets/toa-130/toa-130ns",
+      "checked": "2026-11-16",
+      "alsoFrom": [
+        "https://takahashi-europe.com/catalog/refractors/triplets/toa-130/toa-130nfb"
+      ],
+      "type": "reducer",
+      "factor": 0.7,
+      "imageCircleMm": 44,
+      "fits": [
+        "takahashi-toa-130nfb",
+        "takahashi-toa-130ns"
+      ]
+    },
+    {
+      "id": "williamoptics-flat-61a",
+      "vendor": "William Optics",
+      "model": "FLAT 61A",
+      "dataSheet": "https://support.williamoptics.com/products/zenithstar-61-ii",
+      "checked": "2026-11-16",
+      "type": "flattener",
+      "factor": 1.0,
+      "backfocusMm": 67.7,
+      "imageCircleMm": 43,
+      "fits": [
+        "williamoptics-zenithstar-61-ii"
+      ]
+    },
+    {
+      "id": "williamoptics-flat-61r",
+      "vendor": "William Optics",
+      "model": "FLAT 61R",
+      "dataSheet": "https://support.williamoptics.com/products/zenithstar-61-ii",
+      "checked": "2026-11-16",
+      "type": "reducerFlattener",
+      "factor": 0.8,
+      "backfocusMm": 56,
+      "imageCircleMm": 43,
+      "fits": [
+        "williamoptics-zenithstar-61-ii"
+      ]
+    },
+    {
+      "id": "williamoptics-flat-68iii",
+      "vendor": "William Optics",
+      "model": "FLAT 68III",
+      "dataSheet": "https://support.williamoptics.com/guides/flattener-back-focus-adjustment",
+      "checked": "2026-11-16",
+      "type": "flattener",
+      "factor": 1.0,
+      "fits": [
+        "williamoptics-gt-81-wifd",
+        "williamoptics-fluorostar-91",
+        "williamoptics-fluorostar-120"
+      ]
+    },
+    {
+      "id": "williamoptics-flat-6aiii",
+      "vendor": "William Optics",
+      "model": "FLAT 6AIII",
+      "dataSheet": "https://support.williamoptics.com/guides/flattener-back-focus-adjustment",
+      "checked": "2026-11-16",
+      "type": "reducerFlattener",
+      "factor": 0.8,
+      "fits": [
+        "williamoptics-zenithstar-81-wifd",
+        "williamoptics-gt-71-ii",
+        "williamoptics-gt-81-wifd",
+        "williamoptics-gt-81-iv",
+        "williamoptics-gt-102",
+        "williamoptics-fluorostar-91"
+      ]
+    },
+    {
+      "id": "williamoptics-flat-73a",
+      "vendor": "William Optics",
+      "model": "FLAT 73A",
+      "dataSheet": "https://support.williamoptics.com/products/zenithstar-73-iii",
+      "checked": "2026-11-16",
+      "type": "flattener",
+      "factor": 1.0,
+      "backfocusMm": 66.2,
+      "imageCircleMm": 43,
+      "fits": [
+        "williamoptics-zenithstar-73-iii"
+      ]
+    },
+    {
+      "id": "williamoptics-flat-73r",
+      "vendor": "William Optics",
+      "model": "FLAT 73R",
+      "dataSheet": "https://support.williamoptics.com/products/zenithstar-73-iii",
+      "checked": "2026-11-16",
+      "type": "reducerFlattener",
+      "factor": 0.8,
+      "backfocusMm": 56.8,
+      "imageCircleMm": 43,
+      "fits": [
+        "williamoptics-zenithstar-73-iii"
+      ]
+    },
+    {
+      "id": "williamoptics-flat-7a",
+      "vendor": "William Optics",
+      "model": "FLAT 7A",
+      "dataSheet": "https://support.williamoptics.com/products/fluorostar-120",
+      "checked": "2026-11-16",
+      "type": "reducerFlattener",
+      "factor": 0.8,
+      "backfocusMm": 56.41,
+      "imageCircleMm": 44.4,
+      "fits": [
+        "williamoptics-fluorostar-120"
+      ]
+    },
+    {
+      "id": "williamoptics-flat-gt",
+      "vendor": "William Optics",
+      "model": "FLAT GT",
+      "dataSheet": "https://support.williamoptics.com/products/gran-turismo-71-ii",
+      "checked": "2026-11-16",
+      "type": "flattener",
+      "factor": 1.0,
+      "backfocusMm": 56.6,
+      "imageCircleMm": 44,
+      "fits": [
+        "williamoptics-gt-71-ii",
+        "williamoptics-gt-81-wifd",
+        "williamoptics-gt-81-iv"
+      ]
+    },
+    {
+      "id": "williamoptics-ultra-flat-91",
+      "vendor": "William Optics",
+      "model": "Ultra Flat 91",
+      "dataSheet": "https://support.williamoptics.com/products/fluorostar-91",
+      "checked": "2026-11-16",
+      "type": "reducerFlattener",
+      "factor": 0.79,
+      "backfocusMm": 56.18,
+      "imageCircleMm": 43.2,
+      "fits": [
+        "williamoptics-fluorostar-91"
+      ]
+    },
+    {
+      "id": "zwo-ff107-ff130-07x",
+      "vendor": "ZWO",
+      "model": "FF107APO/FF130APO 0.7x Universal Reducer",
+      "dataSheet": "https://www.zwoastro.com/product/reducer-series/",
+      "checked": "2026-11-16",
+      "type": "reducer",
+      "factor": 0.7,
+      "backfocusMm": 55,
+      "fits": [
+        "zwo-ff107",
+        "zwo-ff130"
+      ]
+    },
+    {
+      "id": "zwo-ff65-075x",
+      "vendor": "ZWO",
+      "model": "FF65APO 0.75x Full Frame Reducer",
+      "dataSheet": "https://www.zwoastro.com/product/reducer-series/",
+      "checked": "2026-11-16",
+      "type": "reducer",
+      "factor": 0.75,
+      "backfocusMm": 55,
+      "fits": [
+        "zwo-ff65"
+      ]
+    },
+    {
+      "id": "zwo-ff80-076x",
+      "vendor": "ZWO",
+      "model": "FF80APO 0.76x Full Frame Reducer",
+      "dataSheet": "https://www.zwoastro.com/product/reducer-series/",
+      "checked": "2026-11-16",
+      "type": "reducer",
+      "factor": 0.76,
+      "backfocusMm": 55,
+      "fits": [
+        "zwo-ff80"
+      ]
+    }
+  ]
+}

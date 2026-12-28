@@ -1,0 +1,264 @@
+{
+  "version": "2026.11.1",
+  "category": "smartTelescope",
+  "entries": [
+    {
+      "id": "dwarflab-dwarf-3",
+      "vendor": "DwarfLab",
+      "model": "Dwarf 3",
+      "dataSheet": "https://www.dwarflab.com/pages/astronomy-with-dwarf-3-smart-telescope",
+      "checked": "2026-11-16",
+      "sensor": "sony-imx678",
+      "mount": "altAzEqMode",
+      "filters": [
+        {
+          "name": "Standard 430-650 nm",
+          "type": "other"
+        },
+        {
+          "name": "Astronomical 440-690 nm",
+          "type": "other"
+        },
+        {
+          "name": "Dual narrowband OIII/Ha",
+          "type": "dualBand"
+        }
+      ],
+      "longestSubSec": 60,
+      "mosaic": true
+    },
+    {
+      "id": "dwarflab-dwarf-ii",
+      "vendor": "DwarfLab",
+      "model": "Dwarf II",
+      "dataSheet": "https://help.dwarflab.com/docs/DWARF-2-User-Manual?locale=en&product=dwarf-2&page=1",
+      "checked": "2026-11-16",
+      "alsoFrom": [
+        "https://help.dwarflab.com/docs/DWARF-2-User-Manual?locale=en&product=dwarf-2&page=2"
+      ],
+      "mount": "altAzEqMode",
+      "filters": [
+        {
+          "name": "VIS",
+          "type": "uvIrCut"
+        },
+        {
+          "name": "Astro",
+          "type": "other"
+        }
+      ]
+    },
+    {
+      "id": "unistellar-equinox-2",
+      "vendor": "Unistellar",
+      "model": "eQuinox 2",
+      "dataSheet": "https://unistellar.com/evscope2",
+      "checked": "2026-11-16",
+      "apertureMm": 114,
+      "focalLengthMm": 450,
+      "mount": "altAz",
+      "fieldOfViewDeg": [
+        0.57,
+        0.76
+      ]
+    },
+    {
+      "id": "unistellar-evscope-2",
+      "vendor": "Unistellar",
+      "model": "eVscope 2",
+      "dataSheet": "https://unistellar.com/evscope2",
+      "checked": "2026-11-16",
+      "apertureMm": 114,
+      "focalLengthMm": 450,
+      "pixelSizeUm": 2.9,
+      "mount": "altAz",
+      "fieldOfViewDeg": [
+        0.57,
+        0.76
+      ]
+    },
+    {
+      "id": "unistellar-odyssey",
+      "vendor": "Unistellar",
+      "model": "Odyssey",
+      "dataSheet": "https://www.unistellar.com/odyssey/",
+      "checked": "2026-11-16",
+      "apertureMm": 85,
+      "focalLengthMm": 320,
+      "pixelSizeUm": 1.45,
+      "mount": "altAz"
+    },
+    {
+      "id": "unistellar-odyssey-pro",
+      "vendor": "Unistellar",
+      "model": "Odyssey Pro",
+      "dataSheet": "https://www.unistellar.com/compare-our-smart-telescopes/",
+      "checked": "2026-11-16",
+      "apertureMm": 85,
+      "focalLengthMm": 320,
+      "pixelSizeUm": 1.45,
+      "mount": "altAz",
+      "fieldOfViewDeg": [
+        0.56,
+        0.75
+      ]
+    },
+    {
+      "id": "vaonis-stellina",
+      "vendor": "Vaonis",
+      "model": "Stellina",
+      "dataSheet": "https://vaonis.com/stellina",
+      "checked": "2026-11-16",
+      "apertureMm": 80,
+      "focalLengthMm": 400,
+      "resolutionX": 3096,
+      "resolutionY": 2080,
+      "pixelSizeUm": 2.4,
+      "mount": "altAz",
+      "filters": [
+        {
+          "name": "Light pollution filter",
+          "type": "lightPollution"
+        }
+      ]
+    },
+    {
+      "id": "vaonis-vespera-3",
+      "vendor": "Vaonis",
+      "model": "Vespera 3",
+      "dataSheet": "https://vaonis.com/vespera-pro",
+      "checked": "2026-11-16",
+      "apertureMm": 50,
+      "focalLengthMm": 245,
+      "sensor": "sony-imx585",
+      "resolutionX": 3840,
+      "resolutionY": 2160,
+      "pixelSizeUm": 2.9,
+      "sensorWidthMm": 11.2,
+      "sensorHeightMm": 6.3,
+      "mosaic": true,
+      "fieldOfViewDeg": [
+        2.6,
+        1.4
+      ]
+    },
+    {
+      "id": "vaonis-vespera-ii",
+      "vendor": "Vaonis",
+      "model": "Vespera II",
+      "dataSheet": "https://vaonis.com/pages/product/vespera-ii",
+      "checked": "2026-11-16",
+      "apertureMm": 50,
+      "focalLengthMm": 250,
+      "sensor": "sony-imx585",
+      "resolutionX": 3840,
+      "resolutionY": 2160,
+      "pixelSizeUm": 2.9,
+      "sensorWidthMm": 11.2,
+      "sensorHeightMm": 6.3,
+      "fieldOfViewDeg": [
+        2.5,
+        1.4
+      ]
+    },
+    {
+      "id": "vaonis-vespera-pro-2",
+      "vendor": "Vaonis",
+      "model": "Vespera Pro 2",
+      "dataSheet": "https://vaonis.com/vespera-pro",
+      "checked": "2026-11-16",
+      "apertureMm": 50,
+      "focalLengthMm": 245,
+      "sensor": "sony-imx676",
+      "resolutionX": 3536,
+      "resolutionY": 3536,
+      "pixelSizeUm": 2,
+      "sensorWidthMm": 7.0,
+      "sensorHeightMm": 7.0,
+      "mosaic": true,
+      "fieldOfViewDeg": [
+        1.6,
+        1.6
+      ]
+    },
+    {
+      "id": "zwo-seestar-s30-plus",
+      "vendor": "ZWO",
+      "model": "Seestar S30 Plus",
+      "dataSheet": "https://www.zwoastro.com/product/seestar-s30/",
+      "checked": "2026-11-16",
+      "apertureMm": 30,
+      "focalLengthMm": 160,
+      "resolutionX": 1440,
+      "resolutionY": 2560,
+      "mount": "altAzEqMode",
+      "filters": [
+        {
+          "name": "UV/IR cut",
+          "type": "uvIrCut"
+        },
+        {
+          "name": "Dual-band (OIII 30 nm / Ha 20 nm)",
+          "type": "dualBand"
+        },
+        {
+          "name": "Dark filter",
+          "type": "other"
+        }
+      ],
+      "longestSubSec": 60
+    },
+    {
+      "id": "zwo-seestar-s50",
+      "vendor": "ZWO",
+      "model": "Seestar S50",
+      "dataSheet": "https://www.zwoastro.com/product/seestar-s50/",
+      "checked": "2026-11-16",
+      "apertureMm": 50,
+      "focalLengthMm": 250,
+      "sensor": "sony-imx462",
+      "resolutionX": 1920,
+      "resolutionY": 1080,
+      "mount": "altAz",
+      "filters": [
+        {
+          "name": "UV/IR cut",
+          "type": "uvIrCut"
+        },
+        {
+          "name": "Dark filter",
+          "type": "other"
+        },
+        {
+          "name": "Dual-band (OIII 30 nm / Ha 20 nm)",
+          "type": "dualBand"
+        }
+      ]
+    },
+    {
+      "id": "zwo-seestar-s30",
+      "vendor": "ZWO",
+      "model": "Seestar S30",
+      "dataSheet": "https://www.seestar.com/products/seestar-s30-all-in-one-smart-telescope",
+      "checked": "2026-11-16",
+      "apertureMm": 30,
+      "focalLengthMm": 150,
+      "sensor": "sony-imx662",
+      "mount": "altAz",
+      "filters": [
+        {
+          "name": "UV/IR cut",
+          "type": "uvIrCut"
+        },
+        {
+          "name": "Dual-band (OIII 30 nm / Ha 20 nm)",
+          "type": "dualBand"
+        },
+        {
+          "name": "Dark filter",
+          "type": "other"
+        }
+      ]
+    }
+  ]
+}

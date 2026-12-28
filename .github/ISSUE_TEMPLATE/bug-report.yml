@@ -1,0 +1,70 @@
+name: Bug report
+description: Something in Asterly is wrong, unclear or does not work.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Leave out coordinates, addresses and passwords, also in screenshots.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: What you did, step by step, and what you saw. Drag a screenshot in if it helps.
+      placeholder: |
+        1. On Targets I chose M31
+        2. I pressed ...
+        3. The page showed ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Download, first start or update
+        - Today
+        - Weather
+        - Sky and Moon
+        - Site
+        - Targets
+        - Projects
+        - Framing
+        - Preflight
+        - Export
+        - Settings
+        - Several places or somewhere else
+    validations:
+      required: true
+  - type: dropdown
+    id: again
+    attributes:
+      label: Does it happen again
+      options:
+        - Every time
+        - Sometimes
+        - It happened once
+        - I have not tried
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: |
+        In Asterly, open Settings > Basic > Diagnostics, press "Show diagnostics", read it, press "Copy" and paste it here.
+        If Asterly does not start, write its version (in the zip's name) and your Windows version.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: equipment
+    attributes:
+      label: Equipment (optional)
+      description: Telescope, camera, filters and NINA version, when a number or a framing is wrong.

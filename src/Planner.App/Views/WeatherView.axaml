@@ -1,0 +1,162 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Planner.App.ViewModels"
+             xmlns:core="using:Planner.Core"
+             xmlns:ctl="using:Planner.App.Controls"
+             x:Class="Planner.App.Views.WeatherView"
+             x:DataType="vm:MainViewModel">
+  <!-- Today, Weather (#112): the night told in chapters, the night meteogram, and how far each factor is from the verdict's limit.
+       This page may say more in words than the others (the owner's choice); the meteogram still carries every value. -->
+  <!-- Owner, 2026-10-31: the meteogram comes first and takes the whole width, as it carries every value; the chapters and the limits
+       sit side by side under it when there is room, one above the other when not. No page heading (the top bar names the page) and
+       no legend under the chart: each lane names what its lines mean. -->
+  <UserControl.Styles>
+    <!-- A week-ahead row's edge as on the week strip: the planned night in the line colour, the others a thin rule. -->
+    <Style Selector="ItemsControl#WeekAhead Button">
+      <Setter Property="BorderBrush" Value="{DynamicResource AsterlyWeekEdgeBrush}" />
+    </Style>
+    <Style Selector="ItemsControl#WeekAhead Button.planned">
+      <Setter Property="BorderBrush" Value="{DynamicResource AsterlyLineBrush}" />
+    </Style>
+  </UserControl.Styles>
+  <ScrollViewer>
+    <StackPanel Margin="16,8" Spacing="16" IsVisible="{Binding Today.Weather, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <ctl:CardMenu x:Name="WeatherCardMenu" />
+      <TextBlock x:Name="WeatherEmpty" Text="{Binding Today.Weather.Empty}" FontSize="15" TextWrapping="Wrap"
+                 IsVisible="{Binding Today.Weather.Empty, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <!-- #485: the hours below are an old forecast's, so the page says so before them. -->
+      <TextBlock x:Name="WeatherOldForecast" Text="{Binding Today.Weather.OldForecast}" FontSize="15" TextWrapping="Wrap"
+                 IsVisible="{Binding Today.Weather.OldForecast, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+      <ctl:CollapsibleCard CardId="weather.meteogram" Title="Night meteogram" When="{Binding Today.Weather.Meteogram, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <StackPanel Spacing="6">
+          <ctl:MeteogramView x:Name="NightMeteogram" Meteogram="{Binding Today.Weather.Meteogram}" />
+          <TextBlock x:Name="MeteogramReadout" Text="{Binding #NightMeteogram.Readout}" FontSize="13" TextWrapping="Wrap" MinHeight="20" />
+          <!-- #400: where each lane comes from. Only the models lane is Open-Meteo's (its licence asks for the credit, linked, wherever its
+               data are shown, #237); the verdict and every other lane but seeing are MET Norway's, whose credit is in the sources block. -->
+          <WrapPanel x:Name="MeteogramSources" Orientation="Horizontal">
+            <TextBlock FontSize="13" VerticalAlignment="Center" Opacity="{DynamicResource AsterlySecondaryOpacity}"
+                       Text="Cloud, rain, air, dew point and wind: MET Norway · seeing: 7Timer!" />
+            <TextBlock FontSize="13" VerticalAlignment="Center" Opacity="{DynamicResource AsterlySecondaryOpacity}" Text=" · models agree: "
+                       IsVisible="{Binding !!Today.Weather.Meteogram.Models.Count}" />
+            <HyperlinkButton x:Name="MeteogramModelsCredit" Content="{x:Static vm:MainViewModel.ModelsCredit}" NavigateUri="{x:Static vm:MainViewModel.ModelsLink}"
+                             FontSize="13" Padding="0" IsVisible="{Binding !!Today.Weather.Meteogram.Models.Count}" />
+          </WrapPanel>
+        </StackPanel>
+      </ctl:CollapsibleCard>
+
+      <ctl:AdaptiveSplit x:Name="WeatherSplit" SideShare="0.42" SideMin="420" SideMax="640" Gap="32" StackBelow="1080">
+        <StackPanel Grid.Column="0" Spacing="16">
+          <ItemsControl x:Name="WeatherChapters" ItemsSource="{Binding Today.Weather.Chapters}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="core:WeatherChapter">
+                <Border BorderThickness="0,1,0,0" BorderBrush="{DynamicResource AsterlyRuleBrush}" Padding="0,10">
+                  <Grid ColumnDefinitions="150,*" ColumnSpacing="16">
+                    <StackPanel Spacing="4">
+                      <TextBlock FontSize="13" Opacity="{DynamicResource AsterlySecondaryOpacity}">
+                        <Run Text="{Binding From}" /><Run Text="–" /><Run Text="{Binding To}" />
+                      </TextBlock>
+                      <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ctl:SignalMark Level="{Binding Level}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Title}" FontSize="18" Classes="serif" />
+                      </StackPanel>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="4">
+                      <TextBlock Text="{Binding Text}" FontSize="14" TextWrapping="Wrap" />
+                      <TextBlock Text="{Binding Facts}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <ctl:CollapsibleCard CardId="weather.sources" Title="Forecast sources">
+          <StackPanel Spacing="4">
+            <ItemsControl x:Name="ForecastSources" ItemsSource="{Binding Today.Weather.Sources}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock Text="{Binding}" FontSize="13" Margin="0,1" TextWrapping="Wrap" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="{Binding Conditions.Attribution}" Opacity="{DynamicResource AsterlyFaintOpacity}" FontSize="12" TextWrapping="Wrap"
+                       IsVisible="{Binding Conditions.Attribution, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          </StackPanel>
+          </ctl:CollapsibleCard>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Spacing="16">
+          <StackPanel Spacing="4" IsVisible="{Binding !!Today.Weather.Margins.Count}">
+            <TextBlock x:Name="MarginsTitle" Text="{Binding Today.Weather.MarginsTitle}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <ItemsControl x:Name="WeatherMargins" ItemsSource="{Binding Today.Weather.Margins}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="core:LimitMargin">
+                  <!-- The distance runs under the bar, so the limits fit the narrower side column. -->
+                  <Grid ColumnDefinitions="96,*,72" RowDefinitions="Auto,Auto" ColumnSpacing="12" Margin="0,4">
+                    <TextBlock Text="{Binding Name}" Opacity="{DynamicResource AsterlySecondaryOpacity}" VerticalAlignment="Center" />
+                    <ctl:GaugeBar Grid.Column="1" Gauge="{Binding Gauge}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Text="{Binding Value}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap">
+                      <Run Text="{Binding Distance}" /><Run Text=", at " /><Run Text="{Binding When}" />
+                    </TextBlock>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="The tick on each bar is the limit the verdict uses." FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" />
+          </StackPanel>
+        </StackPanel>
+      </ctl:AdaptiveSplit>
+
+      <!-- #235: the week ahead, one row per night of Today's week strip with the same verdict and score, and the night's cloud on the
+           meteogram's axis. A row plans its night, as a week card does. -->
+      <StackPanel Spacing="4" IsVisible="{Binding HasWeekStrips}">
+        <TextBlock Text="Week ahead" FontWeight="SemiBold" />
+        <ItemsControl x:Name="WeekAhead" ItemsSource="{Binding WeekNights}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:WeekNightViewModel">
+              <Button Command="{Binding PlanCommand}" AutomationProperties.Name="{Binding Spoken}" Classes.planned="{Binding IsPlanned}"
+                      HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="8,6" Margin="0,2" Opacity="{Binding Fade}"
+                      BorderThickness="{Binding IsPlanned, Converter={x:Static vm:WeekNightViewModel.PlannedBorder}}">
+                <Grid ColumnSpacing="16">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140" />
+                    <ColumnDefinition Width="3*" />
+                    <ColumnDefinition Width="*" MinWidth="170" MaxWidth="320" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel Spacing="2" VerticalAlignment="Center">
+                    <!-- #384: the selected night is outlined by the row; today and an outlook night are small tags, never an outline. -->
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                      <TextBlock Text="{Binding Row.DateLabel}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+                      <Border BorderThickness="1" BorderBrush="{DynamicResource AsterlyLineBrush}" CornerRadius="3" Padding="4,0" VerticalAlignment="Center"
+                              IsVisible="{Binding Row.IsToday}">
+                        <TextBlock Text="today" FontSize="11" />
+                      </Border>
+                      <Border BorderThickness="1" BorderBrush="{DynamicResource AsterlyDimBrush}" CornerRadius="3" Padding="4,0" VerticalAlignment="Center"
+                              IsVisible="{Binding Row.Outlook}">
+                        <TextBlock Text="Outlook" FontSize="11" />
+                      </Border>
+                    </StackPanel>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                      <ctl:SignalMark Level="{Binding ClearGauge.Level}" VerticalAlignment="Top" Margin="0,3,0,0"
+                                      IsVisible="{Binding ClearGauge, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                      <TextBlock Grid.Column="1" Text="{Binding RatingText}" FontSize="13" TextWrapping="Wrap" />
+                    </Grid>
+                  </StackPanel>
+                  <ctl:NightStripView Grid.Column="1" Strip="{Binding Row.Strip}" Outlook="{Binding Row.Outlook}" VerticalAlignment="Center" />
+                  <StackPanel Grid.Column="2" Spacing="2" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Row.Strip.Air}" FontSize="12" />
+                    <TextBlock Text="{Binding Row.Strip.Worst}" FontSize="12" TextWrapping="Wrap" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+                  </StackPanel>
+                </Grid>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock x:Name="WeekGustNote" Text="{Binding WeekGustNote}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap"
+                   IsVisible="{Binding WeekGustNote, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <HyperlinkButton x:Name="WeekModelsCredit" Content="{x:Static vm:MainViewModel.ModelsCredit}" NavigateUri="{x:Static vm:MainViewModel.ModelsLink}"
+                         FontSize="12" Padding="0" IsVisible="{Binding HasWeekModels}" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,2 @@
+{ "schemaVersion": 1, "name": "heart-nebula", "target": "IC1805", "state": "planned", "mode": "narrowband",
+  "goals": [ { "filter": "Dual-band", "hours": 15 }, { "filter": "SII-OIII", "hours": 10 } ] }

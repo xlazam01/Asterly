@@ -1,0 +1,11 @@
+﻿{
+  "schemaVersion": 1,
+  "name": "example",
+  "latitude": 50.0755,
+  "longitude": 14.4378,
+  "elevationM": 250,
+  "timeZone": "Europe/Prague",
+  "minAltitude": 30,
+  "skyDarkness": { "kind": "manualBortle", "value": 6, "source": "manual" },
+  "pier": "portable"
+}

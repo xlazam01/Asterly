@@ -1,0 +1,302 @@
+{
+  "generator": "tools/golden/moon_month.py (Astropy 8.0.2)",
+  "cases": [
+    {
+      "utc": "2026-01-14T23:00:00Z",
+      "lastNewUtc": "2025-12-20T01:43:12Z",
+      "ageDays": 25.8867,
+      "nextPhases": [
+        {
+          "quarter": 0,
+          "utc": "2026-01-18T19:51:55Z"
+        },
+        {
+          "quarter": 1,
+          "utc": "2026-01-26T04:47:16Z"
+        },
+        {
+          "quarter": 2,
+          "utc": "2026-02-01T22:09:22Z"
+        },
+        {
+          "quarter": 3,
+          "utc": "2026-02-09T12:43:07Z"
+        }
+      ],
+      "distanceKm": 404774.0,
+      "diameterDeg": 0.49186,
+      "nextPerigee": {
+        "utc": "2026-01-29T21:55:05Z",
+        "distanceKm": 365896.7
+      },
+      "nextApogee": {
+        "utc": "2026-02-10T16:52:30Z",
+        "distanceKm": 404535.3
+      }
+    },
+    {
+      "utc": "2026-03-19T23:00:00Z",
+      "lastNewUtc": "2026-03-19T01:23:41Z",
+      "ageDays": 0.9002,
+      "nextPhases": [
+        {
+          "quarter": 1,
+          "utc": "2026-03-25T19:17:45Z"
+        },
+        {
+          "quarter": 2,
+          "utc": "2026-04-02T02:11:55Z"
+        },
+        {
+          "quarter": 3,
+          "utc": "2026-04-10T04:51:41Z"
+        },
+        {
+          "quarter": 0,
+          "utc": "2026-04-17T11:52:00Z"
+        }
+      ],
+      "distanceKm": 370374.1,
+      "diameterDeg": 0.53754,
+      "nextPerigee": {
+        "utc": "2026-03-22T11:34:44Z",
+        "distanceKm": 366884.6
+      },
+      "nextApogee": {
+        "utc": "2026-04-07T08:25:43Z",
+        "distanceKm": 404940.4
+      }
+    },
+    {
+      "utc": "2026-06-20T22:00:00Z",
+      "lastNewUtc": "2026-06-15T02:54:15Z",
+      "ageDays": 5.7957,
+      "nextPhases": [
+        {
+          "quarter": 1,
+          "utc": "2026-06-21T21:55:30Z"
+        },
+        {
+          "quarter": 2,
+          "utc": "2026-06-29T23:56:39Z"
+        },
+        {
+          "quarter": 3,
+          "utc": "2026-07-07T19:29:04Z"
+        },
+        {
+          "quarter": 0,
+          "utc": "2026-07-14T09:43:34Z"
+        }
+      ],
+      "distanceKm": 382635.8,
+      "diameterDeg": 0.52032,
+      "nextPerigee": {
+        "utc": "2026-07-13T07:48:54Z",
+        "distanceKm": 359105.2
+      },
+      "nextApogee": {
+        "utc": "2026-06-28T06:53:43Z",
+        "distanceKm": 406275.7
+      }
+    },
+    {
+      "utc": "2026-10-20T22:00:00Z",
+      "lastNewUtc": "2026-10-10T15:50:03Z",
+      "ageDays": 10.2569,
+      "nextPhases": [
+        {
+          "quarter": 2,
+          "utc": "2026-10-26T04:11:42Z"
+        },
+        {
+          "quarter": 3,
+          "utc": "2026-11-01T20:28:28Z"
+        },
+        {
+          "quarter": 0,
+          "utc": "2026-11-09T07:02:12Z"
+        },
+        {
+          "quarter": 1,
+          "utc": "2026-11-17T11:47:42Z"
+        }
+      ],
+      "distanceKm": 394960.0,
+      "diameterDeg": 0.50408,
+      "nextPerigee": {
+        "utc": "2026-10-28T18:12:23Z",
+        "distanceKm": 364388.5
+      },
+      "nextApogee": {
+        "utc": "2026-11-13T17:58:24Z",
+        "distanceKm": 405648.4
+      }
+    },
+    {
+      "utc": "2026-12-20T23:00:00Z",
+      "lastNewUtc": "2026-12-09T00:51:51Z",
+      "ageDays": 11.9223,
+      "nextPhases": [
+        {
+          "quarter": 2,
+          "utc": "2026-12-24T01:28:24Z"
+        },
+        {
+          "quarter": 3,
+          "utc": "2026-12-30T18:59:33Z"
+        },
+        {
+          "quarter": 0,
+          "utc": "2027-01-07T20:24:14Z"
+        },
+        {
+          "quarter": 1,
+          "utc": "2027-01-15T20:34:32Z"
+        }
+      ],
+      "distanceKm": 367281.7,
+      "diameterDeg": 0.54207,
+      "nextPerigee": {
+        "utc": "2026-12-24T08:40:05Z",
+        "distanceKm": 356648.7
+      },
+      "nextApogee": {
+        "utc": "2027-01-07T08:25:29Z",
+        "distanceKm": 406600.5
+      }
+    },
+    {
+      "utc": "2026-10-31T23:00:00Z",
+      "lastNewUtc": "2026-10-10T15:50:03Z",
+      "ageDays": 21.2986,
+      "nextPhases": [
+        {
+          "quarter": 3,
+          "utc": "2026-11-01T20:28:28Z"
+        },
+        {
+          "quarter": 0,
+          "utc": "2026-11-09T07:02:12Z"
+        },
+        {
+          "quarter": 1,
+          "utc": "2026-11-17T11:47:42Z"
+        },
+        {
+          "quarter": 2,
+          "utc": "2026-11-24T14:53:44Z"
+        }
+      ],
+      "distanceKm": 369785.2,
+      "diameterDeg": 0.5384,
+      "nextPerigee": {
+        "utc": "2026-11-25T21:10:34Z",
+        "distanceKm": 359335.4
+      },
+      "nextApogee": {
+        "utc": "2026-11-13T17:58:24Z",
+        "distanceKm": 405648.4
+      }
+    },
+    {
+      "utc": "2026-11-05T23:00:00Z",
+      "lastNewUtc": "2026-10-10T15:50:03Z",
+      "ageDays": 26.2986,
+      "nextPhases": [
+        {
+          "quarter": 0,
+          "utc": "2026-11-09T07:02:12Z"
+        },
+        {
+          "quarter": 1,
+          "utc": "2026-11-17T11:47:42Z"
+        },
+        {
+          "quarter": 2,
+          "utc": "2026-11-24T14:53:44Z"
+        },
+        {
+          "quarter": 3,
+          "utc": "2026-12-01T06:08:40Z"
+        }
+      ],
+      "distanceKm": 386889.8,
+      "diameterDeg": 0.5146,
+      "nextPerigee": {
+        "utc": "2026-11-25T21:10:34Z",
+        "distanceKm": 359335.4
+      },
+      "nextApogee": {
+        "utc": "2026-11-13T17:58:24Z",
+        "distanceKm": 405648.4
+      }
+    },
+    {
+      "utc": "2026-11-12T23:00:00Z",
+      "lastNewUtc": "2026-11-09T07:02:12Z",
+      "ageDays": 3.6651,
+      "nextPhases": [
+        {
+          "quarter": 1,
+          "utc": "2026-11-17T11:47:42Z"
+        },
+        {
+          "quarter": 2,
+          "utc": "2026-11-24T14:53:44Z"
+        },
+        {
+          "quarter": 3,
+          "utc": "2026-12-01T06:08:40Z"
+        },
+        {
+          "quarter": 0,
+          "utc": "2026-12-09T00:51:51Z"
+        }
+      ],
+      "distanceKm": 405333.1,
+      "diameterDeg": 0.49118,
+      "nextPerigee": {
+        "utc": "2026-11-25T21:10:34Z",
+        "distanceKm": 359335.4
+      },
+      "nextApogee": {
+        "utc": "2026-11-13T17:58:24Z",
+        "distanceKm": 405648.4
+      }
+    },
+    {
+      "utc": "2027-02-01T00:00:00Z",
+      "lastNewUtc": "2027-01-07T20:24:14Z",
+      "ageDays": 24.1498,
+      "nextPhases": [
+        {
+          "quarter": 0,
+          "utc": "2027-02-06T15:56:05Z"
+        },
+        {
+          "quarter": 1,
+          "utc": "2027-02-14T07:58:23Z"
+        },
+        {
+          "quarter": 2,
+          "utc": "2027-02-20T23:23:34Z"
+        },
+        {
+          "quarter": 3,
+          "utc": "2027-02-28T05:16:29Z"
+        }
+      ],
+      "distanceKm": 402969.3,
+      "diameterDeg": 0.49406,
+      "nextPerigee": {
+        "utc": "2027-02-19T07:37:11Z",
+        "distanceKm": 361028.4
+      },
+      "nextApogee": {
+        "utc": "2027-02-03T13:42:35Z",
+        "distanceKm": 406165.6
+      }
+    }
+  ]
+}

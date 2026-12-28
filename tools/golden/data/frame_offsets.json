@@ -1,0 +1,47 @@
+[
+  {
+    "id": "M31",
+    "raHours": 0.712306,
+    "decDeg": 41.2689,
+    "eastArcmin": 30.0,
+    "northArcmin": 0.0,
+    "centreRaHours": 0.7566525248274283,
+    "centreDecDeg": 41.26698559805929
+  },
+  {
+    "id": "M31",
+    "raHours": 0.712306,
+    "decDeg": 41.2689,
+    "eastArcmin": -12.5,
+    "northArcmin": 20.0,
+    "centreRaHours": 0.6937327722406805,
+    "centreDecDeg": 41.60189328246106
+  },
+  {
+    "id": "M42",
+    "raHours": 5.58814,
+    "decDeg": -5.3911,
+    "eastArcmin": 0.0,
+    "northArcmin": -45.0,
+    "centreRaHours": 5.58814,
+    "centreDecDeg": -6.141057167578765
+  },
+  {
+    "id": "Polaris",
+    "raHours": 2.530301,
+    "decDeg": 89.2641,
+    "eastArcmin": 20.0,
+    "northArcmin": 10.0,
+    "centreRaHours": 4.55382079074251,
+    "centreDecDeg": 89.34035529924691
+  },
+  {
+    "id": "RA0",
+    "raHours": 0.01,
+    "decDeg": 10.0,
+    "eastArcmin": -60.0,
+    "northArcmin": 5.0,
+    "centreRaHours": 23.942294618723206,
+    "centreDecDeg": 10.08178180247732
+  }
+]

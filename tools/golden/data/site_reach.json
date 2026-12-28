@@ -1,0 +1,99 @@
+{
+  "site": {
+    "latitudeDeg": 50.0755,
+    "longitudeDeg": 14.4378,
+    "elevationM": 250.0
+  },
+  "horizon": {
+    "effectiveFrom": "2026-02-01",
+    "points": [
+      {
+        "azimuthDeg": 0.0,
+        "altitudeDeg": 10.0
+      },
+      {
+        "azimuthDeg": 90.0,
+        "altitudeDeg": 20.0
+      },
+      {
+        "azimuthDeg": 150.0,
+        "altitudeDeg": 20.0
+      },
+      {
+        "azimuthDeg": 165.0,
+        "altitudeDeg": 60.0
+      },
+      {
+        "azimuthDeg": 195.0,
+        "altitudeDeg": 60.0
+      },
+      {
+        "azimuthDeg": 210.0,
+        "altitudeDeg": 20.0
+      },
+      {
+        "azimuthDeg": 270.0,
+        "altitudeDeg": 15.0
+      }
+    ],
+    "floorDeg": 20.0
+  },
+  "flatDeg": 30.0,
+  "cases": [
+    {
+      "declinationDeg": -40.0,
+      "horizonHours": 0.0,
+      "flatHours": 0.0
+    },
+    {
+      "declinationDeg": -30.0,
+      "horizonHours": 0.0,
+      "flatHours": 0.0
+    },
+    {
+      "declinationDeg": -20.0,
+      "horizonHours": 0.0,
+      "flatHours": 0.0
+    },
+    {
+      "declinationDeg": -10.0,
+      "horizonHours": 1.0722,
+      "flatHours": 0.0
+    },
+    {
+      "declinationDeg": 0.0,
+      "horizonHours": 2.6203,
+      "flatHours": 5.1623
+    },
+    {
+      "declinationDeg": 10.0,
+      "horizonHours": 3.8472,
+      "flatHours": 7.2496
+    },
+    {
+      "declinationDeg": 25.0,
+      "horizonHours": 11.7325,
+      "flatHours": 9.6266
+    },
+    {
+      "declinationDeg": 40.0,
+      "horizonHours": 14.3445,
+      "flatHours": 11.8579
+    },
+    {
+      "declinationDeg": 55.0,
+      "horizonHours": 18.7522,
+      "flatHours": 14.6773
+    },
+    {
+      "declinationDeg": 70.0,
+      "horizonHours": 23.9345,
+      "flatHours": 23.9345
+    },
+    {
+      "declinationDeg": 85.0,
+      "horizonHours": 23.9345,
+      "flatHours": 23.9345
+    }
+  ]
+}

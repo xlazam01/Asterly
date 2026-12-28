@@ -1,0 +1,13 @@
+﻿{
+  "schemaVersion": 1,
+  "name": "example",
+  "target": "NGC3031",
+  "state": "active",
+  "framing": "single",
+  "goals": [
+    { "filter": "L-Pro", "hours": 8 }
+  ],
+  "progress": [
+    { "filter": "L-Pro", "hours": 3, "source": "manual" }
+  ]
+}

@@ -1,0 +1,18 @@
+# Accepted sanitize warnings (owner OK, 2026-11-17). One Python regex per line, matched against "path:text".
+# The User-Agent hint shows the reserved example address, not a real one.
+^src/Planner\.App/ViewModels/SettingsViewModel\.cs:.*such as Asterly/0\.1 you@example\.com
+# Lines the scan of the whole tree reports for the public repo (owner OK, 2026-12-28); none is personal.
+# Clock patterns in test regexes, which look like a drive letter.
+^tests/Planner\.(App|Cli|Core|Export\.Nina)\.Tests/\w+\.cs:.*Assert\.Matches\(@"[^"]*\\d\\d.\\d\\d
+# Why a Windows folder as a git remote is stored as a file URL.
+^tests/Planner\.(App|Sync)\.Tests/NoSshWait\.cs:.*for the host "C"
+^src/Planner\.Sync/DataSync\.cs:.*as the ssh host "C"
+^docs/data-sync\.md:.*as the ssh host `C`
+# Made-up folders in tests.
+^tests/Planner\.App\.Tests/SettingsAppTests\.cs:.*nowhere
+^tests/Planner\.Data\.Tests/FrameHeaderReaderTests\.cs:.*new ScannedFolder\(
+^tests/Planner\.Data\.Tests/SiteFileTests\.cs:.*DataFolder\.Resolve\(
+# An example address in a message and its tests, and the sample login of RFC 7616.
+^src/Planner\.Export\.Nina/NinaApi\.cs:.*such as localhost or 192\.168\.1\.20\.
+^tests/Planner\.Export\.Nina\.Tests/NinaApiTests\.cs:.*"(http://)?192\.168\.1\.20
+^tests/Planner\.Core\.Tests/SiteDeviceClientsTests\.cs:.*realm="http-auth@example\.org"

@@ -1,0 +1,2 @@
+{ "schemaVersion": 1, "name": "andromeda-mosaic", "target": "NGC0224", "state": "active", "framing": "mosaic",
+  "goals": [ { "filter": "L-Pro", "hours": 12 } ], "progress": [ { "filter": "L-Pro", "hours": 5, "source": "manual" } ] }

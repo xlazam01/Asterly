@@ -1,0 +1,206 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Planner.App.ViewModels"
+             xmlns:core="using:Planner.Core"
+             xmlns:ctl="using:Planner.App.Controls"
+             xmlns:views="using:Planner.App.Views"
+             x:Class="Planner.App.Views.ConditionsView"
+             x:DataType="vm:MainViewModel">
+  <UserControl.Styles>
+    <Style Selector="Button.bestCard">
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.bestCard.selected">
+      <Setter Property="BorderBrush" Value="{DynamicResource AsterlyLineBrush}" />
+    </Style>
+    <Style Selector="Button.bestCard.selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="BorderBrush" Value="{DynamicResource AsterlyLineBrush}" />
+    </Style>
+    <!-- A week night's edge: the planned night in the line colour, the others in AsterlyWeekEdgeBrush (a thin rule in the light look). -->
+    <Style Selector="ItemsControl#WeekStrip Button">
+      <Setter Property="BorderBrush" Value="{DynamicResource AsterlyWeekEdgeBrush}" />
+    </Style>
+    <Style Selector="ItemsControl#WeekStrip Button.planned">
+      <Setter Property="BorderBrush" Value="{DynamicResource AsterlyLineBrush}" />
+    </Style>
+    <!-- #183: narrow week cards keep the date, the rating, the bar and the clear hours on one line each; the rest is in the tooltip. -->
+    <Style Selector="ItemsControl#WeekStrip TextBlock.weekRating">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="ItemsControl#WeekStrip.compact :is(Control).weekDetail">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="ItemsControl#WeekStrip.compact TextBlock">
+      <Setter Property="TextWrapping" Value="NoWrap" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+  </UserControl.Styles>
+  <ScrollViewer x:Name="TodayScroller">
+    <StackPanel>
+      <ctl:CardMenu x:Name="TodayCardMenu" Margin="16,8,16,0" />
+    <!-- #70: what a first run lacks, and the way to add it; gone once a Site and a Rig exist. -->
+    <Border x:Name="FirstRunPanel" IsVisible="{Binding ShowFirstRun}" Margin="16,12,16,4" Padding="16,12" MaxWidth="760" HorizontalAlignment="Left"
+            BorderThickness="1" BorderBrush="{DynamicResource AsterlyLineBrush}" CornerRadius="4">
+      <StackPanel Spacing="10">
+        <TextBlock x:Name="FirstRunTitle" Text="{Binding FirstRunTitle}" FontSize="18" FontWeight="SemiBold" Classes="serif" TextWrapping="Wrap" />
+        <StackPanel Spacing="6" IsVisible="{Binding NeedsSite}">
+          <TextBlock Text="{Binding NeedsSiteText}" TextWrapping="Wrap" />
+          <Button x:Name="OpenSitesFolderButton" Content="Open the sites folder" Command="{Binding OpenSitesFolderCommand}" />
+        </StackPanel>
+        <StackPanel Spacing="6" IsVisible="{Binding NeedsRig}">
+          <TextBlock Text="{Binding NeedsRigText}" TextWrapping="Wrap" />
+          <Button x:Name="OpenRigSettingsButton" Content="Add a Rig in Settings, Rigs" Command="{Binding OpenRigSettingsCommand}" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+    <StackPanel x:Name="TodayContent" Margin="16,8" Spacing="10"
+                IsVisible="{Binding Conditions, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <!-- No headline above the keogram (owner, 2026-10-30): the verdict word is in the dial's centre, the plan time in the status bar
+           and the warnings in the keogram's warnings ring. Only the no-forecast note stays here. -->
+      <TextBlock x:Name="VerdictNote" Text="{Binding VerdictNote}" FontSize="13" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap"
+                 IsVisible="{Binding VerdictNote, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+      <!-- The keogram and the cards share the width; the cards stay between 300 px (their titles fit) and 520 px (#101), with the keogram's
+           readout under them. Under 660 px the cards go below the keogram instead of squeezing it away. The keogram takes the larger share
+           (#168 feedback); its size is fitted in code so the week strip stays in view and the dial never grows as the window narrows (#184). -->
+      <ctl:AdaptiveSplit x:Name="TodaySplit" SideShare="0.36" SideMin="300" SideMax="520" Gap="24" StackBelow="660">
+        <ctl:KeogramFit Grid.Column="0" WidthCap="{Binding KeogramMaxWidth}" HorizontalAlignment="Left">
+            <!-- No caption and no tooltip on the dial (owner, 2026-10-31): the ring names stand in its gap. -->
+            <Viewbox x:Name="KeogramBox" Stretch="Uniform" HorizontalAlignment="Left">
+              <ctl:KeogramView x:Name="NightKeogram" Keogram="{Binding NightKeogram}" />
+            </Viewbox>
+        </ctl:KeogramFit>
+        <StackPanel Grid.Column="1" Spacing="14" VerticalAlignment="Center">
+          <TextBlock x:Name="BestTitleText" Text="{Binding BestTitle}" FontSize="13" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+          <TextBlock x:Name="NoTargetsNote" Text="{Binding NoTargetsNote}" FontSize="15" TextWrapping="Wrap"
+                     IsVisible="{Binding NoTargetsNote, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <!-- #381: a No-go night is not a dead end: one button to the next good night. -->
+          <Button x:Name="GoToNextNightButton" Classes="primary" Content="{Binding NextGoodNightText}" Command="{Binding GoToNextGoodNightCommand}"
+                  IsVisible="{Binding HasNextGoodNight}" HorizontalAlignment="Left" />
+          <ItemsControl x:Name="BestPicksList" ItemsSource="{Binding BestPicks}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:BestPickViewModel">
+                <!-- #290: the card takes the column's whole width, so the name is not cut; Pick and Export sit side by side under it. -->
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="4" Margin="0,0,0,8">
+                <!-- Two lines whatever the width: the title on its own line, trimmed, so a narrow column cannot wrap it letter by letter;
+                     the border is always 2 px and only its colour marks the choice, so choosing a card moves nothing. -->
+                <Button Classes="bestCard" Classes.selected="{Binding IsSelected}" Command="{Binding SelectCommand}" AutomationProperties.Name="{Binding Spoken}"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="12,8">
+                  <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="4">
+                    <Panel Grid.RowSpan="4" Width="18" Height="18" VerticalAlignment="Center">
+                      <Ellipse Stroke="{DynamicResource AsterlyLineBrush}" StrokeThickness="2" />
+                      <Ellipse Fill="{DynamicResource AsterlyLineBrush}" Margin="4" IsVisible="{Binding IsSelected}" />
+                    </Panel>
+                    <DockPanel Grid.Column="1">
+                      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="4" Margin="8,0,0,0" VerticalAlignment="Center">
+                        <ctl:SignalMark Level="{Binding Pick.Score.Level}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Pick.ScoreText}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}" />
+                        <!-- #245: project and favourite points beside the hours-and-framing score, not in its colour. -->
+                        <TextBlock x:Name="BestScoreExtra" Text="{Binding Pick.ScoreExtra}" FontSize="12" FontWeight="SemiBold"
+                                   IsVisible="{Binding Pick.ScoreExtra, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                      </StackPanel>
+                      <TextBlock Classes="bestTitle" Text="{Binding Pick.Title}" FontWeight="SemiBold"
+                                 TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
+                    <!-- #183: the hours and the Moon distance wrap rather than cut. The window has a line of its own on every card, so a
+                         window with two stretches never makes one card taller than the other (docs/adr/0008: the wider Source Sans figures). -->
+                    <WrapPanel Grid.Row="1" Grid.Column="1" ItemSpacing="8" LineSpacing="2">
+                      <TextBlock Text="{Binding HoursAndMode}" FontSize="15" VerticalAlignment="Center" />
+                      <Border CornerRadius="8" BorderThickness="1" BorderBrush="{DynamicResource AsterlyLineBrush}" Padding="6,0" VerticalAlignment="Center"
+                              IsVisible="{Binding Moon, Converter={x:Static ObjectConverters.IsNotNull}}">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                          <ctl:SignalMark Level="{Binding Moon.Level}" VerticalAlignment="Center" />
+                          <TextBlock Text="{Binding Moon.Label}" FontSize="12" />
+                        </StackPanel>
+                      </Border>
+                    </WrapPanel>
+                    <TextBlock x:Name="BestWindow" Grid.Row="2" Grid.Column="1" Text="{Binding Pick.Window}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}"
+                               TextTrimming="CharacterEllipsis" AutomationProperties.Name="Usable window" />
+                    <!-- #127: the project on its own line, so the badge and the goals show whole. -->
+                    <DockPanel Grid.Row="3" Grid.Column="1">
+                      <Border DockPanel.Dock="Right" IsVisible="{Binding IsActiveProject}" BorderBrush="{DynamicResource AsterlyUsableBrush}" BorderThickness="1"
+                              CornerRadius="8" Padding="7,0" Margin="8,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Active" FontSize="12" />
+                      </Border>
+                      <TextBlock Text="{Binding Pick.Subtitle}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    </DockPanel>
+                  </Grid>
+                </Button>
+                <!-- #262: when every Preflight check for the target passes, the card also goes straight to its Export. -->
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
+                  <Button Content="Pick &#x203A;" Command="{Binding OpenCommand}" />
+                  <!-- #382: only the chosen card's Export is the primary button; the others are secondary, so one screen has one first action. -->
+                  <Button x:Name="BestCardExportButton" Classes.primary="{Binding IsSelected}" Content="Export &#x203A;" Command="{Binding ExportCommand}" IsVisible="{Binding CanExport}" />
+                </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <!-- No readout table under the cards (#388): the hour pointed at, or now, is the ring on each bar of The night. -->
+        </StackPanel>
+      </ctl:AdaptiveSplit>
+
+      <!-- #183: seven equal columns at every width, with no sideways scrolling; under 130 px a card turns compact instead of wrapping. -->
+      <ItemsControl x:Name="WeekStrip" ItemsSource="{Binding WeekNights}" Grid.IsSharedSizeScope="True" ctl:Compact.Below="910">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <UniformGrid Rows="1" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:WeekNightViewModel">
+            <Button Command="{Binding PlanCommand}" AutomationProperties.Name="{Binding Spoken}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Top" Margin="2"
+                    Padding="6,6" Opacity="{Binding Fade}" BorderThickness="{Binding IsPlanned, Converter={x:Static vm:WeekNightViewModel.PlannedBorder}}"
+                    Classes.planned="{Binding IsPlanned}">
+              <!-- The rows above the bar share their heights across the seven cards (the date with "Outlook", the rating however it wraps),
+                   so every card's bar sits at the same height and the bars read as one line. -->
+              <Grid RowSpacing="2">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" SharedSizeGroup="WeekHead" />
+                  <RowDefinition Height="Auto" SharedSizeGroup="WeekRating" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Spacing="2">
+                <TextBlock Classes="weekDate" Text="{Binding Row.DateLabel}" FontWeight="SemiBold" FontSize="13" />
+                <!-- #138: an outlook night says so in words, with the card faded and its clear bar lighter (brightness, not hue). #384: the word is
+                     a corner tag on the icon's row, so the icon and verdict sit at the same height on every card. -->
+                <Grid ColumnDefinitions="*,Auto">
+                  <ctl:SkyIcon Sky="{Binding Row.Sky}" HorizontalAlignment="Left" Margin="0,2" />
+                  <Border Grid.Column="1" BorderThickness="1" BorderBrush="{DynamicResource AsterlyDimBrush}" CornerRadius="3" Padding="3,0"
+                          VerticalAlignment="Top" IsVisible="{Binding Row.Outlook}">
+                    <TextBlock Text="Outlook" FontSize="11" />
+                  </Border>
+                </Grid>
+                </StackPanel>
+                <!-- #128: the rating's level as a mark as well as the word, so Go and No-go differ at night too. -->
+                <Grid Grid.Row="1" ColumnDefinitions="Auto,*" ColumnSpacing="5" VerticalAlignment="Top">
+                  <ctl:SignalMark Level="{Binding ClearGauge.Level}" VerticalAlignment="Top" Margin="0,4,0,0"
+                                  IsVisible="{Binding ClearGauge, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  <TextBlock Grid.Column="1" Classes="weekRating" Text="{Binding RatingText}" />
+                </Grid>
+                <StackPanel Grid.Row="2" Spacing="2">
+                <ctl:GaugeBar Gauge="{Binding ClearGauge}" Height="6" Margin="0,2" Opacity="{Binding GaugeFade}"
+                              IsVisible="{Binding ClearGauge, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <TextBlock Text="{Binding Row.ClearText, TargetNullValue='–'}" FontSize="12" />
+                <TextBlock Classes="weekDetail" Text="{Binding Row.DarkText}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}" />
+                <TextBlock Classes="weekDetail" Text="{Binding Row.MoonShort}" FontSize="12" TextWrapping="Wrap" />
+                <!-- In a panel of its own, as its own IsVisible binding would win over the compact style. -->
+                <Panel Classes="weekDetail">
+                  <!-- A fixed slot on every card: "–" where the night has no seeing (#384). -->
+                  <TextBlock Text="{Binding Row.SeeingText, TargetNullValue='Seeing –'}" FontSize="12" TextWrapping="Wrap" />
+                </Panel>
+                </StackPanel>
+              </Grid>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <TextBlock Text="{Binding WeekNote}" Opacity="{DynamicResource AsterlySecondaryOpacity}" FontSize="12" TextWrapping="Wrap"
+                 IsVisible="{Binding WeekNote, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <!-- The forecast services' attribution is in the status bar, beside their status. -->
+    </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
+

@@ -1,0 +1,88 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Planner.App.ViewModels"
+        xmlns:views="using:Planner.App.Views"
+        xmlns:ctl="using:Planner.App.Controls"
+        x:Class="Planner.App.Views.StartupWindow"
+        x:DataType="vm:StartupViewModel"
+        RequestedThemeVariant="{Binding Theme}" Background="{DynamicResource AsterlyWindowBrush}"
+        FontWeight="{Binding BodyFontWeight}" ctl:TextRendering.Mode="{Binding TextRendering}"
+        WindowStartupLocation="CenterScreen" Title="Asterly" Icon="/Assets/asterly.ico" Width="900" Height="660" MinWidth="640" MinHeight="480">
+  <Window.DataTemplates>
+    <!-- #338: one source per line. The mark (circle, triangle, square, hollow ring) and the word carry the state, not the colour alone. -->
+    <DataTemplate DataType="vm:StartupLineViewModel">
+      <Grid ColumnDefinitions="20,210,110,*,Auto" Margin="0,3">
+        <ctl:SignalMark Level="{Binding Level}" VerticalAlignment="Top" Margin="0,4,0,0" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Top">
+          <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding RequiredText}" FontSize="11" VerticalAlignment="Center" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+        </StackPanel>
+        <TextBlock Grid.Column="2" Text="{Binding WordText}" />
+        <TextBlock Grid.Column="3" Text="{Binding Detail}" TextWrapping="Wrap" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}" />
+        <Button Grid.Column="4" Classes="chip" Content="Open in Settings" Margin="8,0,0,0" VerticalAlignment="Top"
+                IsVisible="{Binding HasSettingsLink}" Command="{Binding OpenSettingsCommand}" />
+      </Grid>
+    </DataTemplate>
+  </Window.DataTemplates>
+
+  <Window.Styles>
+    <!-- #448: Ko-fi's button is shown as it is: no frame or hover fill of the window's buttons around it. -->
+    <Style Selector="Button.kofi">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="Button.kofi:pointerover /template/ ContentPresenter, Button.kofi:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="Auto,*" Margin="24,20">
+    <StackPanel Spacing="4" Margin="0,0,0,12">
+      <TextBlock Text="Asterly" Classes="serif" FontSize="26" FontWeight="SemiBold" />
+      <StackPanel Orientation="Horizontal" Spacing="10">
+        <TextBlock x:Name="StartupHeadline" Text="{Binding Headline}" FontSize="16" />
+        <ProgressBar IsIndeterminate="True" Width="120" VerticalAlignment="Center" IsVisible="{Binding IsChecking}" />
+      </StackPanel>
+    </StackPanel>
+
+    <!-- The checks. -->
+    <Grid Grid.Row="1" RowDefinitions="*,Auto,Auto" IsVisible="{Binding !IsWizard}">
+      <ScrollViewer>
+        <StackPanel>
+          <ItemsControl x:Name="StartupLines" ItemsSource="{Binding Lines}" />
+          <!-- #448: the active Site's devices, each line as its read finishes. -->
+          <ItemsControl x:Name="StartupDeviceLines" ItemsSource="{Binding DeviceLines}" />
+        </StackPanel>
+      </ScrollViewer>
+      <WrapPanel Grid.Row="1" x:Name="StartupFixes" Orientation="Horizontal" Margin="0,12,0,0" IsVisible="{Binding IsStopped}">
+        <Button x:Name="CheckAgainButton" Content="Check again" Command="{Binding CheckAgainCommand}" Margin="0,0,8,8" />
+        <Button x:Name="StartWizardButton" Content="Start the first start wizard" Command="{Binding StartWizardCommand}" Margin="0,0,8,8"
+                IsVisible="{Binding CanStartWizard}" />
+        <Button x:Name="ChooseDataFolderButton" Content="Choose data folder" Command="{Binding ChooseDataFolderCommand}" Margin="0,0,8,8"
+                IsVisible="{Binding CanChooseDataFolder}" />
+        <Button x:Name="OpenFolderButton" Content="Open folder" Command="{Binding OpenFolderCommand}" Margin="0,0,8,8"
+                IsVisible="{Binding CanOpenFolder}" />
+        <Button x:Name="OpenSettingsButton" Content="Open Settings" Command="{Binding OpenSettingsCommand}" Margin="0,0,8,8" />
+        <Button x:Name="QuitButton" Content="Quit" Command="{Binding QuitCommand}" Margin="0,0,8,8" />
+      </WrapPanel>
+
+      <!-- #448, docs/adr/0012: the motto and Ko-fi's official dark button, once per start; at night the plain link instead. -->
+      <StackPanel Grid.Row="2" x:Name="StartupSupport" Orientation="Horizontal" Spacing="14" Margin="0,14,0,0">
+        <TextBlock x:Name="StartupMotto" Text="{Binding MottoText}" VerticalAlignment="Center" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}" />
+        <Button x:Name="KofiButton" Classes="kofi" Command="{Binding OpenSupportCommand}" IsVisible="{Binding ShowSupportButton}"
+                Cursor="Hand" AutomationProperties.Name="{Binding SupportText}">
+          <Image Source="/Assets/kofi/support_me_on_kofi_dark.png" Height="36" Stretch="Uniform" />
+        </Button>
+        <HyperlinkButton x:Name="KofiLink" Content="{Binding SupportText}" Command="{Binding OpenSupportCommand}" IsVisible="{Binding ShowSupportLink}"
+                         VerticalAlignment="Center" />
+      </StackPanel>
+    </Grid>
+
+    <!-- #339: the first start wizard, in the same window. -->
+    <Panel Grid.Row="1" IsVisible="{Binding IsWizard}">
+      <views:WizardView x:Name="WizardPanel" DataContext="{Binding Wizard}" />
+    </Panel>
+  </Grid>
+</Window>

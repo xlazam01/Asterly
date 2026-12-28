@@ -1,0 +1,1006 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Planner.App.ViewModels"
+             xmlns:ctl="using:Planner.App.Controls"
+             xmlns:views="using:Planner.App.Views"
+             xmlns:app="using:Planner.App"
+             x:Class="Planner.App.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+  <UserControl.Styles>
+    <!-- #388: a caption is behind a small round "i" beside its label, open on a click and shut on the next; never a tooltip. -->
+    <Style Selector="ToggleButton.info">
+      <Setter Property="Width" Value="22" />
+      <Setter Property="Height" Value="22" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="11" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+  <UserControl.Resources>
+    <!-- #412: a part another Rig also uses is marked beside its slot: two overlapping squares and the words, in the text colour so night mode keeps it. -->
+    <DataTemplate x:Key="SharedMark" x:DataType="x:String">
+      <Border BorderBrush="{DynamicResource AsterlyLineBrush}" BorderThickness="1" CornerRadius="10" Padding="7,2" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal" Spacing="5">
+          <Canvas Width="13" Height="11" VerticalAlignment="Center">
+            <Rectangle Width="8" Height="7" Stroke="{Binding #SharedMarkText.Foreground}" StrokeThickness="1.2" />
+            <Rectangle Width="8" Height="7" Canvas.Left="4" Canvas.Top="3" Stroke="{Binding #SharedMarkText.Foreground}" StrokeThickness="1.2" />
+          </Canvas>
+          <TextBlock x:Name="SharedMarkText" Text="{Binding StringFormat='Shared with {0}'}" FontSize="12" TextTrimming="CharacterEllipsis" MaxWidth="260" />
+        </StackPanel>
+      </Border>
+    </DataTemplate>
+  </UserControl.Resources>
+  <UserControl.DataTemplates>
+    <!-- SYNC-025 (#325): a sync changed the file under unsaved edits. Both whole versions, as the Sync tab lists a conflict; one is kept. -->
+    <DataTemplate DataType="vm:EditorSyncChoice">
+      <Border Classes="card" BorderBrush="{DynamicResource AsterlyLineBrush}" BorderThickness="2">
+        <StackPanel Spacing="8">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+            <ctl:SignalMark Level="Yellow" VerticalAlignment="Top" Margin="0,3,0,0" />
+            <TextBlock Grid.Column="1" Text="{Binding Heading}" TextWrapping="Wrap" FontWeight="SemiBold" />
+          </Grid>
+          <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="6">
+            <TextBlock TextWrapping="Wrap" VerticalAlignment="Center"><Run Text="This computer: " /><Run Text="{Binding MineText}" /></TextBlock>
+            <Button Grid.Column="1" Classes="primary" Content="Keep this computer's" Command="{Binding KeepMineCommand}" HorizontalAlignment="Stretch" />
+            <TextBlock Grid.Row="1" TextWrapping="Wrap" VerticalAlignment="Center"><Run Text="The repo: " /><Run Text="{Binding TheirsText}" /></TextBlock>
+            <Button Grid.Row="1" Grid.Column="1" Content="Take the repo's" Command="{Binding TakeTheirsCommand}" HorizontalAlignment="Stretch" />
+          </Grid>
+        </StackPanel>
+      </Border>
+    </DataTemplate>
+  </UserControl.DataTemplates>
+  <ScrollViewer>
+    <Grid Margin="0,4,14,16">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" MaxWidth="1000" />
+      <ColumnDefinition Width="Auto" />
+    </Grid.ColumnDefinitions>
+    <StackPanel Spacing="14">
+      <!-- #129: Back always at the same place, first; one Save bar for every tab, shown while something is unsaved. -->
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+        <Button x:Name="SettingsBackButton" Content="&#x2039; Back" Command="{Binding CloseCommand}" AutomationProperties.Name="Close the settings (Esc)" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="1" Text="Settings" FontSize="24" FontWeight="SemiBold" Classes="serif" VerticalAlignment="Center" />
+        <Button x:Name="SettingsResetButton" Grid.Column="2" Content="Reset all to defaults" Command="{Binding ResetCommand}" IsVisible="{Binding HasSaveAndReset}" VerticalAlignment="Center" />
+      </Grid>
+      <!-- #188: the bar keeps its place while nothing is unsaved, so a change never pushes the page down under the pointer. -->
+      <Border x:Name="SettingsSaveBar" Classes="card" Height="104">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+            <Button x:Name="SettingsSaveButton" Classes="primary" Content="Save" Command="{Binding SaveCommand}" IsEnabled="{Binding HasChanges}" />
+            <Button x:Name="SettingsRevertButton" Content="Revert" Command="{Binding RevertCommand}" IsEnabled="{Binding HasChanges}" />
+          </StackPanel>
+          <!-- #323: what the last Save did, one line per tab, beside the Save button. The mark's shape tells the outcome
+               (disc saved, triangle warning, square refused); night mode draws it in brightness steps. -->
+          <ScrollViewer VerticalAlignment="Stretch"><StackPanel Spacing="6" VerticalAlignment="Center" Margin="0,0,12,0">
+            <TextBlock Text="{Binding ChangesText}" TextWrapping="Wrap" />
+            <ItemsControl x:Name="SettingsSaveResults" ItemsSource="{Binding SaveResults}" IsVisible="{Binding HasSaveResults}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:SaveResult">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" Margin="0,2">
+                    <ctl:SignalMark Level="{Binding Level}" VerticalAlignment="Top" Margin="0,3,0,0" />
+                    <TextBlock Grid.Column="1" Text="{Binding Text}" TextWrapping="Wrap" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel></ScrollViewer>
+        </DockPanel>
+      </Border>
+
+      <ListBox x:Name="SettingsTabs" ItemsSource="{Binding Tabs}" SelectedItem="{Binding SelectedTab}" HorizontalAlignment="Left">
+        <ListBox.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ListBox.ItemsPanel>
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="x:String">
+            <TextBlock Text="{Binding}" Padding="10,2" />
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <StackPanel x:Name="BasicSettings" Spacing="14" IsVisible="{Binding IsBasicTab}">
+        <TextBlock Text="Start and size" FontWeight="SemiBold" />
+        <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+          <!-- #387: the look is set in the top bar only, where it applies at once; two controls for it took two save rules. -->
+          <TextBlock Grid.Row="4" Text="Interface size" VerticalAlignment="Center" />
+          <ComboBox x:Name="SizeSetting" Grid.Row="4" Grid.Column="1" ItemsSource="{Binding SizeChoices}" SelectedItem="{Binding Size}" MinWidth="160" />
+          <TextBlock Grid.Row="1" Text="Site at start" VerticalAlignment="Center" />
+          <ComboBox x:Name="DefaultSiteSetting" Grid.Row="1" Grid.Column="1" ItemsSource="{Binding SiteChoices}" SelectedItem="{Binding DefaultSite}" MinWidth="160" />
+          <TextBlock Grid.Row="2" Text="Rig at start" VerticalAlignment="Center" />
+          <ComboBox x:Name="DefaultRigSetting" Grid.Row="2" Grid.Column="1" ItemsSource="{Binding RigChoices}" SelectedItem="{Binding DefaultRig}" MinWidth="160" />
+          <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="6" VerticalAlignment="Top" Margin="0,6,0,0">
+            <TextBlock Text="Sky pictures" VerticalAlignment="Center" />
+            <ToggleButton x:Name="SkyModeInfo" Classes="info" Content="i" AutomationProperties.Name="About sky pictures" />
+          </StackPanel>
+          <StackPanel Grid.Row="5" Grid.Column="1" Spacing="4">
+            <!-- #334: the same Online / Cached / Offline choice as the picture toolbar. -->
+            <ComboBox x:Name="SkyModeSetting" ItemsSource="{Binding SkyModes}" SelectedItem="{Binding SkyMode}" MinWidth="160" />
+            <TextBlock FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" IsVisible="{Binding #SkyModeInfo.IsChecked}"
+                       Text="Online downloads each picture from CDS hips2fits (NASA SkyView if CDS does not answer), finer than the NINA cache, which it uses only when the servers fail. Cached uses saved pictures and the NINA cache (set below) first and downloads only what is missing. Offline never asks a server. Only the target's position is sent. Applies when saved." />
+          </StackPanel>
+          <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="6" VerticalAlignment="Top" Margin="0,6,0,0">
+            <TextBlock Text="Forecast sources" VerticalAlignment="Center" />
+            <ToggleButton x:Name="ForecastInfo" Classes="info" Content="i" AutomationProperties.Name="About forecast sources" />
+          </StackPanel>
+          <StackPanel Grid.Row="3" Grid.Column="1" Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="16">
+              <CheckBox x:Name="WeatherOnStartSetting" Content="MET Norway forecast" IsChecked="{Binding WeatherOnStart}" />
+              <CheckBox x:Name="SeeingOnStartSetting" Content="7Timer seeing" IsChecked="{Binding SeeingOnStart}" />
+              <CheckBox x:Name="ModelsOnStartSetting" Content="Other models (Open-Meteo)" IsChecked="{Binding ModelsOnStart}" />
+            </StackPanel>
+            <TextBlock FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" IsVisible="{Binding #ForecastInfo.IsChecked}"
+                       Text="Used from the start and whenever Asterly plans; a change applies when saved. Each sends your Site's coordinates: to MET Norway rounded to 0.0001 degrees, to 7Timer! rounded to 0.001 degrees over plain HTTP, to Open-Meteo rounded to 0.01 degrees. The other models are asked only with MET Norway on and only show how far they agree with it; the verdict stays MET Norway's." />
+          </StackPanel>
+        </Grid>
+
+        <TextBlock Text="Folders" FontWeight="SemiBold" Margin="0,8,0,0" />
+        <ItemsControl x:Name="PathRows" ItemsSource="{Binding Paths}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:SettingRow">
+              <StackPanel Spacing="2" Margin="0,0,0,8">
+                <!-- #385: label | field | source | buttons, the same four columns on every line of every tab. -->
+                <Grid ColumnDefinitions="200,*,64,150" ColumnSpacing="12">
+                  <DockPanel>
+                    <ToggleButton x:Name="HintToggle" DockPanel.Dock="Right" Classes="info" Content="i" AutomationProperties.Name="About this setting"
+                                  IsVisible="{Binding Hint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <TextBlock Text="{Binding Label}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                  </DockPanel>
+                  <TextBox Grid.Column="1" Text="{Binding Text}" Watermark="{Binding Placeholder}" />
+                  <TextBlock Grid.Column="2" Text="{Binding Source}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" VerticalAlignment="Center" />
+                  <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8">
+                    <Button Content="Browse" Command="{Binding BrowseCommand}" IsVisible="{Binding CanBrowse}" />
+                    <Button Content="Reset" Command="{Binding ResetCommand}" IsEnabled="{Binding IsCustom}" />
+                  </StackPanel>
+                </Grid>
+                <TextBlock Text="{Binding Hint}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" Margin="212,0,0,0"
+                           IsVisible="{Binding #HintToggle.IsChecked}" />
+                <TextBlock Text="{Binding Error}" Classes="error" ctl:TextRendering.Mode="Antialias" Margin="212,0,0,0" TextWrapping="Wrap"
+                           IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <TextBlock Text="Network and lists" FontWeight="SemiBold" Margin="0,8,0,0" />
+        <ItemsControl x:Name="ValueRows" ItemsSource="{Binding Rows}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:SettingRow">
+              <StackPanel Spacing="2" Margin="0,0,0,8">
+                <!-- #385: label | field | source | buttons, the same four columns on every line of every tab. -->
+                <Grid ColumnDefinitions="200,*,64,150" ColumnSpacing="12">
+                  <DockPanel>
+                    <ToggleButton x:Name="HintToggle" DockPanel.Dock="Right" Classes="info" Content="i" AutomationProperties.Name="About this setting"
+                                  IsVisible="{Binding Hint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <TextBlock Text="{Binding Label}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                  </DockPanel>
+                  <TextBox Grid.Column="1" Text="{Binding Text}" Watermark="{Binding Placeholder}" />
+                  <TextBlock Grid.Column="2" Text="{Binding Source}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" VerticalAlignment="Center" />
+                  <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8">
+                    <Button Content="Browse" Command="{Binding BrowseCommand}" IsVisible="{Binding CanBrowse}" />
+                    <Button Content="Reset" Command="{Binding ResetCommand}" IsEnabled="{Binding IsCustom}" />
+                  </StackPanel>
+                </Grid>
+                <TextBlock Text="{Binding Hint}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" Margin="212,0,0,0"
+                           IsVisible="{Binding #HintToggle.IsChecked}" />
+                <TextBlock Text="{Binding Error}" Classes="error" ctl:TextRendering.Mode="Antialias" Margin="212,0,0,0" TextWrapping="Wrap"
+                           IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <!-- #447: the update check. Applies at once; one request to GitHub per start, with only the User-Agent Asterly/<version>. -->
+        <StackPanel x:Name="UpdatesSection" Spacing="6" IsVisible="{Binding Updater, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <TextBlock Text="Updates" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <ToggleButton x:Name="UpdatesInfo" Classes="info" Content="i" AutomationProperties.Name="About the update check" />
+          </StackPanel>
+          <StackPanel Spacing="6" DataContext="{Binding Updater}" x:DataType="vm:UpdaterViewModel">
+            <StackPanel Orientation="Horizontal" Spacing="16">
+              <CheckBox x:Name="CheckUpdatesSetting" Content="Check for updates at start" IsChecked="{Binding CheckAtStart}" />
+              <CheckBox x:Name="UpdatePreReleasesSetting" Content="Include pre-releases" IsChecked="{Binding IncludePreReleases}" />
+            </StackPanel>
+            <TextBlock FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" IsVisible="{Binding #UpdatesInfo.IsChecked}"
+                       Text="After the main window opens, Asterly asks GitHub once for the latest release. The request carries only the User-Agent Asterly and its version: no id, nothing about you or your night. Sky pictures set to Offline, or no network, skip it." />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button x:Name="CheckNowButton" Content="Check now" Command="{Binding CheckNowCommand}" />
+              <TextBlock x:Name="LastCheckText" Text="{Binding LastCheckText}" VerticalAlignment="Center" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            </StackPanel>
+            <TextBlock x:Name="CheckNowResult" Text="{Binding CheckText}" TextWrapping="Wrap"
+                       IsVisible="{Binding CheckText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          </StackPanel>
+        </StackPanel>
+
+        <!-- #339: the first start wizard again, on the data folder in use; a new Site or Rig is added, nothing is replaced. -->
+        <StackPanel x:Name="WizardSection" Spacing="6">
+          <TextBlock Text="First start wizard" FontWeight="SemiBold" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button x:Name="RunWizardButton" Content="Run the first start wizard" Command="{Binding RunWizardCommand}" />
+            <TextBlock Text="Adds a Site or a Rig and sets the data paths; Asterly then starts again with them." VerticalAlignment="Center"
+                       FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" />
+          </StackPanel>
+        </StackPanel>
+
+        <!-- #71: the facts for a bug report, shown in full before they are copied. -->
+        <StackPanel x:Name="DiagnosticsSection" Spacing="6">
+          <TextBlock Text="Diagnostics" FontWeight="SemiBold" />
+          <TextBlock Text="Versions, folder names, the last errors, the station status and the thresholds you changed, for a bug report. No passwords, station user names, coordinates or file contents."
+                     FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button x:Name="ShowDiagnosticsButton" Content="Show diagnostics" Command="{Binding ShowDiagnosticsCommand}" />
+            <Button x:Name="CopyDiagnosticsButton" Content="Copy" Command="{Binding CopyDiagnosticsCommand}"
+                    IsVisible="{Binding DiagnosticsText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <TextBlock Text="{Binding DiagnosticsCopied}" VerticalAlignment="Center" />
+          </StackPanel>
+          <TextBox x:Name="DiagnosticsBox" Text="{Binding DiagnosticsText}" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True"
+                   FontFamily="Consolas,monospace" FontSize="12" MaxWidth="760" HorizontalAlignment="Left"
+                   IsVisible="{Binding DiagnosticsText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </StackPanel>
+      </StackPanel>
+      <StackPanel x:Name="ExpertSettings" Spacing="10" IsVisible="{Binding IsExpertTab}">
+        <TextBlock Text="These numbers decide the verdict, the warnings, the Preflight forecast check and the Score. A changed value changes recommendations, and Today says so while any differs from its default. Save plans again with them." TextWrapping="Wrap" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}" />
+        <!-- #74: one undo of the last Save that changed a threshold, while this tab stays open. -->
+        <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding CanRestorePrevious}">
+          <Button x:Name="RestorePreviousButton" Content="Restore previous" Command="{Binding RestorePreviousCommand}" />
+          <TextBlock Text="Undo the last Save of these thresholds." VerticalAlignment="Center" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+        </StackPanel>
+        <ItemsControl x:Name="ExpertGroups" ItemsSource="{Binding Groups}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:SettingGroup">
+              <StackPanel Spacing="4" Margin="0,8,0,4">
+                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                <ItemsControl ItemsSource="{Binding Rows}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SettingRow">
+                      <StackPanel Spacing="2" Margin="0,0,0,8">
+                        <Grid ColumnDefinitions="200,*,64,150" ColumnSpacing="12">
+                          <DockPanel>
+                    <ToggleButton x:Name="HintToggle" DockPanel.Dock="Right" Classes="info" Content="i" AutomationProperties.Name="About this setting"
+                                  IsVisible="{Binding Hint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <TextBlock Text="{Binding Label}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                  </DockPanel>
+                          <Grid Grid.Column="1" ColumnDefinitions="110,*" ColumnSpacing="8">
+                            <TextBox Text="{Binding Text}" Watermark="{Binding Placeholder}" />
+                            <TextBlock Grid.Column="1" Text="{Binding Unit}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" VerticalAlignment="Center" />
+                          </Grid>
+                          <TextBlock Grid.Column="2" Text="{Binding Source}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" VerticalAlignment="Center" />
+                          <Button Grid.Column="3" Content="Reset" Command="{Binding ResetCommand}" IsEnabled="{Binding IsCustom}" HorizontalAlignment="Left" />
+                        </Grid>
+                        <TextBlock Text="{Binding Hint}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" Margin="212,0,0,0"
+                           IsVisible="{Binding #HintToggle.IsChecked}" />
+                        <TextBlock Text="{Binding Error}" Classes="error" ctl:TextRendering.Mode="Antialias" Margin="212,0,0,0" TextWrapping="Wrap"
+                                   IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+      <!-- #430: each card Basic (both views), Pro (only with Pro on) or Off; the same store as the pages' "Show cards" menus, applied at once. -->
+      <StackPanel x:Name="CardsSettings" Spacing="10" IsVisible="{Binding IsCardsTab}">
+        <StackPanel Spacing="10" DataContext="{Binding Planner.CardSettings}" x:DataType="vm:CardSettingsViewModel">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <TextBlock Text="Basic shows a card in Basic and in Pro, Pro only with Pro on, Off in neither. A change applies at once and is kept on this computer. Scores and recommendations stay the same." TextWrapping="Wrap" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}" VerticalAlignment="Center" />
+            <Button x:Name="CardsResetButton" Grid.Column="1" Content="Reset cards to defaults" Command="{Binding ResetCommand}" IsEnabled="{Binding HasChoices}" VerticalAlignment="Center" />
+          </Grid>
+          <ItemsControl x:Name="CardPages" ItemsSource="{Binding Pages}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:CardPageGroup">
+                <StackPanel Spacing="4" Margin="0,8,0,4">
+                  <TextBlock Text="{Binding Page}" FontWeight="SemiBold" />
+                  <ItemsControl ItemsSource="{Binding Cards}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:CardLevelRow">
+                        <Grid ColumnDefinitions="240,Auto" ColumnSpacing="12" Margin="0,0,0,4">
+                          <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                          <!-- #441: no auto-scroll; each list bringing its selected level into view scrolled the page to the last card. -->
+                          <ListBox Grid.Column="1" ItemsSource="{x:Static vm:CardLevelRow.Levels}" SelectedItem="{Binding Level}" AutoScrollToSelectedItem="False"
+                                   AutomationProperties.Name="{Binding Name, StringFormat='Show {0} in'}">
+                            <ListBox.ItemsPanel>
+                              <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                              </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                            <ListBox.ItemTemplate>
+                              <DataTemplate x:DataType="x:String">
+                                <TextBlock Text="{Binding}" Padding="10,2" />
+                              </DataTemplate>
+                            </ListBox.ItemTemplate>
+                          </ListBox>
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </StackPanel>
+      <StackPanel x:Name="PartsSettings" Spacing="10" IsVisible="{Binding IsPartsTab}">
+        <TextBlock Text="Each piece of equipment is a file in the equipment folder of the data folder, typed once. A Rig only picks parts, and a part used by several Rigs is one file: a change to it changes every Rig that uses it, and each Rig marks the parts it shares. The telescope, camera and filter set shape the optical path; the rest is optional." TextWrapping="Wrap" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}" />
+        <views:PartsView DataContext="{Binding Parts}" />
+      </StackPanel>
+      <StackPanel x:Name="RigsSettings" Spacing="10" IsVisible="{Binding IsRigsTab}">
+        <StackPanel Spacing="10" DataContext="{Binding RigEditor}" x:DataType="vm:RigEditorViewModel">
+          <TextBlock Text="Each Rig is a file in the rigs folder of the data folder, edited here in place: it picks its parts, which are changed on the Parts tab. A Rig is renamed here, which also renames its file; it is not deleted here." TextWrapping="Wrap" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}" />
+          <ContentControl x:Name="RigSyncChoice" Content="{Binding SyncChoice}" IsVisible="{Binding HasSyncChoice}" />
+          <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <ComboBox x:Name="RigEditChoice" ItemsSource="{Binding Names}" SelectedItem="{Binding Selected}" HorizontalAlignment="Stretch" PlaceholderText="Choose a Rig to edit">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock>
+                    <TextBlock.Text>
+                      <MultiBinding Converter="{x:Static vm:SettingsViewModel.DefaultMarker}">
+                        <Binding />
+                        <Binding Path="$parent[views:SettingsView].((vm:SettingsViewModel)DataContext).DefaultRig" />
+                      </MultiBinding>
+                    </TextBlock.Text>
+                  </TextBlock>
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" IsVisible="{Binding !IsNew}">
+              <Border x:Name="RigDefaultMarker" BorderThickness="1" CornerRadius="8" Padding="8,3" VerticalAlignment="Center"
+                      BorderBrush="{DynamicResource AsterlyLineBrush}" IsVisible="{Binding $parent[views:SettingsView].((vm:SettingsViewModel)DataContext).EditedRigIsDefault}">
+                <TextBlock Text="Default" FontWeight="SemiBold" />
+              </Border>
+              <Button x:Name="RigMakeDefaultButton" Content="Make default" Command="{Binding $parent[views:SettingsView].((vm:SettingsViewModel)DataContext).MakeRigDefaultCommand}"
+                      IsVisible="{Binding !$parent[views:SettingsView].((vm:SettingsViewModel)DataContext).EditedRigIsDefault}" IsEnabled="{Binding HasForm}" />
+              <Button x:Name="RigClearDefaultButton" Content="Clear default" Command="{Binding $parent[views:SettingsView].((vm:SettingsViewModel)DataContext).ClearRigDefaultCommand}"
+                      IsVisible="{Binding $parent[views:SettingsView].((vm:SettingsViewModel)DataContext).EditedRigIsDefault}" />
+            </StackPanel>
+            <Button x:Name="RigNewButton" Grid.Column="2" Content="New Rig" Command="{Binding NewCommand}" />
+          </Grid>
+          <TextBlock x:Name="RigMessage" Text="{Binding Message}" TextWrapping="Wrap"
+                     IsVisible="{Binding Message, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <TextBlock x:Name="RigOtherError" Text="{Binding Errors.Other}" Classes="error" ctl:TextRendering.Mode="Antialias" TextWrapping="Wrap"
+                     IsVisible="{Binding Errors.Other, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <StackPanel x:Name="RigForm" Spacing="8" IsVisible="{Binding HasForm}">
+            <TextBlock x:Name="RigSkyText" Text="{Binding SkyText}" TextWrapping="Wrap" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}"
+                       IsVisible="{Binding SkyText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <Grid ColumnDefinitions="200,*,64,150" RowDefinitions="Auto,Auto" ColumnSpacing="12">
+            <TextBlock Text="Name (file name)" VerticalAlignment="Center" />
+            <TextBox x:Name="RigNameInput" Grid.Column="1" Text="{Binding Name}" IsEnabled="{Binding NameIsEditable}" />
+            <Button x:Name="RigRenameButton" Grid.Column="2" Content="Rename" Command="{Binding StartRenameCommand}" IsVisible="{Binding CanRename}" />
+            <TextBlock x:Name="RigNameError" Grid.Row="1" Grid.Column="1" Text="{Binding Errors.Name}" Classes="error" ctl:TextRendering.Mode="Antialias" TextWrapping="Wrap"
+                       IsVisible="{Binding Errors.Name, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </Grid>
+            <Border x:Name="RigRenamePanel" Classes="card" IsVisible="{Binding RenameOpen}"><StackPanel Spacing="8">
+              <Grid ColumnDefinitions="200,*,Auto,Auto" ColumnSpacing="12">
+                <TextBlock Text="New name" VerticalAlignment="Center" />
+                <TextBox x:Name="RigRenameInput" Grid.Column="1" Text="{Binding RenameName}" />
+                <Button x:Name="RigRenameShowButton" Grid.Column="2" Content="Show changes" Command="{Binding PreviewRenameCommand}" />
+                <Button x:Name="RigRenameCancelButton" Grid.Column="3" Content="Cancel" Command="{Binding CancelRenameCommand}" />
+              </Grid>
+              <ItemsControl x:Name="RigRenameChanges" ItemsSource="{Binding RenameChanges}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="x:String"><TextBlock Text="{Binding}" TextWrapping="Wrap" /></DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Button x:Name="RigRenameApplyButton" Content="Rename" Classes="primary" Command="{Binding ApplyRenameCommand}" IsEnabled="{Binding CanApplyRename}" HorizontalAlignment="Left" />
+            </StackPanel></Border>
+            <Border x:Name="RigInlineNote" Classes="card" IsVisible="{Binding HasInlineSections}"><StackPanel Spacing="6">
+              <TextBlock Text="This Rig keeps some equipment in its own file, where it cannot be edited here. Convert it to parts, then change it on the Parts tab." TextWrapping="Wrap" />
+              <Button x:Name="RigConvertButton" Content="Convert to parts" Command="{Binding ConvertToPartsCommand}" HorizontalAlignment="Left" />
+            </StackPanel></Border>
+            <TextBlock Text="Optical train" FontWeight="SemiBold" Margin="0,8,0,0" />
+            <Grid ColumnDefinitions="200,*,64,150" ColumnSpacing="12">
+            <TextBlock Text="Smart telescope" VerticalAlignment="Center" />
+            <ComboBox x:Name="RigSmartTelescopePartChoice" Grid.Column="1" ItemsSource="{Binding SmartTelescopeParts}" SelectedItem="{Binding SmartTelescopePart}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String"><TextBlock Text="{Binding Converter={x:Static vm:RigEditorViewModel.NoneWords}}" /></DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ContentControl x:Name="RigSmartTelescopeShared" Grid.Column="2" Grid.ColumnSpan="2" Content="{Binding SmartTelescopePartShared}" ContentTemplate="{StaticResource SharedMark}" IsVisible="{Binding SmartTelescopePartShared, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </Grid>
+            <StackPanel x:Name="RigOpticsParts" Spacing="6" IsVisible="{Binding !IsSmartTelescope}">
+            <Grid ColumnDefinitions="200,*,64,150" RowDefinitions="Auto,Auto" ColumnSpacing="12">
+            <TextBlock Text="Telescope" VerticalAlignment="Center" />
+            <ComboBox x:Name="RigScopePartChoice" Grid.Column="1" ItemsSource="{Binding ScopeParts}" SelectedItem="{Binding ScopePart}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock>
+                    <TextBlock.Text>
+                      <MultiBinding Converter="{x:Static vm:RigEditorViewModel.SlotWords}">
+                        <Binding />
+                        <Binding Path="$parent[ComboBox].((vm:RigEditorViewModel)DataContext).IsNew" />
+                      </MultiBinding>
+                    </TextBlock.Text>
+                  </TextBlock>
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ContentControl x:Name="RigScopeShared" Grid.Column="2" Grid.ColumnSpan="2" Content="{Binding ScopePartShared}" ContentTemplate="{StaticResource SharedMark}" IsVisible="{Binding ScopePartShared, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <TextBlock x:Name="RigScopeError" Grid.Row="1" Grid.Column="1" Text="{Binding Errors.Scope}" Classes="error" ctl:TextRendering.Mode="Antialias" TextWrapping="Wrap"
+                       IsVisible="{Binding Errors.Scope, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </Grid>
+            <Grid ColumnDefinitions="200,*,64,150" ColumnSpacing="12" DataContext="{Binding ReducerSection}" x:DataType="vm:ExtraSectionViewModel">
+            <TextBlock Text="Reducer / flattener" VerticalAlignment="Center" />
+            <ComboBox x:Name="RigReducerPartChoice" Grid.Column="1" ItemsSource="{Binding Parts}" SelectedItem="{Binding Part}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String"><TextBlock Text="{Binding Converter={x:Static vm:RigEditorViewModel.NoneWords}}" /></DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ContentControl x:Name="RigReducerShared" Grid.Column="2" Grid.ColumnSpan="2" Content="{Binding PartShared}" ContentTemplate="{StaticResource SharedMark}" IsVisible="{Binding PartShared, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </Grid>
+            <Grid ColumnDefinitions="200,*,64,150" RowDefinitions="Auto,Auto" ColumnSpacing="12">
+            <TextBlock Text="Camera" VerticalAlignment="Center" />
+            <ComboBox x:Name="RigCameraPartChoice" Grid.Column="1" ItemsSource="{Binding CameraParts}" SelectedItem="{Binding CameraPart}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock>
+                    <TextBlock.Text>
+                      <MultiBinding Converter="{x:Static vm:RigEditorViewModel.SlotWords}">
+                        <Binding />
+                        <Binding Path="$parent[ComboBox].((vm:RigEditorViewModel)DataContext).IsNew" />
+                      </MultiBinding>
+                    </TextBlock.Text>
+                  </TextBlock>
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ContentControl x:Name="RigCameraShared" Grid.Column="2" Grid.ColumnSpan="2" Content="{Binding CameraPartShared}" ContentTemplate="{StaticResource SharedMark}" IsVisible="{Binding CameraPartShared, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <TextBlock x:Name="RigCameraError" Grid.Row="1" Grid.Column="1" Text="{Binding Errors.Camera}" Classes="error" ctl:TextRendering.Mode="Antialias" TextWrapping="Wrap"
+                       IsVisible="{Binding Errors.Camera, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </Grid>
+            <Grid ColumnDefinitions="200,*,64,150" RowDefinitions="Auto,Auto" ColumnSpacing="12">
+            <TextBlock Text="Filter set (wheel or drawer)" VerticalAlignment="Center" />
+            <ComboBox x:Name="RigFilterSetPartChoice" Grid.Column="1" ItemsSource="{Binding FilterSetParts}" SelectedItem="{Binding FilterSetPart}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock>
+                    <TextBlock.Text>
+                      <MultiBinding Converter="{x:Static vm:RigEditorViewModel.SlotWords}">
+                        <Binding />
+                        <Binding Path="$parent[ComboBox].((vm:RigEditorViewModel)DataContext).IsNew" />
+                      </MultiBinding>
+                    </TextBlock.Text>
+                  </TextBlock>
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ContentControl x:Name="RigFilterSetShared" Grid.Column="2" Grid.ColumnSpan="2" Content="{Binding FilterSetPartShared}" ContentTemplate="{StaticResource SharedMark}" IsVisible="{Binding FilterSetPartShared, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <TextBlock x:Name="RigFilterSetError" Grid.Row="1" Grid.Column="1" Text="{Binding Errors.FilterSet}" Classes="error" ctl:TextRendering.Mode="Antialias" TextWrapping="Wrap"
+                       IsVisible="{Binding Errors.FilterSet, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </Grid>
+            </StackPanel>
+            <TextBlock Text="Guiding" FontWeight="SemiBold" Margin="0,8,0,0" />
+            <Grid ColumnDefinitions="200,*,64,150" ColumnSpacing="12" DataContext="{Binding GuideScopeSection}" x:DataType="vm:ExtraSectionViewModel">
+            <TextBlock Text="Guide scope or OAG" VerticalAlignment="Center" />
+            <ComboBox x:Name="RigGuideScopePartChoice" Grid.Column="1" ItemsSource="{Binding Parts}" SelectedItem="{Binding Part}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String"><TextBlock Text="{Binding Converter={x:Static vm:RigEditorViewModel.NoneWords}}" /></DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ContentControl x:Name="RigGuideScopeShared" Grid.Column="2" Grid.ColumnSpan="2" Content="{Binding PartShared}" ContentTemplate="{StaticResource SharedMark}" IsVisible="{Binding PartShared, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </Grid>
+            <Grid ColumnDefinitions="200,*,64,150" ColumnSpacing="12" DataContext="{Binding GuideCameraSection}" x:DataType="vm:ExtraSectionViewModel">
+            <TextBlock Text="Guide camera" VerticalAlignment="Center" />
+            <ComboBox x:Name="RigGuideCameraPartChoice" Grid.Column="1" ItemsSource="{Binding Parts}" SelectedItem="{Binding Part}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String"><TextBlock Text="{Binding Converter={x:Static vm:RigEditorViewModel.NoneWords}}" /></DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ContentControl x:Name="RigGuideCameraShared" Grid.Column="2" Grid.ColumnSpan="2" Content="{Binding PartShared}" ContentTemplate="{StaticResource SharedMark}" IsVisible="{Binding PartShared, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </Grid>
+            <TextBlock x:Name="RigGuideText" Text="{Binding GuideText}" TextWrapping="Wrap" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}"
+                       IsVisible="{Binding GuideText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <TextBlock Text="Mount and support" FontWeight="SemiBold" Margin="0,8,0,0" />
+            <Grid ColumnDefinitions="200,*,64,150" ColumnSpacing="12">
+            <TextBlock Text="Mount" VerticalAlignment="Center" />
+            <ComboBox x:Name="RigMountPartChoice" Grid.Column="1" ItemsSource="{Binding MountParts}" SelectedItem="{Binding MountPart}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String"><TextBlock Text="{Binding Converter={x:Static vm:RigEditorViewModel.NoneWords}}" /></DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ContentControl x:Name="RigMountShared" Grid.Column="2" Grid.ColumnSpan="2" Content="{Binding MountPartShared}" ContentTemplate="{StaticResource SharedMark}" IsVisible="{Binding MountPartShared, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </Grid>
+            <Grid ColumnDefinitions="200,*,64,150" ColumnSpacing="12">
+            <TextBlock Text="Rotator" VerticalAlignment="Center" />
+            <ComboBox x:Name="RigRotatorPartChoice" Grid.Column="1" ItemsSource="{Binding RotatorParts}" SelectedItem="{Binding RotatorPart}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String"><TextBlock Text="{Binding Converter={x:Static vm:RigEditorViewModel.NoneWords}}" /></DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ContentControl x:Name="RigRotatorShared" Grid.Column="2" Grid.ColumnSpan="2" Content="{Binding RotatorPartShared}" ContentTemplate="{StaticResource SharedMark}" IsVisible="{Binding RotatorPartShared, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </Grid>
+            <Grid ColumnDefinitions="200,*,64,150" ColumnSpacing="12" DataContext="{Binding FocuserSection}" x:DataType="vm:ExtraSectionViewModel">
+            <TextBlock Text="Focuser" VerticalAlignment="Center" />
+            <ComboBox x:Name="RigFocuserPartChoice" Grid.Column="1" ItemsSource="{Binding Parts}" SelectedItem="{Binding Part}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String"><TextBlock Text="{Binding Converter={x:Static vm:RigEditorViewModel.NoneWords}}" /></DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ContentControl x:Name="RigFocuserShared" Grid.Column="2" Grid.ColumnSpan="2" Content="{Binding PartShared}" ContentTemplate="{StaticResource SharedMark}" IsVisible="{Binding PartShared, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </Grid>
+            <Grid ColumnDefinitions="200,*,64,150" ColumnSpacing="12" DataContext="{Binding FlatPanelSection}" x:DataType="vm:ExtraSectionViewModel">
+            <TextBlock Text="Flat panel" VerticalAlignment="Center" />
+            <ComboBox x:Name="RigFlatPanelPartChoice" Grid.Column="1" ItemsSource="{Binding Parts}" SelectedItem="{Binding Part}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String"><TextBlock Text="{Binding Converter={x:Static vm:RigEditorViewModel.NoneWords}}" /></DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ContentControl x:Name="RigFlatPanelShared" Grid.Column="2" Grid.ColumnSpan="2" Content="{Binding PartShared}" ContentTemplate="{StaticResource SharedMark}" IsVisible="{Binding PartShared, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </Grid>
+            <Grid ColumnDefinitions="200,*,64,150" ColumnSpacing="12" DataContext="{Binding PowerBoxSection}" x:DataType="vm:ExtraSectionViewModel">
+            <TextBlock Text="Power box and dew heaters" VerticalAlignment="Center" />
+            <ComboBox x:Name="RigPowerBoxPartChoice" Grid.Column="1" ItemsSource="{Binding Parts}" SelectedItem="{Binding Part}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String"><TextBlock Text="{Binding Converter={x:Static vm:RigEditorViewModel.NoneWords}}" /></DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ContentControl x:Name="RigPowerBoxShared" Grid.Column="2" Grid.ColumnSpan="2" Content="{Binding PartShared}" ContentTemplate="{StaticResource SharedMark}" IsVisible="{Binding PartShared, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </Grid>
+            <Grid ColumnDefinitions="200,*,64,150" ColumnSpacing="12">
+            <TextBlock Text="Flats method" VerticalAlignment="Center" />
+            <ComboBox Grid.Column="1" ItemsSource="{x:Static vm:RigEditorViewModel.FlatsChoices}" SelectedItem="{Binding FlatsMethod}" MinWidth="160">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock Text="{Binding Converter={x:Static vm:RigEditorViewModel.Words}}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            </Grid>
+            <!-- STN-003: light frames for NINA and Polaris alike; empty = not set. A Project or one export can override them. -->
+            <Expander Header="Light frame defaults" IsExpanded="{Binding Errors.Light, Converter={x:Static ObjectConverters.IsNotNull}, Mode=OneWay}">
+            <StackPanel Spacing="6">
+            <TextBlock x:Name="RigLightError" Text="{Binding Errors.Light}" Classes="error" ctl:TextRendering.Mode="Antialias" TextWrapping="Wrap"
+                       IsVisible="{Binding Errors.Light, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <Grid ColumnDefinitions="200,*,64,150" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="6">
+            <TextBlock Text="Light exposure (s)" VerticalAlignment="Center" />
+            <TextBox x:Name="RigLightExposureInput" Grid.Column="1" Text="{Binding LightExposure}" Watermark="empty: the NINA template's, or 180 for Polaris" />
+            <TextBlock Grid.Row="1" Text="Gain" VerticalAlignment="Center" />
+            <TextBox x:Name="RigLightGainInput" Grid.Row="1" Grid.Column="1" Text="{Binding LightGain}" Watermark="empty: the camera's own" />
+            <TextBlock Grid.Row="2" Text="Offset" VerticalAlignment="Center" />
+            <TextBox x:Name="RigLightOffsetInput" Grid.Row="2" Grid.Column="1" Text="{Binding LightOffset}" Watermark="empty: the camera's own" />
+            <TextBlock Grid.Row="3" Text="Binning" VerticalAlignment="Center" />
+            <TextBox x:Name="RigLightBinningInput" Grid.Row="3" Grid.Column="1" Text="{Binding LightBinning}" Watermark="empty: 1 for Polaris, the template's for NINA" />
+            </Grid>
+            </StackPanel>
+            </Expander>
+          </StackPanel>
+        </StackPanel>
+      </StackPanel>
+
+      <!-- The Location in use and its sky darkness, set by hand when the Site file has none or it is wrong (#107; it was on Today). -->
+      <StackPanel x:Name="LocationsSettings" Spacing="10" IsVisible="{Binding IsLocationsTab}">
+        <StackPanel Spacing="10" DataContext="{Binding Planner}" x:DataType="vm:MainViewModel">
+          <TextBlock Text="{Binding SelectedSite, StringFormat='Site {0}'}" FontWeight="SemiBold" />
+          <TextBlock Text="The Site chosen in the sidebar. A sky darkness set here is a manual value kept beside its file, never written into it; Reset shows the file's value again."
+                     FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" />
+          <Grid ColumnDefinitions="200,*,64,150" ColumnSpacing="12">
+            <TextBlock Text="Sky darkness in use" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Text="{Binding SkyDarknessText}" VerticalAlignment="Center" />
+          </Grid>
+          <StackPanel x:Name="SkyDarknessEditor" Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="Set by hand" Width="200" VerticalAlignment="Center" />
+            <ComboBox x:Name="SkyKindChoice" ItemsSource="{Binding SkyDarknessChoices}" SelectedItem="{Binding EditKind}" MinWidth="130">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:SkyDarknessChoice">
+                  <TextBlock Text="{Binding Label}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <NumericUpDown x:Name="SkyValueInput" Value="{Binding EditValue}" Minimum="0" Maximum="30" Increment="0.1" FormatString="0.0" Width="130" />
+            <Button x:Name="SkyResetButton" Content="Reset" Command="{Binding ResetSkyDarknessCommand}"
+                    IsEnabled="{Binding Conditions.SkyDarknessIsManual}" />
+          </StackPanel>
+        </StackPanel>
+
+        <!-- #145: the Site files and their dated horizons, edited in place (docs/adr/0007). -->
+        <StackPanel Spacing="10" DataContext="{Binding SiteEditor}" x:DataType="vm:SiteEditorViewModel" Margin="0,8,0,0">
+          <TextBlock Text="Site files" FontWeight="SemiBold" />
+          <TextBlock Text="Each Site is a file in the sites folder of the data folder, its dated horizons a file in the horizons folder; both are edited here in place and fields Asterly does not know are kept. A Site is not renamed or deleted here; its file name is its name."
+                     TextWrapping="Wrap" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}" />
+          <ContentControl x:Name="SiteSyncChoice" Content="{Binding SyncChoice}" IsVisible="{Binding HasSyncChoice}" />
+          <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <ComboBox x:Name="SiteEditChoice" ItemsSource="{Binding Names}" SelectedItem="{Binding Selected}" HorizontalAlignment="Stretch" PlaceholderText="Choose a Site to edit">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock>
+                    <TextBlock.Text>
+                      <MultiBinding Converter="{x:Static vm:SettingsViewModel.DefaultMarker}">
+                        <Binding />
+                        <Binding Path="$parent[views:SettingsView].((vm:SettingsViewModel)DataContext).DefaultSite" />
+                      </MultiBinding>
+                    </TextBlock.Text>
+                  </TextBlock>
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <!-- #296, #331: the same choice as Site at start on Basic, for the Site shown here. -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" IsVisible="{Binding !IsNew}">
+              <Border x:Name="SiteDefaultMarker" BorderThickness="1" CornerRadius="8" Padding="8,3" VerticalAlignment="Center"
+                      BorderBrush="{DynamicResource AsterlyLineBrush}" IsVisible="{Binding $parent[views:SettingsView].((vm:SettingsViewModel)DataContext).EditedSiteIsDefault}">
+                <TextBlock Text="Default" FontWeight="SemiBold" />
+              </Border>
+              <Button x:Name="SiteMakeDefaultButton" Content="Make default" Command="{Binding $parent[views:SettingsView].((vm:SettingsViewModel)DataContext).MakeSiteDefaultCommand}"
+                      IsVisible="{Binding !$parent[views:SettingsView].((vm:SettingsViewModel)DataContext).EditedSiteIsDefault}" IsEnabled="{Binding HasForm}" />
+              <Button x:Name="SiteClearDefaultButton" Content="Clear default" Command="{Binding $parent[views:SettingsView].((vm:SettingsViewModel)DataContext).ClearSiteDefaultCommand}"
+                      IsVisible="{Binding $parent[views:SettingsView].((vm:SettingsViewModel)DataContext).EditedSiteIsDefault}" />
+            </StackPanel>
+            <Button x:Name="SiteNewButton" Grid.Column="2" Content="New Site" Command="{Binding NewCommand}" />
+          </Grid>
+          <!-- #218: asks OpenStreetMap again, conditionally, for the map tiles of this Site already kept. -->
+          <Button x:Name="SiteReloadMapButton" Content="Reload map" Command="{Binding ReloadMapCommand}" HorizontalAlignment="Left"
+                  IsVisible="{Binding CanReloadMap}" IsEnabled="{Binding !IsNew}" />
+          <StackPanel x:Name="SiteForm" Spacing="8" IsVisible="{Binding HasForm}">
+            <Grid ColumnDefinitions="200,*,64,150" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="6">
+              <TextBlock Text="Name (file name)" VerticalAlignment="Center" />
+              <TextBox x:Name="SiteNameInput" Grid.Column="1" Text="{Binding Name}" IsEnabled="{Binding NameIsEditable}" />
+              <TextBlock Grid.Row="1" Text="Latitude (°, north +)" VerticalAlignment="Center" />
+              <TextBox x:Name="SiteLatitudeInput" Grid.Row="1" Grid.Column="1" Text="{Binding Latitude}" Watermark="for example 50.0755" />
+              <TextBlock Grid.Row="2" Text="Longitude (°, east +)" VerticalAlignment="Center" />
+              <TextBox x:Name="SiteLongitudeInput" Grid.Row="2" Grid.Column="1" Text="{Binding Longitude}" Watermark="for example 14.4378" />
+              <TextBlock Grid.Row="3" Text="Elevation (m)" VerticalAlignment="Center" />
+              <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding Elevation}" />
+              <TextBlock Grid.Row="4" Text="Time zone" VerticalAlignment="Center" />
+              <AutoCompleteBox x:Name="SiteTimeZoneInput" Grid.Row="4" Grid.Column="1" Text="{Binding TimeZone}"
+                               ItemsSource="{x:Static vm:SiteEditorViewModel.TimeZoneChoices}" FilterMode="ContainsOrdinal" Watermark="IANA name, for example Europe/Prague" />
+              <TextBlock Grid.Row="5" Text="Minimum altitude (°)" VerticalAlignment="Center" />
+              <TextBox x:Name="SiteMinAltitudeInput" Grid.Row="5" Grid.Column="1" Text="{Binding MinAltitude}" />
+              <TextBlock Grid.Row="5" Grid.Column="2" Text="{Binding MinAltitudeSource}" VerticalAlignment="Center" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+              <Button Grid.Row="5" Grid.Column="3" Content="Reset" Command="{Binding ResetMinAltitudeCommand}" />
+              <TextBlock Grid.Row="6" Text="Pier" VerticalAlignment="Center" />
+              <ComboBox Grid.Row="6" Grid.Column="1" ItemsSource="{x:Static vm:SiteEditorViewModel.PierChoices}" SelectedItem="{Binding Pier}" MinWidth="160">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <TextBlock Text="{Binding Converter={x:Static vm:SiteEditorViewModel.Words}}" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+              <TextBlock Grid.Row="6" Grid.Column="2" Text="{Binding PierSource}" VerticalAlignment="Center" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+              <Button Grid.Row="6" Grid.Column="3" Content="Reset" Command="{Binding ResetPierCommand}" />
+              <TextBlock Grid.Row="7" Text="Sky darkness in the file" VerticalAlignment="Center" />
+              <StackPanel Grid.Row="7" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <ComboBox x:Name="SiteSkyKindChoice" ItemsSource="{x:Static vm:SiteEditorViewModel.SkyKindChoices}" SelectedItem="{Binding SkyKind}" MinWidth="150">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                      <TextBlock Text="{Binding Converter={x:Static vm:SiteEditorViewModel.Words}}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+                <TextBox x:Name="SiteSkyValueInput" Text="{Binding SkyValue}" Width="90" IsVisible="{Binding HasSky}" Watermark="value" />
+              </StackPanel>
+              <TextBlock Grid.Row="7" Grid.Column="2" Text="{Binding SkySource}" VerticalAlignment="Center" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+              <Button Grid.Row="7" Grid.Column="3" Content="Clear" Command="{Binding ClearSkyCommand}" IsEnabled="{Binding HasSky}" />
+            </Grid>
+
+            <TextBlock Text="Dated horizons" FontWeight="SemiBold" Margin="0,8,0,0" />
+            <TextBlock Text="Each horizon applies from its date until the next one; on a night before the first, the minimum altitude applies. Click the chart to add a point, drag a point to move it, right-click a point to remove it. The wheel zooms; drag with the middle button, or with Shift held, to pan."
+                       FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button x:Name="SiteImportHorizonButton" Content="Import horizon file" Command="{Binding ImportHorizonCommand}" />
+              <Button x:Name="SiteAddHorizonButton" Content="New horizon" Command="{Binding AddHorizonCommand}" />
+            </StackPanel>
+            <ListBox x:Name="SiteHorizonList" ItemsSource="{Binding Horizons}" SelectedItem="{Binding SelectedHorizon}" IsVisible="{Binding HasHorizons}">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:HorizonEditItem">
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
+                    <Button Grid.Column="1" Content="Remove" Command="{Binding $parent[ListBox].((vm:SiteEditorViewModel)DataContext).RemoveHorizonCommand}" CommandParameter="{Binding}" />
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <StackPanel x:Name="SiteHorizonEditor" Spacing="8" DataContext="{Binding SelectedHorizon}" x:DataType="vm:HorizonEditItem"
+                        IsVisible="{Binding #SiteForm.((vm:SiteEditorViewModel)DataContext).HasSelectedHorizon}">
+              <Grid ColumnDefinitions="200,160,*,Auto" ColumnSpacing="12">
+                <TextBlock Text="Applies from" VerticalAlignment="Center" />
+                <TextBox x:Name="SiteHorizonDateInput" Grid.Column="1" Text="{Binding Date}" Watermark="yyyy-MM-dd" />
+                <TextBlock Grid.Column="2" Text="{Binding Source, StringFormat='Source: {0}'}" VerticalAlignment="Center" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+                <Button x:Name="SiteHorizonFullViewButton" Grid.Column="3" Content="Full view" Command="{Binding #SiteHorizonChart.FullViewCommand}"
+                        IsEnabled="{Binding #SiteHorizonChart.IsZoomed}" />
+              </Grid>
+              <ctl:HorizonEditorChart x:Name="SiteHorizonChart" Horizon="{Binding}" MinAltitude="{Binding #SiteForm.((vm:SiteEditorViewModel)DataContext).MinAltitude}"
+                                      Landscape="{Binding #SiteForm.((vm:SiteEditorViewModel)DataContext).Landscape}" />
+              <Grid ColumnDefinitions="120,120,Auto" ColumnSpacing="6">
+                <TextBlock Text="Azimuth (°)" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+                <TextBlock Grid.Column="1" Text="Altitude (°)" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+              </Grid>
+              <ItemsControl x:Name="SiteHorizonPoints" ItemsSource="{Binding Points}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Vertical" MaxHeight="300" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:HorizonPointRow">
+                    <Grid ColumnDefinitions="120,120,Auto" ColumnSpacing="6" Margin="0,2,16,2">
+                      <TextBox Text="{Binding Azimuth}" />
+                      <TextBox Grid.Column="1" Text="{Binding Altitude}" />
+                      <Button Grid.Column="2" Content="Remove" Command="{Binding $parent[ItemsControl].((vm:HorizonEditItem)DataContext).RemovePointCommand}" CommandParameter="{Binding}" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Button x:Name="SiteAddPointButton" Content="Add point" Command="{Binding AddPointCommand}" HorizontalAlignment="Left" />
+            </StackPanel>
+
+            <!-- Light domes (#215): where light pollution glows over the horizon, drawn on the Site page; the plan does not use them. -->
+            <TextBlock Text="Light domes" FontWeight="SemiBold" Margin="0,8,0,0" />
+            <Grid ColumnDefinitions="200,120,120,Auto" ColumnSpacing="6" IsVisible="{Binding !!LightDomes.Count}">
+              <TextBlock Text="Name" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+              <TextBlock Grid.Column="1" Text="Azimuth (°)" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+              <TextBlock Grid.Column="2" Text="Width (°)" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            </Grid>
+            <ItemsControl x:Name="SiteLightDomes" ItemsSource="{Binding LightDomes}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:LightDomeRow">
+                  <Grid ColumnDefinitions="200,120,120,Auto" ColumnSpacing="6" Margin="0,2">
+                    <TextBox Text="{Binding Name}" Watermark="town" />
+                    <TextBox Grid.Column="1" Text="{Binding Azimuth}" />
+                    <TextBox Grid.Column="2" Text="{Binding Width}" />
+                    <Button Grid.Column="3" Content="Remove" Command="{Binding $parent[ItemsControl].((vm:SiteEditorViewModel)DataContext).RemoveLightDomeCommand}" CommandParameter="{Binding}" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Button x:Name="SiteAddLightDomeButton" Content="Add light dome" Command="{Binding AddLightDomeCommand}" HorizontalAlignment="Left" />
+
+            <!-- Devices (#227): live on the Site page. Addresses, how to talk to them and the user name go in the Site file; the
+                 password goes to this machine's credential store and is never shown again (#234). -->
+            <TextBlock Text="Devices" FontWeight="SemiBold" Margin="0,8,0,0" />
+            <ItemsControl x:Name="SiteDeviceFields" ItemsSource="{Binding Devices}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:SiteDeviceRow">
+                  <Border BorderBrush="{DynamicResource AsterlyLineBrush}" BorderThickness="0,0,0,1" Padding="0,6">
+                    <Grid ColumnDefinitions="110,*,*,*,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="6" RowSpacing="4">
+                      <TextBlock Text="{Binding Title}" VerticalAlignment="Center" FontWeight="SemiBold" />
+                      <TextBox Grid.Column="1" Text="{Binding Name}" Watermark="name" />
+                      <TextBox Grid.Column="2" Text="{Binding Kind}" Watermark="{Binding KindHint}" />
+                      <TextBox Grid.Column="3" Text="{Binding Address}" Watermark="IP or URL" />
+                      <TextBox Grid.Column="4" Text="{Binding WebAddress}" Watermark="web page, optional" />
+
+                      <TextBlock Grid.Row="1" Text="Connection" VerticalAlignment="Center" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+                      <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Protocols}" SelectedItem="{Binding Protocol}"
+                                IsEnabled="{Binding HasProtocolChoice}" HorizontalAlignment="Stretch" />
+                      <TextBox Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2" Text="{Binding Feed}" Watermark="{Binding FeedHint}" IsVisible="{Binding HasFeed}" />
+                      <TextBox Grid.Row="1" Grid.Column="4" Text="{Binding Refresh}" Watermark="refresh, s (30)" IsVisible="{Binding HasRefresh}" />
+
+                      <TextBlock Grid.Row="2" Text="Login" VerticalAlignment="Center" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+                      <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding User}" Watermark="user, if asked" />
+                      <TextBox Grid.Row="2" Grid.Column="2" Text="{Binding Password}" PasswordChar="•" Watermark="{Binding PasswordHint}" />
+                      <CheckBox Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="2" IsChecked="{Binding TrustSelfSigned}"
+                                Content="Trust its self-signed certificate (home network)" />
+                      <!-- #429: the light hangs on the Site power; while that is off, the light not answering is expected. -->
+                      <CheckBox x:Name="SiteDeviceBehindPower" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="4" IsChecked="{Binding BehindPower}"
+                                IsVisible="{Binding CanBeBehindPower}" Content="Powered through the Site power" />
+                      <!-- #449: where the sky circle is in the all-sky picture, as fractions; all empty is auto (centred, as tall as the picture). -->
+                      <TextBlock Grid.Row="3" Text="Sky circle" VerticalAlignment="Center" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}"
+                                 IsVisible="{Binding HasSkyCircle}" />
+                      <TextBox x:Name="SiteDeviceCircleX" Grid.Row="3" Grid.Column="1" Text="{Binding CircleX}" Watermark="centre x, of width (0.5)" IsVisible="{Binding HasSkyCircle}" />
+                      <TextBox x:Name="SiteDeviceCircleY" Grid.Row="3" Grid.Column="2" Text="{Binding CircleY}" Watermark="centre y, of height (0.5)" IsVisible="{Binding HasSkyCircle}" />
+                      <TextBox x:Name="SiteDeviceCircleRadius" Grid.Row="3" Grid.Column="3" Text="{Binding CircleRadius}" Watermark="radius, of height (0.5)" IsVisible="{Binding HasSkyCircle}" />
+                      <StackPanel Grid.Row="3" Grid.Column="4" Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasSkyCircle}">
+                        <TextBlock Text="{Binding SkyCircleSource}" VerticalAlignment="Center" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+                        <Button x:Name="SiteDeviceCircleAuto" Content="Auto" Command="{Binding AutoSkyCircleCommand}" />
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+          <TextBlock x:Name="SiteMessage" Text="{Binding Message}" TextWrapping="Wrap"
+                     IsVisible="{Binding Message, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </StackPanel>
+      </StackPanel>
+
+      <StackPanel x:Name="StationsSettings" Spacing="10" IsVisible="{Binding IsStationsTab}" MaxWidth="520" HorizontalAlignment="Left">
+        <views:StationsView DataContext="{Binding Stations}" />
+        <!-- #139: labelled NINA templates; Export offers them and starts from the Rig's default. -->
+        <StackPanel x:Name="NinaTemplatesSettings" DataContext="{Binding NinaTemplates}" x:DataType="vm:NinaTemplatesViewModel" Spacing="8" Margin="0,12,0,0">
+          <TextBlock Text="NINA templates" FontWeight="SemiBold" />
+          <Grid ColumnDefinitions="2*,3*,2*,Auto" ColumnSpacing="8">
+            <TextBlock Grid.Column="0" Text="Label" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            <TextBlock Grid.Column="1" Text="File (in nina/, or a full path)" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            <TextBlock Grid.Column="2" Text="Default for Rigs" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+          </Grid>
+          <ItemsControl x:Name="NinaTemplateRows" ItemsSource="{Binding Rows}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:NinaTemplateRow">
+                <Grid ColumnDefinitions="2*,3*,2*,Auto" ColumnSpacing="8" Margin="0,0,0,6">
+                  <TextBox Grid.Column="0" Text="{Binding Label}" />
+                  <TextBox Grid.Column="1" Text="{Binding File}" />
+                  <TextBox Grid.Column="2" Text="{Binding DefaultFor}" />
+                  <Button Grid.Column="3" Content="Remove"
+                          Command="{Binding $parent[ItemsControl].((vm:NinaTemplatesViewModel)DataContext).RemoveCommand}" CommandParameter="{Binding}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Text="{Binding RigsText}" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button x:Name="AddNinaTemplateButton" Content="Add template" Command="{Binding AddCommand}" />
+            <Button x:Name="SaveNinaTemplatesButton" Content="Save templates" Command="{Binding SaveCommand}" />
+            <TextBlock Text="✗" IsVisible="{Binding IsError}" FontWeight="Bold" VerticalAlignment="Center" />
+            <TextBlock x:Name="NinaTemplatesMessage" Text="{Binding Message}" TextWrapping="Wrap" VerticalAlignment="Center" MaxWidth="360" />
+          </StackPanel>
+        </StackPanel>
+      </StackPanel>
+
+      <!-- Data sync (docs/data-sync.md): sign in with GitHub, pick the repo, see the state. No git words. -->
+      <StackPanel x:Name="SyncSettings" Spacing="12" IsVisible="{Binding IsSyncTab}" MaxWidth="760" HorizontalAlignment="Left">
+        <StackPanel DataContext="{Binding Sync}" Spacing="12" x:DataType="vm:SyncViewModel">
+          <StackPanel x:Name="SyncSignedOut" Spacing="10" IsVisible="{Binding IsSignedOut}">
+            <TextBlock TextWrapping="Wrap"
+                       Text="Sync keeps your Sites, Rigs, Projects and horizons in a private GitHub repo of your own, so a second computer has the same. Images are never synced. Asterly runs no server: the files go from this computer straight to your account." />
+            <Button x:Name="SyncSignInButton" Content="Sign in with GitHub" Command="{Binding SignInCommand}" HorizontalAlignment="Left" />
+          </StackPanel>
+
+          <StackPanel x:Name="SyncCode" Spacing="10" IsVisible="{Binding IsCode}">
+            <TextBlock Text="Type this code on github.com/login/device, which has opened in your browser." TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <SelectableTextBlock x:Name="SyncUserCode" Text="{Binding UserCode}" FontSize="28" FontWeight="SemiBold" FontFamily="Consolas,Menlo,monospace" VerticalAlignment="Center" />
+              <Button x:Name="SyncCopyCodeButton" Content="Copy" Command="{Binding CopyCodeCommand}" VerticalAlignment="Center" />
+              <Button x:Name="SyncOpenPageButton" Content="Open the page again" Command="{Binding OpenSignInPageCommand}" VerticalAlignment="Center" />
+              <Button x:Name="SyncCancelButton" Content="Cancel" Command="{Binding CancelSignInCommand}" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Text="Waiting for GitHub. The code works for 15 minutes." Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+          </StackPanel>
+
+          <StackPanel x:Name="SyncPickRepo" Spacing="10" IsVisible="{Binding IsPickRepo}">
+            <TextBlock TextWrapping="Wrap">
+              <Run Text="Signed in as " /><Run Text="{Binding AccountText}" FontWeight="SemiBold" /><Run Text=". Choose the private repo that holds your data." />
+            </TextBlock>
+            <ItemsControl x:Name="SyncRepos" ItemsSource="{Binding Repos}" IsVisible="{Binding HasRepos}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:SyncRepoRow">
+                  <Grid ColumnDefinitions="320,Auto" ColumnSpacing="8" Margin="0,2" HorizontalAlignment="Left">
+                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    <Button Grid.Column="1" Content="Use this repo" Command="{Binding UseCommand}" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock x:Name="SyncNoRepos" IsVisible="{Binding !HasRepos}" TextWrapping="Wrap"
+                       Text="Asterly Sync has no repo yet. Create a private repo on GitHub, then grant it to Asterly Sync on GitHub's page (choose Only select repositories)." />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button x:Name="SyncInstallButton" Content="Grant a repo on GitHub" Command="{Binding OpenInstallPageCommand}" />
+              <Button x:Name="SyncLookAgainButton" Content="Look again" Command="{Binding LookAgainCommand}" />
+              <Button x:Name="SyncSignOutEarlyButton" Content="Sign out" Command="{Binding SignOutCommand}" />
+            </StackPanel>
+          </StackPanel>
+
+          <StackPanel x:Name="SyncConnected" Spacing="10" IsVisible="{Binding IsConnected}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <ctl:SignalMark Level="{Binding MarkLevel}" Width="12" Height="12" VerticalAlignment="Center" />
+              <TextBlock x:Name="SyncStateWord" Text="{Binding MarkWord}" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </StackPanel>
+            <Grid ColumnDefinitions="90,*" RowDefinitions="Auto,Auto" RowSpacing="4">
+              <TextBlock Text="Account" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+              <TextBlock x:Name="SyncAccountText" Grid.Column="1" Text="{Binding AccountText}" />
+              <TextBlock Grid.Row="1" Text="Repo" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+              <TextBlock x:Name="SyncRepoText" Grid.Row="1" Grid.Column="1" Text="{Binding RepoText}" />
+            </Grid>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button x:Name="SyncNowButton" Content="Sync now" Command="{Binding SyncNowCommand}" IsEnabled="{Binding CanSyncNow}" />
+              <Button x:Name="SyncSignOutButton" Content="Sign out" Command="{Binding SignOutCommand}" />
+            </StackPanel>
+          </StackPanel>
+
+          <TextBlock x:Name="SyncMessage" Text="{Binding Message}" IsVisible="{Binding HasMessage}" TextWrapping="Wrap" />
+
+          <!-- SYNC-010, SYNC-020: the files that wait for a choice. Both versions with their date and machine; one whole file is picked. -->
+          <StackPanel x:Name="SyncPicks" Spacing="10" IsVisible="{Binding HasPicks}">
+            <TextBlock x:Name="SyncFirstText" Text="{Binding FirstText}" IsVisible="{Binding IsFirstConnect}" TextWrapping="Wrap" />
+            <TextBlock x:Name="SyncBackupText" Text="{Binding BackupText}" IsVisible="{Binding HasBackup}" TextWrapping="Wrap" />
+            <ItemsControl x:Name="SyncPickList" ItemsSource="{Binding Picks}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:SyncPickRow">
+                  <Border BorderBrush="{DynamicResource AsterlyLineBrush}" BorderThickness="0,0,0,1" Padding="0,8">
+                    <StackPanel Spacing="4">
+                      <TextBlock Text="{Binding What}" FontWeight="SemiBold" />
+                      <RadioButton IsChecked="{Binding TakeMine}">
+                        <TextBlock TextWrapping="Wrap"><Run Text="This computer: " /><Run Text="{Binding MineText}" /></TextBlock>
+                      </RadioButton>
+                      <RadioButton IsChecked="{Binding TakeTheirs}">
+                        <TextBlock TextWrapping="Wrap"><Run Text="The repo: " /><Run Text="{Binding TheirsText}" /></TextBlock>
+                      </RadioButton>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button x:Name="SyncAllMineButton" Content="This computer's for all" Command="{Binding AllMineCommand}" />
+              <Button x:Name="SyncAllTheirsButton" Content="The repo's for all" Command="{Binding AllTheirsCommand}" />
+              <Button x:Name="SyncApplyPicksButton" Content="Apply" Command="{Binding ApplyPicksCommand}" IsEnabled="{Binding CanApplyPicks}" />
+            </StackPanel>
+          </StackPanel>
+          <TextBlock x:Name="SyncLeftOut" Text="{Binding LeftOut}" IsVisible="{Binding HasLeftOut}" TextWrapping="Wrap" />
+        </StackPanel>
+      </StackPanel>
+
+      <!-- #234: the credential store of this machine. A mark and a word per login (stored, missing, store unavailable); a new
+           password is typed in the row; Test runs the owner's own check; entries nothing expects can be removed. No secret is shown. -->
+      <StackPanel x:Name="CredentialsSettings" Spacing="10" IsVisible="{Binding IsCredentialsTab}">
+        <StackPanel DataContext="{Binding Credentials}" Spacing="10" x:DataType="vm:CredentialsViewModel">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <ctl:SignalMark Level="{Binding StoreLevel}" Width="12" Height="12" VerticalAlignment="Center" />
+            <TextBlock x:Name="CredentialStoreName" Text="{Binding StoreName}" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <TextBlock x:Name="CredentialStoreState" Text="{Binding StoreState}" VerticalAlignment="Center" />
+            <Button x:Name="CredentialsRefreshButton" Content="Look again" Command="{Binding RefreshCommand}" Margin="12,0,0,0" />
+          </StackPanel>
+          <ItemsControl x:Name="CredentialLogins" ItemsSource="{Binding Logins}" IsVisible="{Binding HasLogins}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:LoginRowViewModel">
+                <Border BorderBrush="{DynamicResource AsterlyLineBrush}" BorderThickness="0,0,0,1" Padding="0,6">
+                  <Grid ColumnDefinitions="Auto,220,130,130,210,Auto,Auto,Auto,*" ColumnSpacing="8" HorizontalAlignment="Left">
+                    <ctl:SignalMark Level="{Binding Level}" Width="12" Height="12" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="{Binding Owner}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="2" Text="{Binding User}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="3" Text="{Binding StateText}" VerticalAlignment="Center" />
+                    <TextBox Grid.Column="4" Text="{Binding Password}" PasswordChar="•" Watermark="{Binding PasswordHint}" />
+                    <Button Grid.Column="5" Content="Store" Command="{Binding StoreCommand}" />
+                    <Button Grid.Column="6" Content="Test" Command="{Binding TestCommand}" IsVisible="{Binding CanTest}" />
+                    <Button Grid.Column="7" Content="Remove" Command="{Binding RemoveCommand}" IsVisible="{Binding CanRemove}" />
+                    <StackPanel Grid.Column="8" Orientation="Horizontal" Spacing="6"
+                                IsVisible="{Binding Result, Converter={x:Static ObjectConverters.IsNotNull}}">
+                      <ctl:SignalMark Level="{Binding ResultLevel}" Width="12" Height="12" VerticalAlignment="Center" />
+                      <TextBlock Text="{Binding Result}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock x:Name="CredentialsNone" Text="No station and no Site device names a user, so no password is expected."
+                     IsVisible="{Binding !HasLogins}" TextWrapping="Wrap" />
+          <StackPanel IsVisible="{Binding HasOrphans}" Spacing="4">
+            <TextBlock Text="Not expected" FontWeight="SemiBold" Margin="0,8,0,0" />
+            <ItemsControl x:Name="CredentialOrphans" ItemsSource="{Binding Orphans}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:OrphanRowViewModel">
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,2">
+                    <TextBlock Text="{Binding Key}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    <Button Grid.Column="1" Content="Remove" Command="{Binding RemoveCommand}" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </StackPanel>
+      </StackPanel>
+
+      <!-- #141: every source with its licence and the credit it asks for, in one place; the pages keep their own credit lines. -->
+      <StackPanel x:Name="AboutSettings" Spacing="12" IsVisible="{Binding IsAboutTab}" MaxWidth="760" HorizontalAlignment="Left">
+        <TextBlock x:Name="AboutVersionText" Text="{Binding AboutVersion}" FontSize="18" FontWeight="SemiBold" Classes="serif" />
+        <TextBlock x:Name="AboutLatestText" Text="{Binding Updater.AboutLatest, FallbackValue=''}" Opacity="{DynamicResource AsterlySecondaryOpacity}"
+                   IsVisible="{Binding Updater, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <TextBlock Text="{Binding AboutDisclaimer}" TextWrapping="Wrap" />
+        <!-- #428: the one Ko-fi link in the app; donations only, no paid parts (docs/adr/0012). -->
+        <HyperlinkButton x:Name="AboutSupportLink" Content="{x:Static app:About.SupportText}" NavigateUri="{x:Static app:About.SupportLink}"
+                         FontSize="13" Padding="0" />
+        <TextBlock Text="Data sources and libraries" FontWeight="SemiBold" Margin="0,6,0,0" />
+        <ItemsControl x:Name="AboutSourceList" ItemsSource="{Binding AboutSources}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="app:AboutSource">
+              <StackPanel Spacing="2" Margin="0,0,0,10">
+                <TextBlock TextWrapping="Wrap">
+                  <Run Text="{Binding Name}" FontWeight="SemiBold" /><Run Text=" · " /><Run Text="{Binding Licence}" />
+                </TextBlock>
+                <TextBlock Text="{Binding Use}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding Credit}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Text="No telemetry: Asterly sends nothing about you or your use. A forecast source sends your Site's coordinates when it is on (Settings, Basic)."
+                   FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" />
+      </StackPanel>
+    </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

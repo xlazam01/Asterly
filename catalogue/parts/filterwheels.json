@@ -1,0 +1,181 @@
+{
+  "version": "2026.11.1",
+  "category": "filterWheel",
+  "entries": [
+    {
+      "id": "baader-ufc-filter-slider",
+      "vendor": "Baader",
+      "model": "UFC Universal Filter Changer (2\" M48 slider)",
+      "dataSheet": "https://www.baader-planetarium.com/en/baader-ufc-universal-filter-changer.html",
+      "checked": "2026-11-16",
+      "type": "drawer",
+      "size": "2in"
+    },
+    {
+      "id": "moravian-efw-2s-10",
+      "vendor": "Moravian",
+      "model": "EFW-2S-10",
+      "dataSheet": "https://www.gxccd.com/download/EFW%20Manual.pdf",
+      "checked": "2026-11-16",
+      "type": "wheel",
+      "slots": 10,
+      "size": "36mm"
+    },
+    {
+      "id": "moravian-efw-2s-12",
+      "vendor": "Moravian",
+      "model": "EFW-2S-12",
+      "dataSheet": "https://www.gxccd.com/download/EFW%20Manual.pdf",
+      "checked": "2026-11-16",
+      "type": "wheel",
+      "slots": 12,
+      "size": "1.25in"
+    },
+    {
+      "id": "moravian-efw-3s-7",
+      "vendor": "Moravian",
+      "model": "EFW-3S-7",
+      "dataSheet": "https://www.gxccd.com/download/EFW%20Manual.pdf",
+      "checked": "2026-11-16",
+      "type": "wheel",
+      "slots": 7,
+      "size": "2in"
+    },
+    {
+      "id": "player-one-phoenix-wheel-7x50",
+      "vendor": "Player One",
+      "model": "Phoenix Wheel 7x50mm",
+      "dataSheet": "https://www.player-one-astronomy.com/product/phoenix-wheel-7x50mm/",
+      "checked": "2026-11-16",
+      "type": "wheel",
+      "slots": 7,
+      "size": "50mm"
+    },
+    {
+      "id": "qhy-cfw3l",
+      "vendor": "QHY",
+      "model": "QHYCFW3L",
+      "dataSheet": "https://www.qhyccd.com/qhycfw3-filter-wheel/",
+      "checked": "2026-11-16",
+      "type": "wheel",
+      "slots": 7,
+      "size": "2in"
+    },
+    {
+      "id": "qhy-cfw3m-sr",
+      "vendor": "QHY",
+      "model": "QHYCFW3M-SR",
+      "dataSheet": "https://www.qhyccd.com/qhycfw3-filter-wheel/",
+      "checked": "2026-11-16",
+      "type": "wheel",
+      "slots": 5,
+      "size": "2in"
+    },
+    {
+      "id": "qhy-cfw3m-us",
+      "vendor": "QHY",
+      "model": "QHYCFW3M-US",
+      "dataSheet": "https://www.qhyccd.com/qhycfw3-filter-wheel/",
+      "checked": "2026-11-16",
+      "type": "wheel",
+      "slots": 7,
+      "size": "36mm"
+    },
+    {
+      "id": "qhy-cfw3s-sr",
+      "vendor": "QHY",
+      "model": "QHYCFW3S-SR",
+      "dataSheet": "https://www.qhyccd.com/qhycfw3-filter-wheel/",
+      "checked": "2026-11-16",
+      "type": "wheel",
+      "slots": 7,
+      "size": "1.25in"
+    },
+    {
+      "id": "qhy-cfw3s-us",
+      "vendor": "QHY",
+      "model": "QHYCFW3S-US",
+      "dataSheet": "https://www.qhyccd.com/qhycfw3-filter-wheel/",
+      "checked": "2026-11-16",
+      "type": "wheel",
+      "slots": 7,
+      "size": "1.25in"
+    },
+    {
+      "id": "qhy-cfw3xl",
+      "vendor": "QHY",
+      "model": "QHYCFW3XL",
+      "dataSheet": "https://www.qhyccd.com/qhycfw3-filter-wheel/",
+      "checked": "2026-11-16",
+      "type": "wheel",
+      "slots": 9,
+      "size": "2in"
+    },
+    {
+      "id": "zwo-efw-5x2",
+      "vendor": "ZWO",
+      "model": "EFW 5x2\"",
+      "dataSheet": "https://www.zwoastro.com/product/efw/",
+      "checked": "2026-11-16",
+      "type": "wheel",
+      "slots": 5,
+      "size": "2in"
+    },
+    {
+      "id": "zwo-efw-7x2",
+      "vendor": "ZWO",
+      "model": "EFW 7x2\"",
+      "dataSheet": "https://www.zwoastro.com/product/efw/",
+      "checked": "2026-11-16",
+      "type": "wheel",
+      "slots": 7,
+      "size": "2in"
+    },
+    {
+      "id": "zwo-efw-7x36",
+      "vendor": "ZWO",
+      "model": "EFW 7x36mm",
+      "dataSheet": "https://www.zwoastro.com/product/efw/",
+      "checked": "2026-11-16",
+      "type": "wheel",
+      "slots": 7,
+      "size": "36mm"
+    },
+    {
+      "id": "zwo-efw-8x1-25",
+      "vendor": "ZWO",
+      "model": "EFW 8x1.25\"",
+      "dataSheet": "https://www.zwoastro.com/product/efw/",
+      "checked": "2026-11-16",
+      "type": "wheel",
+      "slots": 8,
+      "size": "1.25in"
+    },
+    {
+      "id": "zwo-efw-mini-5x1-25",
+      "vendor": "ZWO",
+      "model": "EFW mini 5x1.25\"",
+      "dataSheet": "https://www.zwoastro.com/product/efw/",
+      "checked": "2026-11-16",
+      "type": "wheel",
+      "slots": 5,
+      "size": "1.25in"
+    },
+    {
+      "id": "zwo-filter-drawer-2in",
+      "vendor": "ZWO",
+      "model": "New 2\" filter drawer",
+      "dataSheet": "https://www.zwoastro.com/product/zwo-new-2%E2%80%B3-filter-drawer/",
+      "checked": "2026-11-16",
+      "type": "drawer",
+      "size": "2in"
+    },
+    {
+      "id": "generic-manual-filter-drawer",
+      "vendor": "Generic",
+      "model": "Manual filter drawer",
+      "generic": true,
+      "type": "drawer"
+    }
+  ]
+}

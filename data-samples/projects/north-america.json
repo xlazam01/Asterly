@@ -1,0 +1,3 @@
+{ "schemaVersion": 1, "name": "north-america", "target": "NGC7000", "state": "active", "mode": "both",
+  "goals": [ { "filter": "Dual-band", "hours": 12 }, { "filter": "L-Pro", "hours": 4 } ],
+  "progress": [ { "filter": "Dual-band", "hours": 6, "source": "manual" } ] }

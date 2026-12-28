@@ -1,0 +1,372 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Planner.App.App"
+             RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <FluentTheme />
+    <!-- Warning and error text take their colour from a style, not a local value: a local Foreground made the text draw with
+         sub-pixel colour fringes at night, which must not have any hue. -->
+    <Style Selector="TextBlock.warning">
+      <Setter Property="Foreground" Value="{DynamicResource AsterlyWarningBrush}" />
+    </Style>
+    <!-- Selected and hovered list rows take the quiet greys from the theme resources below (the theme's own accent is too loud). -->
+    <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ListBoxItemBackgroundSelected}" />
+      <!-- #128: the chosen row or tab in the brightest text step, at night too (the theme's own selected text mapped to a dull red). -->
+      <Setter Property="Foreground" Value="{DynamicResource AsterlySelectedTextBrush}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ListBoxItemBackgroundSelectedPointerOver}" />
+    </Style>
+    <!-- A sidebar line is a flat button; the open one takes the same quiet grey as a selected list row. -->
+    <Style Selector="Button.chosen">
+      <Setter Property="Background" Value="{DynamicResource ListBoxItemBackgroundSelected}" />
+    </Style>
+    <!-- #329: a two-level switch. Level 1 (.tab) is a larger, bold, flat tab whose open one carries a thick underline; level 2 (.chip) is a
+         smaller, regular, rounded chip whose open one is filled and has a full outline. Size, weight and shape differ, so hue is not needed. -->
+    <Style Selector="Button.tab">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Padding" Value="14,8" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0,0,0,3" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.tab.chosen">
+      <Setter Property="Background" Value="{DynamicResource ListBoxItemBackgroundSelected}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AsterlyLineBrush}" />
+    </Style>
+    <Style Selector="Button.tab:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.tab:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="BorderBrush" Value="{DynamicResource AsterlyRuleBrush}" />
+    </Style>
+    <Style Selector="Button.tab.chosen:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.tab.chosen:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="BorderBrush" Value="{DynamicResource AsterlyLineBrush}" />
+    </Style>
+    <Style Selector="Button.chip">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="Normal" />
+      <Setter Property="Padding" Value="10,3" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AsterlyRuleBrush}" />
+    </Style>
+    <Style Selector="Button.chip.chosen">
+      <Setter Property="Background" Value="{DynamicResource ListBoxItemBackgroundSelected}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AsterlyLineBrush}" />
+    </Style>
+    <Style Selector="Button.chip.chosen:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.chip.chosen:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="BorderBrush" Value="{DynamicResource AsterlyLineBrush}" />
+    </Style>
+    <Style Selector="ItemsControl#SidebarList Button:not(.chosen)">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <!-- Softer, rounded shapes (board H of the design canvas) and the type (docs/adr/0008): Source Sans 3 for the interface, charts
+         included, and Source Serif 4 for every page heading (the .serif class). Figures are tabular, so times and scores line up. -->
+    <Style Selector="Window">
+      <Setter Property="FontFamily" Value="avares://Planner.App/Assets/Fonts#Source Sans 3, Segoe UI Variable Text, Segoe UI, Arial, sans-serif" />
+      <Setter Property="FontWeight" Value="Normal" />
+      <Setter Property="FontFeatures" Value="+tnum" />
+    </Style>
+    <Style Selector="TextBlock.serif">
+      <Setter Property="FontFamily" Value="avares://Planner.App/Assets/Fonts#Source Serif 4, Georgia, Cambria, Times New Roman, serif" />
+    </Style>
+    <Style Selector="Button"><Setter Property="CornerRadius" Value="8" /></Style>
+    <Style Selector="TextBox"><Setter Property="CornerRadius" Value="8" /></Style>
+    <Style Selector="ComboBox"><Setter Property="CornerRadius" Value="8" /></Style>
+    <Style Selector="NumericUpDown"><Setter Property="CornerRadius" Value="8" /></Style>
+    <Style Selector="DatePicker"><Setter Property="CornerRadius" Value="8" /></Style>
+    <Style Selector="ListBoxItem"><Setter Property="CornerRadius" Value="8" /></Style>
+    <Style Selector="ListBox"><Setter Property="CornerRadius" Value="12" /></Style>
+    <Style Selector="Expander"><Setter Property="CornerRadius" Value="12" /></Style>
+    <!-- #420: the theme draws a 14 px chevron on its own 32 px box with a separate hover fill, offset 20 / 8 px from the header
+         edges. The chevron is larger and sized from the header text, the box has no fill of its own (one hover fill, the header's,
+         follows the corner radius edge to edge) and sits centred in equal margins. -->
+    <!-- #427: CollapsibleCard headers (Button.cardHeader, Border.chevronBox, Path.chevron) share these styles, so the two kinds of
+         collapsible header cannot drift apart again: the same chevron box and chevron, and one hover fill with the same brush. -->
+    <Style Selector="Expander /template/ ToggleButton#ExpanderHeader /template/ Border#ExpandCollapseChevronBorder, Border.chevronBox">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Width" Value="40" />
+      <Setter Property="Height" Value="40" />
+    </Style>
+    <Style Selector="Expander /template/ ToggleButton#ExpanderHeader /template/ Border#ExpandCollapseChevronBorder">
+      <Setter Property="Margin" Value="8,0,12,0" />
+    </Style>
+    <Style Selector="Border.chevronBox">
+      <Setter Property="Margin" Value="4,0,0,0" />
+    </Style>
+    <Style Selector="Expander /template/ ToggleButton#ExpanderHeader:pointerover /template/ Border#ExpandCollapseChevronBorder, Expander /template/ ToggleButton#ExpanderHeader:pressed /template/ Border#ExpandCollapseChevronBorder">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Expander /template/ ToggleButton#ExpanderHeader /template/ Path#ExpandCollapseChevron, Path.chevron">
+      <Setter Property="Stretch" Value="Uniform" />
+      <Setter Property="StrokeThickness" Value="2" />
+      <Setter Property="Width" Value="20" />
+      <Setter Property="Height" Value="12" />
+    </Style>
+    <Style Selector="Path.chevron">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+      <Setter Property="Stroke" Value="{DynamicResource ExpanderChevronForeground}" />
+    </Style>
+    <Style Selector="Button.cardHeader">
+      <Setter Property="MinHeight" Value="48" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.cardHeader:pressed">
+      <Setter Property="RenderTransform" Value="{x:Null}" />
+    </Style>
+    <!-- The one hover fill of both header kinds (a Border in the Expander's template, a ContentPresenter in the Button's). -->
+    <Style Selector="Expander /template/ ToggleButton#ExpanderHeader:pointerover /template/ Border#ToggleButtonBackground">
+      <Setter Property="Background" Value="{DynamicResource ButtonBackgroundPointerOver}" />
+    </Style>
+    <Style Selector="Button.cardHeader:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ButtonBackgroundPointerOver}" />
+    </Style>
+    <Style Selector="Expander /template/ ToggleButton#ExpanderHeader:pressed /template/ Border#ToggleButtonBackground">
+      <Setter Property="Background" Value="{DynamicResource ButtonBackgroundPressed}" />
+    </Style>
+    <Style Selector="Button.cardHeader:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ButtonBackgroundPressed}" />
+    </Style>
+    <Style Selector="Button.cardHeader:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.cardHeader:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <!-- #295: the theme lays the content under the scroll bars, so a bar covered the right edge of cards and tiles. The bars
+         stay shown and get their own column and row; the content ends where they begin. -->
+    <Style Selector="ScrollViewer">
+      <Setter Property="AllowAutoHide" Value="False" />
+    </Style>
+    <Style Selector="ScrollViewer /template/ ScrollContentPresenter#PART_ContentPresenter">
+      <Setter Property="Grid.ColumnSpan" Value="1" />
+      <Setter Property="Grid.RowSpan" Value="1" />
+    </Style>
+    <Style Selector="ScrollViewer /template/ Panel#PART_ScrollBarsSeparator">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <!-- The one next step on a page (#124): a heavier border and weight, not a colour, so night mode reads it the same. -->
+    <Style Selector="Button.primary">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AsterlyLineBrush}" />
+      <Setter Property="Padding" Value="14,5" />
+    </Style>
+    <Style Selector="Border.card">
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="14,12" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AsterlyRuleBrush}" />
+      <Setter Property="Background" Value="{DynamicResource AsterlyCardBrush}" />
+    </Style>
+    <Style Selector="TextBlock.error">
+      <Setter Property="Foreground" Value="{DynamicResource AsterlyErrorBrush}" />
+    </Style>
+  </Application.Styles>
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+          <SolidColorBrush x:Key="AsterlyWarningBrush">#FFE0B060</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyErrorBrush">#FFE08080</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyRuleBrush">#33808080</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyCardBrush">#12FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyDimBrush">#A0A0A0</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyUsableBrush">#FF3F8F66</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyBlockedBrush">#FFB08040</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyLineBrush">#FF8AB4F8</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyWeekEdgeBrush">#FF8AB4F8</SolidColorBrush>
+          <!-- A neutral gauge (Moon lit, dark left, the Moon above the horizon), and the shade over the keogram's hours outside the go windows. -->
+          <SolidColorBrush x:Key="AsterlyGaugeBrush">#FFA0A0A0</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyShadeBrush">#FF000000</SolidColorBrush>
+          <!-- The Moon, silver on every screen (#253): the keogram, Weather, Sky and Moon and the pick chart share it. -->
+          <SolidColorBrush x:Key="AsterlyMoonBrush">#FFF2F2F2</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyTickBrush">#FFF2F2F2</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyTickShadowBrush">#FF000000</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyHorizonBrush">#FF9A9A9A</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyTerrainBrush">#FF2C2C2C</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyTwilightBrush">#FF3F5F8F</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlySidebarBrush">#FF1A1A1A</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlySignalGoodBrush">#FF3FA66E</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlySignalMidBrush">#FFE0B020</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlySignalBadBrush">#FFD8493E</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlySignalNoneBrush">#FF7A7A7A</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyGridBrush">#66808080</SolidColorBrush>
+          <!-- The empty part of a bar, under its fill; at night a step of its own (#181). -->
+          <SolidColorBrush x:Key="AsterlyTrackBrush">#66808080</SolidColorBrush>
+          <!-- How much secondary text is dimmed; night mode dims it less, so red text stays readable (#90). -->
+          <x:Double x:Key="AsterlySecondaryOpacity">0.8</x:Double>
+          <x:Double x:Key="AsterlySecondaryStrongOpacity">0.85</x:Double>
+          <x:Double x:Key="AsterlyFaintOpacity">0.65</x:Double>
+          <SolidColorBrush x:Key="AsterlySelectedTextBrush">#FFFFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyWindowBrush">#FF0D1524</SolidColorBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+          <!-- The light look (docs/adr/0008, Navy rail): a white work area with navy-tinted text and greys beside the navy sidebar
+               (RailPalette), and the same signals with darker marks so they read on white. Night mode never uses it. -->
+          <SolidColorBrush x:Key="AsterlyWindowBrush">#FFFFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="SystemControlForegroundBaseHighBrush">#FF16203A</SolidColorBrush>
+          <SolidColorBrush x:Key="TextFillColorPrimaryBrush">#FF16203A</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlySelectedTextBrush">#FF0E1830</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyWarningBrush">#FF8A5A00</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyErrorBrush">#FFB3261E</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyRuleBrush">#FFE2E6EE</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyDimBrush">#FF5A6478</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyCardBrush">#0A14213D</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyTrackBrush">#FFE3E7EE</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyUsableBrush">#FF2E7D4F</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyBlockedBrush">#FF8A5A20</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyLineBrush">#FF2563A8</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyWeekEdgeBrush">#FFD5DCE8</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyGaugeBrush">#FF6F86AD</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyShadeBrush">#FFFFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyMoonBrush">#FF16203A</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyTickBrush">#FF16203A</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyTickShadowBrush">#FFFFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyHorizonBrush">#FF68708A</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyTerrainBrush">#FFD3DBE8</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyTwilightBrush">#FF8FAAD3</SolidColorBrush>
+          <!-- The status bar; the sidebar itself takes RailPalette's navy. -->
+          <SolidColorBrush x:Key="AsterlySidebarBrush">#FFF6F8FB</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlySignalGoodBrush">#FF2E8B57</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlySignalMidBrush">#FFC99700</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlySignalBadBrush">#FFC62828</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlySignalNoneBrush">#FF8A90A0</SolidColorBrush>
+          <SolidColorBrush x:Key="ListBoxItemBackgroundSelected">#FFDFE5EF</SolidColorBrush>
+          <SolidColorBrush x:Key="ListBoxItemBackgroundSelectedPointerOver">#FFD5DCE8</SolidColorBrush>
+          <SolidColorBrush x:Key="ListBoxItemBackgroundSelectedPressed">#FFCAD3E2</SolidColorBrush>
+          <SolidColorBrush x:Key="ListBoxItemBackgroundPointerOver">#FFEEF1F6</SolidColorBrush>
+          <!-- Buttons (the week's nights, the best targets, Pick) are white with a thin rule, not Fluent's grey fill (docs/adr/0008). -->
+          <SolidColorBrush x:Key="ButtonBackground">#FFFFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver">#FFF1F4F9</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBackgroundPressed">#FFE6EBF3</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBackgroundDisabled">#FFFFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBorderBrush">#FFD5DCE8</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBorderBrushPointerOver">#FFB9C4D6</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBorderBrushPressed">#FFB9C4D6</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBorderBrushDisabled">#FFE2E6EE</SolidColorBrush>
+          <!-- List panels and tab strips (Pick's target list, the mode tabs) and open sections: a faint navy tint, not grey. -->
+          <SolidColorBrush x:Key="SystemControlBackgroundChromeMediumLowBrush">#FFF6F8FB</SolidColorBrush>
+          <SolidColorBrush x:Key="ExpanderHeaderBackground">#FFFFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ExpanderContentBackground">#FFFFFFFF</SolidColorBrush>
+          <!-- A read-only field (a Rig's file name): a faint navy tint with a rule, not Fluent's mid-grey. -->
+          <SolidColorBrush x:Key="TextControlBackgroundDisabled">#FFF1F4F9</SolidColorBrush>
+          <SolidColorBrush x:Key="TextControlBorderBrushDisabled">#FFE2E6EE</SolidColorBrush>
+          <SolidColorBrush x:Key="TextControlForegroundDisabled">#FF5A6478</SolidColorBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <!-- The dark look (docs/adr/0008, Navy rail): the light look's navy carried into the dark. A deep navy work area beside the
+               navy sidebar (RailPalette), navy-tinted text, rules and fills instead of grey, and a lighter step of the same blue accent.
+               The signals do not change. Night mode overrides every key here with its own red steps, so none of this reaches it. -->
+          <!-- The window's own background, set on the window: overriding Fluent's window brush breaks its control styles. -->
+          <SolidColorBrush x:Key="AsterlyWindowBrush">#FF0D1524</SolidColorBrush>
+          <SolidColorBrush x:Key="SystemControlForegroundBaseHighBrush">#FFE3E9F3</SolidColorBrush>
+          <SolidColorBrush x:Key="TextFillColorPrimaryBrush">#FFE3E9F3</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlySelectedTextBrush">#FFFFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyRuleBrush">#FF22304C</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyDimBrush">#FF8A97B0</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyCardBrush">#FF121C30</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyTrackBrush">#FF1E2A42</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyGridBrush">#FF33415E</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyLineBrush">#FF7FA9E3</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyWeekEdgeBrush">#FF2A3856</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyGaugeBrush">#FF6F86AD</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyShadeBrush">#FF060B14</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyHorizonBrush">#FF8A97B0</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlyTerrainBrush">#FF263248</SolidColorBrush>
+          <!-- The status bar; the sidebar itself takes RailPalette's navy. -->
+          <SolidColorBrush x:Key="AsterlySidebarBrush">#FF101A2C</SolidColorBrush>
+          <SolidColorBrush x:Key="AsterlySignalNoneBrush">#FF6B7891</SolidColorBrush>
+          <!-- A quiet selection: a navy step, not the theme accent, so the selected row and its text stay easy to read. -->
+          <SolidColorBrush x:Key="ListBoxItemBackgroundSelected">#FF22335A</SolidColorBrush>
+          <SolidColorBrush x:Key="ListBoxItemBackgroundSelectedPointerOver">#FF283B66</SolidColorBrush>
+          <SolidColorBrush x:Key="ListBoxItemBackgroundSelectedPressed">#FF1C2B4D</SolidColorBrush>
+          <SolidColorBrush x:Key="ListBoxItemBackgroundPointerOver">#FF162238</SolidColorBrush>
+          <!-- Buttons (the week's nights, the best targets, Pick): a navy step with a rule, not Fluent's translucent grey. -->
+          <SolidColorBrush x:Key="ButtonBackground">#FF131E33</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver">#FF1A2742</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBackgroundPressed">#FF22335A</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBackgroundDisabled">#FF101A2C</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBorderBrush">#FF2A3856</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBorderBrushPointerOver">#FF3A4C72</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBorderBrushPressed">#FF3A4C72</SolidColorBrush>
+          <SolidColorBrush x:Key="ButtonBorderBrushDisabled">#FF1E2A42</SolidColorBrush>
+          <!-- List panels, tab strips and open sections: a navy step, not grey. -->
+          <SolidColorBrush x:Key="SystemControlBackgroundChromeMediumLowBrush">#FF101A2C</SolidColorBrush>
+          <SolidColorBrush x:Key="ExpanderHeaderBackground">#FF121C30</SolidColorBrush>
+          <SolidColorBrush x:Key="ExpanderContentBackground">#FF0F182A</SolidColorBrush>
+          <SolidColorBrush x:Key="TextControlBackgroundDisabled">#FF131E33</SolidColorBrush>
+          <SolidColorBrush x:Key="TextControlBorderBrushDisabled">#FF22304C</SolidColorBrush>
+          <SolidColorBrush x:Key="TextControlForegroundDisabled">#FF8A97B0</SolidColorBrush>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <!-- #295: the scroll bar in the app's own look instead of the theme's grey box with arrows: a clear track and a slim rounded
+           thumb in the track colour (red steps at night), brighter under the pointer, the line colour while dragged. A click
+           beside the thumb still pages. -->
+      <ControlTheme x:Key="{x:Type ScrollBar}" TargetType="ScrollBar">
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="Background" Value="Transparent" />
+        <Style Selector="^:vertical">
+          <Setter Property="Width" Value="12" />
+          <Setter Property="Template">
+            <ControlTemplate>
+              <Track Name="track" IsDirectionReversed="True" Orientation="{TemplateBinding Orientation}" Minimum="{TemplateBinding Minimum}"
+                     Maximum="{TemplateBinding Maximum}" ViewportSize="{TemplateBinding ViewportSize}" Value="{TemplateBinding Value, Mode=TwoWay}"
+                     DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}">
+                <Track.DecreaseButton>
+                  <RepeatButton Name="PART_PageUpButton" Classes="asterlyPage" AutomationProperties.Name="Page up" Focusable="False" />
+                </Track.DecreaseButton>
+                <Track.IncreaseButton>
+                  <RepeatButton Name="PART_PageDownButton" Classes="asterlyPage" AutomationProperties.Name="Page down" Focusable="False" />
+                </Track.IncreaseButton>
+                <Thumb Name="thumb" Classes="asterlyThumb" Margin="3,2" />
+              </Track>
+            </ControlTemplate>
+          </Setter>
+        </Style>
+        <Style Selector="^:horizontal">
+          <Setter Property="Height" Value="12" />
+          <Setter Property="Template">
+            <ControlTemplate>
+              <Track Name="track" Orientation="{TemplateBinding Orientation}" Minimum="{TemplateBinding Minimum}"
+                     Maximum="{TemplateBinding Maximum}" ViewportSize="{TemplateBinding ViewportSize}" Value="{TemplateBinding Value, Mode=TwoWay}"
+                     DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}">
+                <Track.DecreaseButton>
+                  <RepeatButton Name="PART_PageUpButton" Classes="asterlyPage" AutomationProperties.Name="Page left" Focusable="False" />
+                </Track.DecreaseButton>
+                <Track.IncreaseButton>
+                  <RepeatButton Name="PART_PageDownButton" Classes="asterlyPage" AutomationProperties.Name="Page right" Focusable="False" />
+                </Track.IncreaseButton>
+                <Thumb Name="thumb" Classes="asterlyThumb" Margin="2,3" />
+              </Track>
+            </ControlTemplate>
+          </Setter>
+        </Style>
+        <Style Selector="^ /template/ RepeatButton.asterlyPage">
+          <Setter Property="Template">
+            <ControlTemplate>
+              <Border Background="Transparent" />
+            </ControlTemplate>
+          </Setter>
+        </Style>
+        <Style Selector="^ /template/ Thumb.asterlyThumb">
+          <Setter Property="Background" Value="{DynamicResource AsterlyGridBrush}" />
+          <Setter Property="Template">
+            <ControlTemplate>
+              <Border Background="{TemplateBinding Background}" CornerRadius="3" />
+            </ControlTemplate>
+          </Setter>
+        </Style>
+        <Style Selector="^ /template/ Thumb.asterlyThumb:pointerover">
+          <Setter Property="Background" Value="{DynamicResource AsterlyDimBrush}" />
+        </Style>
+        <Style Selector="^ /template/ Thumb.asterlyThumb:pressed">
+          <Setter Property="Background" Value="{DynamicResource AsterlyLineBrush}" />
+        </Style>
+      </ControlTheme>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

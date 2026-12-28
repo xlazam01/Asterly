@@ -1,0 +1,305 @@
+{
+  "version": "2026.11.1",
+  "category": "mount",
+  "entries": [
+    {
+      "id": "10micron-gm1000-hps-ep",
+      "vendor": "10Micron",
+      "model": "GM1000 HPS EP",
+      "dataSheet": "https://10micron.eu/montierungen/aequatoriale-montierungen/gm1000-hps-ep-goto-montierung",
+      "checked": "2026-11-16",
+      "type": "germanEq",
+      "payloadKg": 30,
+      "goTo": true
+    },
+    {
+      "id": "benro-polaris",
+      "vendor": "Benro",
+      "model": "Polaris",
+      "dataSheet": "https://uk.benroeu.com/benro-polaris-astro-3-axis-head/",
+      "checked": "2026-11-16",
+      "type": "tracker",
+      "payloadKg": 7
+    },
+    {
+      "id": "celestron-avx",
+      "vendor": "Celestron",
+      "model": "Advanced VX (AVX)",
+      "dataSheet": "https://www.celestron.com/blogs/knowledgebase/what-are-the-payload-capacities",
+      "checked": "2026-11-16",
+      "type": "germanEq",
+      "payloadKg": 13.6
+    },
+    {
+      "id": "celestron-cgem-ii",
+      "vendor": "Celestron",
+      "model": "CGEM II",
+      "dataSheet": "https://www.celestron.com/blogs/knowledgebase/what-are-the-payload-capacities",
+      "checked": "2026-11-16",
+      "type": "germanEq",
+      "payloadKg": 18.1
+    },
+    {
+      "id": "celestron-cgx",
+      "vendor": "Celestron",
+      "model": "CGX",
+      "dataSheet": "https://www.celestron.com/blogs/knowledgebase/what-are-the-payload-capacities",
+      "checked": "2026-11-16",
+      "type": "germanEq",
+      "payloadKg": 24.9
+    },
+    {
+      "id": "celestron-cgx-l",
+      "vendor": "Celestron",
+      "model": "CGX-L",
+      "dataSheet": "https://www.celestron.com/blogs/knowledgebase/what-are-the-payload-capacities",
+      "checked": "2026-11-16",
+      "type": "germanEq",
+      "payloadKg": 34
+    },
+    {
+      "id": "ioptron-cem26",
+      "vendor": "iOptron",
+      "model": "CEM26",
+      "dataSheet": "https://www.ioptron.com/product-p/c261b1.htm",
+      "checked": "2026-11-16",
+      "type": "germanEq",
+      "payloadKg": 12,
+      "goTo": true
+    },
+    {
+      "id": "ioptron-cem40",
+      "vendor": "iOptron",
+      "model": "CEM40",
+      "dataSheet": "https://www.ioptron.com/product-p/c401a1.htm",
+      "checked": "2026-11-16",
+      "type": "germanEq",
+      "payloadKg": 18,
+      "goTo": true
+    },
+    {
+      "id": "ioptron-cem70",
+      "vendor": "iOptron",
+      "model": "CEM70",
+      "dataSheet": "https://www.ioptron.com/product-p/c70aw.htm",
+      "checked": "2026-11-16",
+      "type": "germanEq",
+      "payloadKg": 31.8,
+      "goTo": true
+    },
+    {
+      "id": "ioptron-gem28",
+      "vendor": "iOptron",
+      "model": "GEM28",
+      "dataSheet": "https://www.ioptron.com/product-p/g281b1.htm",
+      "checked": "2026-11-16",
+      "type": "germanEq",
+      "payloadKg": 12.7,
+      "goTo": true
+    },
+    {
+      "id": "ioptron-hae29",
+      "vendor": "iOptron",
+      "model": "HAE29",
+      "dataSheet": "https://www.ioptron.com/product-p/he294a.htm",
+      "checked": "2026-11-16",
+      "type": "strainWave",
+      "payloadKg": 13.5,
+      "goTo": true
+    },
+    {
+      "id": "ioptron-hem27",
+      "vendor": "iOptron",
+      "model": "HEM27",
+      "dataSheet": "https://www.ioptron.com/product-p/h272.htm",
+      "checked": "2026-11-16",
+      "type": "germanEq",
+      "payloadKg": 13.5,
+      "goTo": true
+    },
+    {
+      "id": "ioptron-skyguider-pro",
+      "vendor": "iOptron",
+      "model": "SkyGuider Pro",
+      "dataSheet": "https://www.ioptron.com/product-p/3550.htm",
+      "checked": "2026-11-16",
+      "type": "tracker",
+      "payloadKg": 5
+    },
+    {
+      "id": "ioptron-skytracker-pro",
+      "vendor": "iOptron",
+      "model": "SkyTracker Pro",
+      "dataSheet": "https://www.ioptron.com/product-p/3322.htm",
+      "checked": "2026-11-16",
+      "type": "tracker",
+      "payloadKg": 3
+    },
+    {
+      "id": "pegasus-nyx-101",
+      "vendor": "Pegasus Astro",
+      "model": "NYX-101",
+      "dataSheet": "https://pegasusastro.com/products/nyx-101-harmonic-gear-mount/",
+      "checked": "2026-11-16",
+      "type": "strainWave",
+      "payloadKg": 20,
+      "goTo": true
+    },
+    {
+      "id": "pegasus-nyx-88",
+      "vendor": "Pegasus Astro",
+      "model": "NYX-88",
+      "dataSheet": "https://pegasusastro.com/products/nyx-88-harmonic-gear-mount/",
+      "checked": "2026-11-16",
+      "type": "strainWave",
+      "payloadKg": 14,
+      "goTo": true
+    },
+    {
+      "id": "rainbowastro-rst-135",
+      "vendor": "Rainbow Astro",
+      "model": "RST-135",
+      "dataSheet": "https://www.rainbowastro.com/rst-135/",
+      "checked": "2026-11-16",
+      "type": "strainWave",
+      "payloadKg": 13.5,
+      "goTo": true
+    },
+    {
+      "id": "skywatcher-az-eq5",
+      "vendor": "Sky-Watcher",
+      "model": "AZ-EQ5",
+      "dataSheet": "http://skywatcher.com/product/az-eq5-synscan-wpier-tripod/",
+      "checked": "2026-11-16",
+      "type": "altAzEq",
+      "payloadKg": 15,
+      "goTo": true
+    },
+    {
+      "id": "skywatcher-az-eq6",
+      "vendor": "Sky-Watcher",
+      "model": "AZ-EQ6",
+      "dataSheet": "http://skywatcher.com/product/az-eq6-synscan/",
+      "checked": "2026-11-16",
+      "type": "altAzEq",
+      "payloadKg": 20,
+      "goTo": true
+    },
+    {
+      "id": "skywatcher-az-gti",
+      "vendor": "Sky-Watcher",
+      "model": "AZ-GTi",
+      "dataSheet": "https://skywatcher.com/product/az-gti-mount/",
+      "checked": "2026-11-16",
+      "type": "altAzEq",
+      "payloadKg": 5,
+      "goTo": true
+    },
+    {
+      "id": "skywatcher-eq5",
+      "vendor": "Sky-Watcher",
+      "model": "EQ5",
+      "dataSheet": "https://skywatcher.com/product/eq5-synscan/",
+      "checked": "2026-11-16",
+      "type": "germanEq",
+      "payloadKg": 9.1,
+      "goTo": true
+    },
+    {
+      "id": "skywatcher-eq6-r-pro",
+      "vendor": "Sky-Watcher",
+      "model": "EQ6-R Pro",
+      "dataSheet": "http://skywatcher.com/product/eq6r-pro/",
+      "checked": "2026-11-16",
+      "type": "germanEq",
+      "payloadKg": 20,
+      "goTo": true
+    },
+    {
+      "id": "skywatcher-heq5-pro",
+      "vendor": "Sky-Watcher",
+      "model": "HEQ5 Pro",
+      "dataSheet": "https://skywatcher.com/product/heq5-synscan/",
+      "checked": "2026-11-16",
+      "type": "germanEq",
+      "payloadKg": 13.7,
+      "goTo": true
+    },
+    {
+      "id": "skywatcher-star-adventurer-gti",
+      "vendor": "Sky-Watcher",
+      "model": "Star Adventurer GTi",
+      "dataSheet": "http://www.skywatcher.com/product/star-adventurer-gti/",
+      "checked": "2026-11-16",
+      "type": "tracker",
+      "payloadKg": 5,
+      "goTo": true
+    },
+    {
+      "id": "skywatcher-star-adventurer-mini-wifi",
+      "vendor": "Sky-Watcher",
+      "model": "Star Adventurer mini WiFi",
+      "dataSheet": "https://www.skywatcher.com/product/star-adventurer-mini-wifi/",
+      "checked": "2026-11-16",
+      "type": "tracker",
+      "payloadKg": 3
+    },
+    {
+      "id": "skywatcher-wave-100i",
+      "vendor": "Sky-Watcher",
+      "model": "Wave 100i",
+      "dataSheet": "https://www.skywatcher.com/product/wave-100i/",
+      "checked": "2026-11-16",
+      "type": "strainWave",
+      "payloadKg": 10,
+      "goTo": true
+    },
+    {
+      "id": "skywatcher-wave-150i",
+      "vendor": "Sky-Watcher",
+      "model": "Wave 150i",
+      "dataSheet": "http://skywatcher.com/post/advertisement/WAVE150i/",
+      "checked": "2026-11-16",
+      "type": "strainWave",
+      "payloadKg": 15,
+      "goTo": true
+    },
+    {
+      "id": "softwarebisque-paramount-myt",
+      "vendor": "Software Bisque",
+      "model": "Paramount MyT",
+      "dataSheet": "https://www.bisque.com/product/paramount-myt-6/",
+      "checked": "2026-11-16",
+      "type": "germanEq",
+      "payloadKg": 32
+    },
+    {
+      "id": "zwo-am3n",
+      "vendor": "ZWO",
+      "model": "AM3N",
+      "dataSheet": "https://www.zwoastro.com/product/am3n-harmonic-equatorial-mount/",
+      "checked": "2026-11-16",
+      "type": "strainWave",
+      "payloadKg": 8,
+      "goTo": true
+    },
+    {
+      "id": "zwo-am5",
+      "vendor": "ZWO",
+      "model": "AM5",
+      "dataSheet": "https://www.zwoastro.com/2022/01/13/am5-faq-35-things-you-want-to-know-about-zwo-am5-mount/",
+      "checked": "2026-11-16",
+      "type": "strainWave",
+      "payloadKg": 13,
+      "goTo": true
+    },
+    {
+      "id": "zwo-am5n",
+      "vendor": "ZWO",
+      "model": "AM5N",
+      "dataSheet": "https://www.zwoastro.com/product/zwo-am5n/",
+      "checked": "2026-11-16",
+      "type": "strainWave"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Planner.App.ViewModels"
+             xmlns:ctl="using:Planner.App.Controls"
+             x:Class="Planner.App.Views.WizardView"
+             x:DataType="vm:WizardViewModel">
+  <!-- #339: the first start wizard. One step at a time; Site and Rig are required while the data folder has none. -->
+  <UserControl.Styles>
+    <Style Selector="Grid.form > TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Grid.form > TextBox">
+      <Setter Property="MinWidth" Value="220" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="Auto,*,Auto,Auto">
+    <TextBlock x:Name="WizardStepTitle" Text="{Binding StepTitle}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12" />
+
+    <ScrollViewer Grid.Row="1">
+      <StackPanel Spacing="10" MaxWidth="760" HorizontalAlignment="Left">
+
+        <!-- 1. Data folder -->
+        <StackPanel x:Name="WizardDataStep" Spacing="8" IsVisible="{Binding IsDataStep}">
+          <TextBlock Text="Sites, Rigs, Projects, horizons and exported sequences are kept here. A folder with a profile in it (for example a synced data repo) is used as it is."
+                     TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBox x:Name="WizardDataFolder" Text="{Binding DataFolder}" MinWidth="480" />
+            <Button Content="Browse" Command="{Binding BrowseDataCommand}" />
+          </StackPanel>
+          <TextBlock x:Name="WizardDataNote" Text="{Binding DataFolderNote}" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- 2. Site -->
+        <StackPanel x:Name="WizardSiteStep" Spacing="8" IsVisible="{Binding IsSiteStep}">
+          <TextBlock Text="{Binding ExistingSitesNote}" TextWrapping="Wrap" IsVisible="{Binding ExistingSitesNote, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <Grid Classes="form" ColumnDefinitions="180,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8" ColumnSpacing="8">
+            <TextBlock Text="Name" />
+            <TextBox x:Name="WizardSiteName" Grid.Column="1" Text="{Binding SiteName}" />
+            <TextBlock Grid.Row="1" Text="Latitude" />
+            <TextBox x:Name="WizardSiteLatitude" Grid.Row="1" Grid.Column="1" Text="{Binding SiteLatitude}" Watermark="49.195" />
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="degrees, north positive" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            <TextBlock Grid.Row="2" Text="Longitude" />
+            <TextBox x:Name="WizardSiteLongitude" Grid.Row="2" Grid.Column="1" Text="{Binding SiteLongitude}" Watermark="16.608" />
+            <TextBlock Grid.Row="2" Grid.Column="2" Text="degrees, east positive" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            <TextBlock Grid.Row="3" Text="Elevation" />
+            <TextBox x:Name="WizardSiteElevation" Grid.Row="3" Grid.Column="1" Text="{Binding SiteElevation}" Watermark="250" />
+            <TextBlock Grid.Row="3" Grid.Column="2" Text="m" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            <TextBlock Grid.Row="4" Text="Time zone" />
+            <AutoCompleteBox x:Name="WizardSiteTimeZone" Grid.Row="4" Grid.Column="1" ItemsSource="{Binding TimeZones}" Text="{Binding SiteTimeZone}"
+                             FilterMode="Contains" MinimumPrefixLength="1" MinWidth="220" MaxDropDownHeight="320" />
+            <TextBlock Grid.Row="4" Grid.Column="2" Text="IANA name, for example Europe/Prague" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            <TextBlock Grid.Row="5" Text="Horizon" />
+            <TextBlock Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" Text="Flat, 30° minimum altitude. A measured horizon is added in Settings, Sites." TextWrapping="Wrap" />
+          </Grid>
+        </StackPanel>
+
+        <!-- 3. Rig -->
+        <StackPanel x:Name="WizardRigStep" Spacing="8" IsVisible="{Binding IsRigStep}">
+          <TextBlock Text="{Binding ExistingRigsNote}" TextWrapping="Wrap" IsVisible="{Binding ExistingRigsNote, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <!-- The parts catalogue (#342, CAT-007): a telescope, reducer, camera or smart telescope fills the fields below. -->
+          <Grid ColumnDefinitions="180,*,Auto" ColumnSpacing="8">
+            <TextBlock Text="From the catalogue" VerticalAlignment="Center" />
+            <TextBox x:Name="WizardCatalogueSearch" Grid.Column="1" Text="{Binding CatalogueSearch}" Watermark="Search telescope, camera or smart telescope" />
+            <Button x:Name="WizardCatalogueRequest" Grid.Column="2" Content="Not listed? Request it" Command="{Binding RequestCatalogueCommand}" />
+          </Grid>
+          <ItemsControl x:Name="WizardCatalogueRows" ItemsSource="{Binding CatalogueResults}" Margin="188,0,0,0">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:CatalogueRow">
+                <Grid ColumnDefinitions="240,*,Auto" ColumnSpacing="10" Margin="0,1">
+                  <TextBlock Text="{Binding Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="1" Text="{Binding KeyValues}" VerticalAlignment="Center" FontSize="12" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}" TextTrimming="CharacterEllipsis" />
+                  <Button Grid.Column="2" Content="Use" Command="{Binding $parent[ItemsControl].((vm:WizardViewModel)DataContext).PickCatalogueCommand}" CommandParameter="{Binding}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock x:Name="WizardCataloguePicked" Text="{Binding CataloguePicked}" TextWrapping="Wrap" FontSize="12" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}"
+                     IsVisible="{Binding CataloguePicked, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <Grid Classes="form" ColumnDefinitions="180,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8" ColumnSpacing="8">
+            <TextBlock Text="Name" />
+            <TextBox x:Name="WizardRigName" Grid.Column="1" Text="{Binding RigName}" />
+            <TextBlock Grid.Row="1" Text="Telescope" />
+            <TextBox x:Name="WizardScopeName" Grid.Row="1" Grid.Column="1" Text="{Binding ScopeName}" Watermark="Esprit 100" />
+            <TextBlock Grid.Row="2" Text="Focal length" />
+            <TextBox x:Name="WizardFocalLength" Grid.Row="2" Grid.Column="1" Text="{Binding FocalLength}" Watermark="550" />
+            <TextBlock Grid.Row="2" Grid.Column="2" Text="mm" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            <TextBlock Grid.Row="3" Text="Reducer or flattener" />
+            <TextBox x:Name="WizardReducer" Grid.Row="3" Grid.Column="1" Text="{Binding Reducer}" Watermark="none" />
+            <TextBlock Grid.Row="3" Grid.Column="2" Text="factor, for example 0.8" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            <TextBlock Grid.Row="4" Text="Camera" />
+            <TextBox x:Name="WizardCameraName" Grid.Row="4" Grid.Column="1" Text="{Binding CameraName}" Watermark="ASI2600MM Pro" />
+            <TextBlock Grid.Row="5" Text="Sensor width" />
+            <TextBox x:Name="WizardSensorWidth" Grid.Row="5" Grid.Column="1" Text="{Binding SensorWidth}" Watermark="23.5" />
+            <TextBlock Grid.Row="5" Grid.Column="2" Text="mm" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            <TextBlock Grid.Row="6" Text="Sensor height" />
+            <TextBox x:Name="WizardSensorHeight" Grid.Row="6" Grid.Column="1" Text="{Binding SensorHeight}" Watermark="15.7" />
+            <TextBlock Grid.Row="6" Grid.Column="2" Text="mm" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            <TextBlock Grid.Row="7" Text="Pixel size" />
+            <TextBox x:Name="WizardPixelSize" Grid.Row="7" Grid.Column="1" Text="{Binding PixelSize}" Watermark="3.76" />
+            <TextBlock Grid.Row="7" Grid.Column="2" Text="µm" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            <TextBlock Grid.Row="8" Text="Cooled" />
+            <CheckBox x:Name="WizardCooled" Grid.Row="8" Grid.Column="1" IsChecked="{Binding Cooled}" />
+            <TextBlock Grid.Row="9" Text="Filters" />
+            <ItemsControl x:Name="WizardFilters" Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="2" ItemsSource="{Binding Filters}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:FilterChoice">
+                  <CheckBox Content="{Binding Name}" IsChecked="{Binding IsChosen}" Margin="0,0,12,0" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Grid>
+          <TextBlock Text="No filter ticked: one broadband filter named &quot;No filter&quot; is written, for a colour camera without a wheel. Mount, rotator, flats and light frames are set in Settings, Rigs."
+                     TextWrapping="Wrap" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+        </StackPanel>
+
+        <!-- 4. Online or offline -->
+        <StackPanel x:Name="WizardOnlineStep" Spacing="8" IsVisible="{Binding IsOnlineStep}">
+          <CheckBox x:Name="WizardForecast" IsChecked="{Binding UseForecast}" Content="Forecast from MET Norway (sends the Site's coordinates)" />
+          <CheckBox x:Name="WizardSeeing" IsChecked="{Binding UseSeeing}" Content="Seeing from 7Timer (sends the Site's coordinates)" />
+          <CheckBox x:Name="WizardModels" IsChecked="{Binding UseModels}" IsEnabled="{Binding UseForecast}"
+                    Content="Other models from Open-Meteo, to compare with MET Norway (sends the Site's coordinates)" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="Sky pictures" VerticalAlignment="Center" Width="120" />
+            <ComboBox x:Name="WizardSurvey" ItemsSource="{Binding SurveyChoices}" SelectedItem="{Binding SurveyChoice}" MinWidth="160" />
+          </StackPanel>
+          <TextBlock Text="Online asks CDS hips2fits for a picture that is not on disk (only the target's position is sent). Offline uses the NINA sky cache and pictures already saved."
+                     TextWrapping="Wrap" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+        </StackPanel>
+
+        <!-- 5. Sky pictures and the catalogue -->
+        <StackPanel x:Name="WizardSkyStep" Spacing="8" IsVisible="{Binding IsSkyStep}">
+          <TextBlock Text="NINA sky cache: the folder where NINA's offline sky map was unpacked. Optional." TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBox x:Name="WizardSkyCache" Text="{Binding NinaSkyCacheFolder}" MinWidth="480" Watermark="not set" />
+            <Button Content="Browse" Command="{Binding BrowseSkyCacheCommand}" />
+          </StackPanel>
+          <ContentControl Content="{Binding SkyCacheLine}" />
+          <TextBlock Text="Star catalogue (OpenNGC). Shipped with Asterly; change it only when it is not found." TextWrapping="Wrap" Margin="0,8,0,0" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBox x:Name="WizardCatalogue" Text="{Binding CatalogueFolder}" MinWidth="480" />
+            <Button Content="Browse" Command="{Binding BrowseCatalogueCommand}" />
+          </StackPanel>
+          <ContentControl Content="{Binding CatalogueLine}" />
+        </StackPanel>
+
+        <!-- 6. NINA -->
+        <StackPanel x:Name="WizardNinaStep" Spacing="8" IsVisible="{Binding IsNinaStep}">
+          <CheckBox x:Name="WizardNinaHere" IsChecked="{Binding UseNinaHere}" Content="NINA on this PC (localhost:1888, Advanced API plugin)" />
+          <TextBlock Text="Asterly then reads NINA's state every minute and can send it the exported sequence. Other stations (another PC, Polaris) are added in Settings, Stations."
+                     TextWrapping="Wrap" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+        </StackPanel>
+
+        <!-- 7. Summary -->
+        <StackPanel x:Name="WizardSummaryStep" Spacing="6" IsVisible="{Binding IsSummaryStep}">
+          <ItemsControl x:Name="WizardSummary" ItemsSource="{Binding Summary}" />
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+
+    <TextBlock x:Name="WizardProblem" Grid.Row="2" Text="{Binding Problem}" Classes="error" TextWrapping="Wrap" Margin="0,8,0,0"
+               IsVisible="{Binding Problem, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+    <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8" Margin="0,12,0,0">
+      <Button x:Name="WizardBack" Content="Back" Command="{Binding BackCommand}" IsEnabled="{Binding CanGoBack}" />
+      <Button x:Name="WizardSkip" Content="Skip" Command="{Binding SkipCommand}" IsVisible="{Binding CanSkip}" />
+      <Button x:Name="WizardNext" Content="Next" Command="{Binding NextCommand}" IsVisible="{Binding CanGoNext}" />
+      <Button x:Name="WizardFinish" Content="Finish" Command="{Binding FinishCommand}" IsVisible="{Binding IsSummaryStep}" />
+      <Button x:Name="WizardCancel" Content="Cancel" Command="{Binding CancelCommand}" IsVisible="{Binding CanCancel}" />
+    </StackPanel>
+  </Grid>
+</UserControl>

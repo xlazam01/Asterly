@@ -1,0 +1,49 @@
+name: Catalogue request
+description: Ask for a part to be added to Asterly's parts catalogue (docs/parts-catalogue.md).
+title: "Catalogue request: "
+labels: ["catalogue"]
+body:
+  - type: input
+    id: vendor
+    attributes:
+      label: Vendor
+      placeholder: Askar
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: FRA400
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Telescopes and lenses
+        - Reducers and correctors
+        - Cameras
+        - Sensors
+        - Filters
+        - Filter wheels and drawers
+        - Smart telescopes
+        - Mounts
+        - Guide scopes and OAGs
+        - Focusers, rotators, power
+    validations:
+      required: true
+  - type: input
+    id: datasheet
+    attributes:
+      label: Data sheet link
+      description: The maker's own data sheet or product page. Entries are written from it, facts only.
+    validations:
+      required: true
+  - type: textarea
+    id: entry
+    attributes:
+      label: Values (optional)
+      description: The values you know, or the entry from "Export as catalogue entry".
+      render: json

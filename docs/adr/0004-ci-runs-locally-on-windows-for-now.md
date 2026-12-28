@@ -1,0 +1,7 @@
+# CI runs locally on Windows; GitHub-hosted runners are off for now
+
+The owner decided not to use GitHub-hosted runners in this version, because the repo is private and the minutes are billed (macOS runs cost the most). The GitHub workflow is disabled, and `tools/ci.ps1` runs the same build, test and requirement trace check on the Windows station. The workflow file targets a self-hosted Windows runner so it can be enabled later without changes.
+
+The cost is that Linux and macOS are no longer checked on every push. The one GitHub-hosted run made on 2026-10-20 (commit b201ec0) passed on all three. Update 2026-10-21: a self-hosted GitHub runner (`asterly-win`, labels self-hosted and Windows) is installed on the Windows station, started by hand rather than as a service, and the workflow is enabled for it. When the runner is not running, CI jobs wait in the queue; `tools/ci.ps1` is the manual fallback. This is expected to change in a later version, when hosted or self-hosted runners for all three platforms come back.
+
+Update 2026-12-28 (owner, #510, docs/adr/0016): the workflow uses GitHub's own Windows runner, which is free for a public repository, with read-only rights. It does nothing while the repository is private, so no minutes are billed. The self-hosted runner is no longer used and must not come back for a public repository: a pull request from a stranger would run its code on that PC. `tools/ci.ps1` stays the check before every merge.

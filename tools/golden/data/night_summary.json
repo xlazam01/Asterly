@@ -1,0 +1,604 @@
+{
+  "generator": "tools/golden/night_summary.py (Astropy 8.0.2)",
+  "sites": [
+    {
+      "name": "prague",
+      "lat": 50.0755,
+      "lon": 14.4378,
+      "elev": 250.0,
+      "tz": "Europe/Prague"
+    },
+    {
+      "name": "tenerife",
+      "lat": 28.3,
+      "lon": -16.5,
+      "elev": 2300.0,
+      "tz": "Atlantic/Canary"
+    },
+    {
+      "name": "sydney",
+      "lat": -33.87,
+      "lon": 151.21,
+      "elev": 20.0,
+      "tz": "Australia/Sydney"
+    }
+  ],
+  "cases": [
+    {
+      "site": "prague",
+      "localDate": "2026-01-15",
+      "searchStartUtc": "2026-01-15T11:00:00Z",
+      "minSunAltitudeDeg": -60.907,
+      "duskUtc": "2026-01-15T16:45:53Z",
+      "dawnUtc": "2026-01-16T05:37:12Z",
+      "astronomicalDuskUtc": "2026-01-15T17:24:39Z",
+      "astronomicalDawnUtc": "2026-01-16T04:58:30Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-01-15T15:28:25Z",
+      "civilDuskUtc": "2026-01-15T16:05:25Z",
+      "nauticalDuskUtc": "2026-01-15T16:45:53Z",
+      "nauticalDawnUtc": "2026-01-16T05:37:12Z",
+      "civilDawnUtc": "2026-01-16T06:17:33Z",
+      "sunriseUtc": "2026-01-16T06:54:26Z",
+      "moonRiseUtc": [
+        "2026-01-16T05:46:53Z"
+      ],
+      "moonSetUtc": [
+        "2026-01-15T11:49:57Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 7.91
+    },
+    {
+      "site": "prague",
+      "localDate": "2026-03-20",
+      "searchStartUtc": "2026-03-20T11:00:00Z",
+      "minSunAltitudeDeg": -39.788,
+      "duskUtc": "2026-03-20T18:25:30Z",
+      "dawnUtc": "2026-03-21T03:52:47Z",
+      "astronomicalDuskUtc": "2026-03-20T19:05:06Z",
+      "astronomicalDawnUtc": "2026-03-21T03:13:15Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-03-20T17:14:59Z",
+      "civilDuskUtc": "2026-03-20T17:47:20Z",
+      "nauticalDuskUtc": "2026-03-20T18:25:30Z",
+      "nauticalDawnUtc": "2026-03-21T03:52:47Z",
+      "civilDawnUtc": "2026-03-21T04:30:54Z",
+      "sunriseUtc": "2026-03-21T05:03:10Z",
+      "moonRiseUtc": [
+        "2026-03-21T05:36:48Z"
+      ],
+      "moonSetUtc": [
+        "2026-03-20T19:30:03Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 4.85
+    },
+    {
+      "site": "prague",
+      "localDate": "2026-06-21",
+      "searchStartUtc": "2026-06-21T10:00:00Z",
+      "minSunAltitudeDeg": -16.49,
+      "duskUtc": "2026-06-21T21:06:28Z",
+      "dawnUtc": "2026-06-22T01:01:52Z",
+      "astronomicalDuskUtc": null,
+      "astronomicalDawnUtc": null,
+      "narrowbandOnly": true,
+      "sunsetUtc": "2026-06-21T19:15:35Z",
+      "civilDuskUtc": "2026-06-21T20:00:23Z",
+      "nauticalDuskUtc": "2026-06-21T21:06:28Z",
+      "nauticalDawnUtc": "2026-06-22T01:01:52Z",
+      "civilDawnUtc": "2026-06-22T02:07:56Z",
+      "sunriseUtc": "2026-06-22T02:52:45Z",
+      "moonRiseUtc": [
+        "2026-06-21T10:39:12Z"
+      ],
+      "moonSetUtc": [
+        "2026-06-21T22:47:53Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 50.16
+    },
+    {
+      "site": "prague",
+      "localDate": "2026-07-12",
+      "searchStartUtc": "2026-07-12T10:00:00Z",
+      "minSunAltitudeDeg": -18.069,
+      "duskUtc": "2026-07-12T20:51:49Z",
+      "dawnUtc": "2026-07-13T01:24:25Z",
+      "astronomicalDuskUtc": "2026-07-12T22:53:52Z",
+      "astronomicalDawnUtc": "2026-07-12T23:22:21Z",
+      "narrowbandOnly": true,
+      "sunsetUtc": "2026-07-12T19:09:05Z",
+      "civilDuskUtc": "2026-07-12T19:51:42Z",
+      "nauticalDuskUtc": "2026-07-12T20:51:49Z",
+      "nauticalDawnUtc": "2026-07-13T01:24:25Z",
+      "civilDawnUtc": "2026-07-13T02:24:32Z",
+      "sunriseUtc": "2026-07-13T03:07:10Z",
+      "moonRiseUtc": [
+        "2026-07-13T01:10:14Z"
+      ],
+      "moonSetUtc": [
+        "2026-07-12T18:02:34Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 3.5
+    },
+    {
+      "site": "prague",
+      "localDate": "2026-07-15",
+      "searchStartUtc": "2026-07-15T10:00:00Z",
+      "minSunAltitudeDeg": -18.529,
+      "duskUtc": "2026-07-15T20:47:15Z",
+      "dawnUtc": "2026-07-16T01:29:41Z",
+      "astronomicalDuskUtc": "2026-07-15T22:29:09Z",
+      "astronomicalDawnUtc": "2026-07-15T23:47:47Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-07-15T19:06:29Z",
+      "civilDuskUtc": "2026-07-15T19:48:33Z",
+      "nauticalDuskUtc": "2026-07-15T20:47:15Z",
+      "nauticalDawnUtc": "2026-07-16T01:29:41Z",
+      "civilDawnUtc": "2026-07-16T02:28:23Z",
+      "sunriseUtc": "2026-07-16T03:10:28Z",
+      "moonRiseUtc": [
+        "2026-07-16T05:33:04Z"
+      ],
+      "moonSetUtc": [
+        "2026-07-15T20:04:01Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 3.34
+    },
+    {
+      "site": "prague",
+      "localDate": "2026-10-21",
+      "searchStartUtc": "2026-10-21T10:00:00Z",
+      "minSunAltitudeDeg": -50.886,
+      "duskUtc": "2026-10-21T17:09:50Z",
+      "dawnUtc": "2026-10-22T04:24:33Z",
+      "astronomicalDuskUtc": "2026-10-21T17:47:13Z",
+      "astronomicalDawnUtc": "2026-10-22T03:47:05Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-10-21T15:59:14Z",
+      "civilDuskUtc": "2026-10-21T16:32:15Z",
+      "nauticalDuskUtc": "2026-10-21T17:09:50Z",
+      "nauticalDawnUtc": "2026-10-22T04:24:33Z",
+      "civilDawnUtc": "2026-10-22T05:02:15Z",
+      "sunriseUtc": "2026-10-22T05:35:23Z",
+      "moonRiseUtc": [
+        "2026-10-21T14:07:24Z"
+      ],
+      "moonSetUtc": [
+        "2026-10-22T00:50:29Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 79.78
+    },
+    {
+      "site": "prague",
+      "localDate": "2026-10-28",
+      "searchStartUtc": "2026-10-28T11:00:00Z",
+      "minSunAltitudeDeg": -53.29,
+      "duskUtc": "2026-10-28T16:57:38Z",
+      "dawnUtc": "2026-10-29T04:35:07Z",
+      "astronomicalDuskUtc": "2026-10-28T17:35:04Z",
+      "astronomicalDawnUtc": "2026-10-29T03:57:36Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-10-28T15:46:05Z",
+      "civilDuskUtc": "2026-10-28T16:19:41Z",
+      "nauticalDuskUtc": "2026-10-28T16:57:38Z",
+      "nauticalDawnUtc": "2026-10-29T04:35:07Z",
+      "civilDawnUtc": "2026-10-29T05:13:11Z",
+      "sunriseUtc": "2026-10-29T05:46:55Z",
+      "moonRiseUtc": [
+        "2026-10-28T16:35:34Z"
+      ],
+      "moonSetUtc": [
+        "2026-10-29T10:22:04Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 89.34
+    },
+    {
+      "site": "prague",
+      "localDate": "2026-12-21",
+      "searchStartUtc": "2026-12-21T11:00:00Z",
+      "minSunAltitudeDeg": -63.363,
+      "duskUtc": "2026-12-21T16:22:24Z",
+      "dawnUtc": "2026-12-22T05:38:39Z",
+      "astronomicalDuskUtc": "2026-12-21T17:01:57Z",
+      "astronomicalDawnUtc": "2026-12-22T04:59:07Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-12-21T15:02:07Z",
+      "civilDuskUtc": "2026-12-21T15:40:44Z",
+      "nauticalDuskUtc": "2026-12-21T16:22:24Z",
+      "nauticalDawnUtc": "2026-12-22T05:38:39Z",
+      "civilDawnUtc": "2026-12-22T06:20:20Z",
+      "sunriseUtc": "2026-12-22T06:58:57Z",
+      "moonRiseUtc": [
+        "2026-12-21T12:16:52Z"
+      ],
+      "moonSetUtc": [
+        "2026-12-22T05:24:55Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 93.27
+    },
+    {
+      "site": "tenerife",
+      "localDate": "2026-01-15",
+      "searchStartUtc": "2026-01-15T12:00:00Z",
+      "minSunAltitudeDeg": -82.664,
+      "duskUtc": "2026-01-15T19:26:04Z",
+      "dawnUtc": "2026-01-16T07:04:54Z",
+      "astronomicalDuskUtc": "2026-01-15T19:54:27Z",
+      "astronomicalDawnUtc": "2026-01-16T06:36:32Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-01-15T18:31:51Z",
+      "civilDuskUtc": "2026-01-15T18:57:12Z",
+      "nauticalDuskUtc": "2026-01-15T19:26:04Z",
+      "nauticalDawnUtc": "2026-01-16T07:04:54Z",
+      "civilDawnUtc": "2026-01-16T07:33:44Z",
+      "sunriseUtc": "2026-01-16T07:59:02Z",
+      "moonRiseUtc": [
+        "2026-01-16T06:18:36Z"
+      ],
+      "moonSetUtc": [
+        "2026-01-15T15:32:21Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 7.69
+    },
+    {
+      "site": "tenerife",
+      "localDate": "2026-03-20",
+      "searchStartUtc": "2026-03-20T12:00:00Z",
+      "minSunAltitudeDeg": -61.529,
+      "duskUtc": "2026-03-20T20:08:09Z",
+      "dawnUtc": "2026-03-21T06:18:01Z",
+      "astronomicalDuskUtc": "2026-03-20T20:35:43Z",
+      "astronomicalDawnUtc": "2026-03-21T05:50:28Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-03-20T19:17:16Z",
+      "civilDuskUtc": "2026-03-20T19:40:46Z",
+      "nauticalDuskUtc": "2026-03-20T20:08:09Z",
+      "nauticalDawnUtc": "2026-03-21T06:18:01Z",
+      "civilDawnUtc": "2026-03-21T06:45:22Z",
+      "sunriseUtc": "2026-03-21T07:08:50Z",
+      "moonRiseUtc": [
+        "2026-03-21T08:26:14Z"
+      ],
+      "moonSetUtc": [
+        "2026-03-20T21:04:16Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 5.06
+    },
+    {
+      "site": "tenerife",
+      "localDate": "2026-06-21",
+      "searchStartUtc": "2026-06-21T11:00:00Z",
+      "minSunAltitudeDeg": -38.266,
+      "duskUtc": "2026-06-21T21:05:27Z",
+      "dawnUtc": "2026-06-22T05:10:25Z",
+      "astronomicalDuskUtc": "2026-06-21T21:39:58Z",
+      "astronomicalDawnUtc": "2026-06-22T04:35:54Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-06-21T20:06:07Z",
+      "civilDuskUtc": "2026-06-21T20:32:58Z",
+      "nauticalDuskUtc": "2026-06-21T21:05:27Z",
+      "nauticalDawnUtc": "2026-06-22T05:10:25Z",
+      "civilDawnUtc": "2026-06-22T05:42:54Z",
+      "sunriseUtc": "2026-06-22T06:09:45Z",
+      "moonRiseUtc": [
+        "2026-06-21T12:48:44Z"
+      ],
+      "moonSetUtc": [
+        "2026-06-22T01:01:30Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 50.59
+    },
+    {
+      "site": "tenerife",
+      "localDate": "2026-07-12",
+      "searchStartUtc": "2026-07-12T11:00:00Z",
+      "minSunAltitudeDeg": -39.857,
+      "duskUtc": "2026-07-12T21:03:59Z",
+      "dawnUtc": "2026-07-13T05:19:39Z",
+      "astronomicalDuskUtc": "2026-07-12T21:37:32Z",
+      "astronomicalDawnUtc": "2026-07-13T04:46:05Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-07-12T20:05:49Z",
+      "civilDuskUtc": "2026-07-12T20:32:12Z",
+      "nauticalDuskUtc": "2026-07-12T21:03:59Z",
+      "nauticalDawnUtc": "2026-07-13T05:19:39Z",
+      "civilDawnUtc": "2026-07-13T05:51:25Z",
+      "sunriseUtc": "2026-07-13T06:17:48Z",
+      "moonRiseUtc": [
+        "2026-07-13T04:54:18Z"
+      ],
+      "moonSetUtc": [
+        "2026-07-12T18:37:08Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 3.31
+    },
+    {
+      "site": "tenerife",
+      "localDate": "2026-07-15",
+      "searchStartUtc": "2026-07-15T11:00:00Z",
+      "minSunAltitudeDeg": -40.318,
+      "duskUtc": "2026-07-15T21:02:49Z",
+      "dawnUtc": "2026-07-16T05:21:29Z",
+      "astronomicalDuskUtc": "2026-07-15T21:36:07Z",
+      "astronomicalDawnUtc": "2026-07-16T04:48:11Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-07-15T20:04:58Z",
+      "civilDuskUtc": "2026-07-15T20:31:13Z",
+      "nauticalDuskUtc": "2026-07-15T21:02:49Z",
+      "nauticalDawnUtc": "2026-07-16T05:21:29Z",
+      "civilDawnUtc": "2026-07-16T05:53:05Z",
+      "sunriseUtc": "2026-07-16T06:19:20Z",
+      "moonRiseUtc": [
+        "2026-07-16T08:29:23Z"
+      ],
+      "moonSetUtc": [
+        "2026-07-15T21:18:05Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 3.51
+    },
+    {
+      "site": "tenerife",
+      "localDate": "2026-10-21",
+      "searchStartUtc": "2026-10-21T11:00:00Z",
+      "minSunAltitudeDeg": -72.691,
+      "duskUtc": "2026-10-21T19:21:59Z",
+      "dawnUtc": "2026-10-22T06:19:25Z",
+      "astronomicalDuskUtc": "2026-10-21T19:49:19Z",
+      "astronomicalDawnUtc": "2026-10-22T05:52:04Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-10-21T18:30:38Z",
+      "civilDuskUtc": "2026-10-21T18:54:30Z",
+      "nauticalDuskUtc": "2026-10-21T19:21:59Z",
+      "nauticalDawnUtc": "2026-10-22T06:19:25Z",
+      "civilDawnUtc": "2026-10-22T06:46:57Z",
+      "sunriseUtc": "2026-10-22T07:10:51Z",
+      "moonRiseUtc": [
+        "2026-10-21T15:43:23Z"
+      ],
+      "moonSetUtc": [
+        "2026-10-22T03:22:48Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 80.12
+    },
+    {
+      "site": "tenerife",
+      "localDate": "2026-10-28",
+      "searchStartUtc": "2026-10-28T12:00:00Z",
+      "minSunAltitudeDeg": -75.093,
+      "duskUtc": "2026-10-28T19:16:13Z",
+      "dawnUtc": "2026-10-29T06:23:35Z",
+      "astronomicalDuskUtc": "2026-10-28T19:43:41Z",
+      "astronomicalDawnUtc": "2026-10-29T05:56:05Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-10-28T18:24:24Z",
+      "civilDuskUtc": "2026-10-28T18:48:31Z",
+      "nauticalDuskUtc": "2026-10-28T19:16:13Z",
+      "nauticalDawnUtc": "2026-10-29T06:23:35Z",
+      "civilDawnUtc": "2026-10-29T06:51:19Z",
+      "sunriseUtc": "2026-10-29T07:15:28Z",
+      "moonRiseUtc": [
+        "2026-10-28T20:12:21Z"
+      ],
+      "moonSetUtc": [
+        "2026-10-29T10:58:11Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 89.04
+    },
+    {
+      "site": "tenerife",
+      "localDate": "2026-12-21",
+      "searchStartUtc": "2026-12-21T12:00:00Z",
+      "minSunAltitudeDeg": -85.137,
+      "duskUtc": "2026-12-21T19:09:41Z",
+      "dawnUtc": "2026-12-22T06:58:58Z",
+      "astronomicalDuskUtc": "2026-12-21T19:38:30Z",
+      "astronomicalDawnUtc": "2026-12-22T06:30:09Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-12-21T18:14:25Z",
+      "civilDuskUtc": "2026-12-21T18:40:18Z",
+      "nauticalDuskUtc": "2026-12-21T19:09:41Z",
+      "nauticalDawnUtc": "2026-12-22T06:58:58Z",
+      "civilDawnUtc": "2026-12-22T07:28:21Z",
+      "sunriseUtc": "2026-12-22T07:54:14Z",
+      "moonRiseUtc": [
+        "2026-12-21T15:38:38Z"
+      ],
+      "moonSetUtc": [
+        "2026-12-22T06:10:04Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 93.52
+    },
+    {
+      "site": "sydney",
+      "localDate": "2026-01-15",
+      "searchStartUtc": "2026-01-15T01:00:00Z",
+      "minSunAltitudeDeg": -35.08,
+      "duskUtc": "2026-01-15T10:11:45Z",
+      "dawnUtc": "2026-01-15T17:57:39Z",
+      "astronomicalDuskUtc": "2026-01-15T10:48:58Z",
+      "astronomicalDawnUtc": "2026-01-15T17:20:26Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-01-15T09:08:58Z",
+      "civilDuskUtc": "2026-01-15T09:37:15Z",
+      "nauticalDuskUtc": "2026-01-15T10:11:45Z",
+      "nauticalDawnUtc": "2026-01-15T17:57:39Z",
+      "civilDawnUtc": "2026-01-15T18:32:09Z",
+      "sunriseUtc": "2026-01-15T19:00:26Z",
+      "moonRiseUtc": [
+        "2026-01-15T16:06:30Z"
+      ],
+      "moonSetUtc": [
+        "2026-01-15T06:32:08Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 10.18
+    },
+    {
+      "site": "sydney",
+      "localDate": "2026-03-20",
+      "searchStartUtc": "2026-03-20T01:00:00Z",
+      "minSunAltitudeDeg": -56.119,
+      "duskUtc": "2026-03-20T09:00:53Z",
+      "dawnUtc": "2026-03-20T19:04:42Z",
+      "astronomicalDuskUtc": "2026-03-20T09:30:15Z",
+      "astronomicalDawnUtc": "2026-03-20T18:35:18Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-03-20T08:06:56Z",
+      "civilDuskUtc": "2026-03-20T08:31:49Z",
+      "nauticalDuskUtc": "2026-03-20T09:00:53Z",
+      "nauticalDawnUtc": "2026-03-20T19:04:42Z",
+      "civilDawnUtc": "2026-03-20T19:33:47Z",
+      "sunriseUtc": "2026-03-20T19:58:43Z",
+      "moonRiseUtc": [
+        "2026-03-20T22:04:46Z"
+      ],
+      "moonSetUtc": [
+        "2026-03-20T08:33:46Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 2.98
+    },
+    {
+      "site": "sydney",
+      "localDate": "2026-06-21",
+      "searchStartUtc": "2026-06-21T02:00:00Z",
+      "minSunAltitudeDeg": -79.568,
+      "duskUtc": "2026-06-21T07:52:47Z",
+      "dawnUtc": "2026-06-21T20:01:12Z",
+      "astronomicalDuskUtc": "2026-06-21T08:23:16Z",
+      "astronomicalDawnUtc": "2026-06-21T19:30:43Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-06-21T06:53:48Z",
+      "civilDuskUtc": "2026-06-21T07:21:32Z",
+      "nauticalDuskUtc": "2026-06-21T07:52:47Z",
+      "nauticalDawnUtc": "2026-06-21T20:01:12Z",
+      "civilDawnUtc": "2026-06-21T20:32:26Z",
+      "sunriseUtc": "2026-06-21T21:00:10Z",
+      "moonRiseUtc": [
+        "2026-06-22T01:50:53Z"
+      ],
+      "moonSetUtc": [
+        "2026-06-21T13:38:52Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 46.7
+    },
+    {
+      "site": "sydney",
+      "localDate": "2026-07-12",
+      "searchStartUtc": "2026-07-12T02:00:00Z",
+      "minSunAltitudeDeg": -78.042,
+      "duskUtc": "2026-07-12T08:00:41Z",
+      "dawnUtc": "2026-07-12T20:00:48Z",
+      "astronomicalDuskUtc": "2026-07-12T08:30:52Z",
+      "astronomicalDawnUtc": "2026-07-12T19:30:39Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-07-12T07:02:29Z",
+      "civilDuskUtc": "2026-07-12T07:29:48Z",
+      "nauticalDuskUtc": "2026-07-12T08:00:41Z",
+      "nauticalDawnUtc": "2026-07-12T20:00:48Z",
+      "civilDawnUtc": "2026-07-12T20:31:38Z",
+      "sunriseUtc": "2026-07-12T20:58:55Z",
+      "moonRiseUtc": [
+        "2026-07-12T19:48:27Z"
+      ],
+      "moonSetUtc": [
+        "2026-07-12T04:18:26Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 5.15
+    },
+    {
+      "site": "sydney",
+      "localDate": "2026-07-15",
+      "searchStartUtc": "2026-07-15T02:00:00Z",
+      "minSunAltitudeDeg": -77.589,
+      "duskUtc": "2026-07-15T08:02:13Z",
+      "dawnUtc": "2026-07-15T19:59:54Z",
+      "astronomicalDuskUtc": "2026-07-15T08:32:20Z",
+      "astronomicalDawnUtc": "2026-07-15T19:29:50Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-07-15T07:04:15Z",
+      "civilDuskUtc": "2026-07-15T07:31:28Z",
+      "nauticalDuskUtc": "2026-07-15T08:02:13Z",
+      "nauticalDawnUtc": "2026-07-15T19:59:54Z",
+      "civilDawnUtc": "2026-07-15T20:30:38Z",
+      "sunriseUtc": "2026-07-15T20:57:48Z",
+      "moonRiseUtc": [
+        "2026-07-15T22:20:33Z"
+      ],
+      "moonSetUtc": [
+        "2026-07-15T07:56:58Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 2.07
+    },
+    {
+      "site": "sydney",
+      "localDate": "2026-10-21",
+      "searchStartUtc": "2026-10-21T01:00:00Z",
+      "minSunAltitudeDeg": -45.306,
+      "duskUtc": "2026-10-21T09:09:44Z",
+      "dawnUtc": "2026-10-21T18:09:23Z",
+      "astronomicalDuskUtc": "2026-10-21T09:41:30Z",
+      "astronomicalDawnUtc": "2026-10-21T17:37:37Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-10-21T08:13:12Z",
+      "civilDuskUtc": "2026-10-21T08:39:02Z",
+      "nauticalDuskUtc": "2026-10-21T09:09:44Z",
+      "nauticalDawnUtc": "2026-10-21T18:09:23Z",
+      "civilDawnUtc": "2026-10-21T18:40:05Z",
+      "sunriseUtc": "2026-10-21T19:05:54Z",
+      "moonRiseUtc": [
+        "2026-10-21T03:10:23Z"
+      ],
+      "moonSetUtc": [
+        "2026-10-21T16:38:13Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 76.64
+    },
+    {
+      "site": "sydney",
+      "localDate": "2026-10-28",
+      "searchStartUtc": "2026-10-28T01:00:00Z",
+      "minSunAltitudeDeg": -42.894,
+      "duskUtc": "2026-10-28T09:16:50Z",
+      "dawnUtc": "2026-10-28T18:00:37Z",
+      "astronomicalDuskUtc": "2026-10-28T09:49:32Z",
+      "astronomicalDawnUtc": "2026-10-28T17:27:56Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-10-28T08:19:15Z",
+      "civilDuskUtc": "2026-10-28T08:45:30Z",
+      "nauticalDuskUtc": "2026-10-28T09:16:50Z",
+      "nauticalDawnUtc": "2026-10-28T18:00:37Z",
+      "civilDawnUtc": "2026-10-28T18:31:57Z",
+      "sunriseUtc": "2026-10-28T18:58:12Z",
+      "moonRiseUtc": [
+        "2026-10-28T10:59:08Z"
+      ],
+      "moonSetUtc": [
+        "2026-10-28T20:44:38Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 92.18
+    },
+    {
+      "site": "sydney",
+      "localDate": "2026-12-21",
+      "searchStartUtc": "2026-12-21T01:00:00Z",
+      "minSunAltitudeDeg": -32.695,
+      "duskUtc": "2026-12-21T10:10:28Z",
+      "dawnUtc": "2026-12-21T17:36:03Z",
+      "astronomicalDuskUtc": "2026-12-21T10:49:48Z",
+      "astronomicalDawnUtc": "2026-12-21T16:56:43Z",
+      "narrowbandOnly": false,
+      "sunsetUtc": "2026-12-21T09:05:24Z",
+      "civilDuskUtc": "2026-12-21T09:34:34Z",
+      "nauticalDuskUtc": "2026-12-21T10:10:28Z",
+      "nauticalDawnUtc": "2026-12-21T17:36:03Z",
+      "civilDawnUtc": "2026-12-21T18:11:57Z",
+      "sunriseUtc": "2026-12-21T18:41:07Z",
+      "moonRiseUtc": [
+        "2026-12-21T06:05:50Z"
+      ],
+      "moonSetUtc": [
+        "2026-12-21T16:12:59Z"
+      ],
+      "moonIlluminationPercentAtLocalMidnight": 90.59
+    }
+  ]
+}

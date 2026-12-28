@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Planner.Engine\Planner.Engine.csproj" />
+    <ProjectReference Include="..\Planner.Data\Planner.Data.csproj" />
+    <ProjectReference Include="..\Planner.Export.Nina\Planner.Export.Nina.csproj" />
+    <ProjectReference Include="..\Planner.Weather\Planner.Weather.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MQTTnet" Version="4.3.7.1207" />
+    <PackageReference Include="SkiaSharp" Version="2.88.9" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

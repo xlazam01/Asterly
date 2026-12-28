@@ -1,0 +1,1310 @@
+{
+  "version": "2026.11.1",
+  "category": "filter",
+  "entries": [
+    {
+      "id": "antlia-alp-t-5nm-ha-oiii",
+      "vendor": "Antlia",
+      "model": "ALP-T Dual Band 5nm Ha&OIII",
+      "dataSheet": "http://www.antliafilter.com/pd.jsp?id=138",
+      "checked": "2026-11-16",
+      "type": "dualBand",
+      "bands": [
+        {
+          "line": "Ha",
+          "centreNm": 656.3,
+          "widthNm": 5
+        },
+        {
+          "line": "OIII",
+          "centreNm": 500.7,
+          "widthNm": 5
+        }
+      ],
+      "sizes": [
+        "2in",
+        "36mm"
+      ]
+    },
+    {
+      "id": "antlia-alp-t-5nm-ha-oiii-highspeed",
+      "vendor": "Antlia",
+      "model": "ALP-T Dual Band 5nm Ha&OIII Highspeed",
+      "dataSheet": "http://www.antliafilter.com/pd.jsp?id=127",
+      "checked": "2026-11-16",
+      "type": "dualBand",
+      "bands": [
+        {
+          "line": "Ha",
+          "centreNm": 657.8,
+          "widthNm": 5
+        },
+        {
+          "line": "OIII",
+          "centreNm": 502.2,
+          "widthNm": 5
+        }
+      ],
+      "sizes": [
+        "2in",
+        "36mm"
+      ]
+    },
+    {
+      "id": "antlia-ha-3nm-pro",
+      "vendor": "Antlia",
+      "model": "H-alpha 3nm Pro",
+      "dataSheet": "http://www.antliafilter.com/pd.jsp?id=52",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "Ha",
+          "centreNm": 656.3,
+          "widthNm": 3
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "antlia-ha-4-5nm-edge",
+      "vendor": "Antlia",
+      "model": "H-alpha 4.5nm EDGE",
+      "dataSheet": "http://www.antliafilter.com/pd.jsp?id=122",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "Ha",
+          "centreNm": 656.3,
+          "widthNm": 4.5
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm"
+      ]
+    },
+    {
+      "id": "antlia-v-pro-b",
+      "vendor": "Antlia",
+      "model": "LRGB-V Pro B",
+      "dataSheet": "http://www.antliafilter.com/pd.jsp?id=97",
+      "checked": "2026-11-16",
+      "type": "B",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "antlia-v-pro-g",
+      "vendor": "Antlia",
+      "model": "LRGB-V Pro G",
+      "dataSheet": "http://www.antliafilter.com/pd.jsp?id=97",
+      "checked": "2026-11-16",
+      "type": "G",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "antlia-v-pro-l",
+      "vendor": "Antlia",
+      "model": "LRGB-V Pro L",
+      "dataSheet": "http://www.antliafilter.com/pd.jsp?id=97",
+      "checked": "2026-11-16",
+      "type": "L",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "antlia-v-pro-r",
+      "vendor": "Antlia",
+      "model": "LRGB-V Pro R",
+      "dataSheet": "http://www.antliafilter.com/pd.jsp?id=97",
+      "checked": "2026-11-16",
+      "type": "R",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "antlia-oiii-3nm-pro",
+      "vendor": "Antlia",
+      "model": "OIII 3nm Pro",
+      "dataSheet": "http://www.antliafilter.com/pd.jsp?id=87",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "OIII",
+          "centreNm": 500.7,
+          "widthNm": 3
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "antlia-oiii-4-5nm-edge",
+      "vendor": "Antlia",
+      "model": "OIII 4.5nm EDGE",
+      "dataSheet": "http://www.antliafilter.com/pd.jsp?id=111",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "OIII",
+          "centreNm": 500.7,
+          "widthNm": 4.5
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm"
+      ]
+    },
+    {
+      "id": "antlia-sii-3nm-pro",
+      "vendor": "Antlia",
+      "model": "SII 3nm Pro",
+      "dataSheet": "http://www.antliafilter.com/pd.jsp?id=86",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "SII",
+          "centreNm": 672.4,
+          "widthNm": 3
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "antlia-sii-4-5nm-edge",
+      "vendor": "Antlia",
+      "model": "SII 4.5nm EDGE",
+      "dataSheet": "http://www.antliafilter.com/pd.jsp?id=117",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "SII",
+          "centreNm": 672.4,
+          "widthNm": 4.5
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm"
+      ]
+    },
+    {
+      "id": "antlia-triband-rgb-ultra-ii",
+      "vendor": "Antlia",
+      "model": "Triband RGB Ultra Filter II",
+      "dataSheet": "http://www.antliafilter.com/pd.jsp?id=136",
+      "checked": "2026-11-16",
+      "type": "triBand",
+      "bands": [
+        {
+          "line": "Ha",
+          "centreNm": 656.3
+        },
+        {
+          "line": "OIII",
+          "centreNm": 500.7
+        },
+        {
+          "line": "Hb",
+          "centreNm": 486.1
+        }
+      ],
+      "sizes": [
+        "2in"
+      ]
+    },
+    {
+      "id": "astronomik-deep-sky-b",
+      "vendor": "Astronomik",
+      "model": "Deep-Sky B",
+      "dataSheet": "https://www.astronomik.com/en/Astronomik-Deep-Sky-B-1-25-M28-5/10236125",
+      "checked": "2026-11-16",
+      "type": "B",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "astronomik-deep-sky-g",
+      "vendor": "Astronomik",
+      "model": "Deep-Sky G",
+      "dataSheet": "https://www.astronomik.com/en/Astronomik-Deep-Sky-G-1-25-M28-5/10235125",
+      "checked": "2026-11-16",
+      "type": "G",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "astronomik-deep-sky-r",
+      "vendor": "Astronomik",
+      "model": "Deep-Sky R",
+      "dataSheet": "https://www.astronomik.com/en/RGB-Filters/Deep-Sky-RGB/",
+      "checked": "2026-11-16",
+      "type": "R",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "astronomik-ha-12nm-maxfr",
+      "vendor": "Astronomik",
+      "model": "H-alpha 12nm MaxFR",
+      "dataSheet": "https://www.astronomik.com/en/Astronomik-H-alpha-6nm-MaxFR-2-M48/10251200",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "Ha",
+          "centreNm": 656,
+          "widthNm": 12
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "astronomik-ha-6nm-maxfr",
+      "vendor": "Astronomik",
+      "model": "H-alpha 6nm MaxFR",
+      "dataSheet": "https://www.astronomik.com/en/Astronomik-H-alpha-6nm-MaxFR-2-M48/10251200",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "Ha",
+          "centreNm": 656,
+          "widthNm": 6
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "astronomik-l-2",
+      "vendor": "Astronomik",
+      "model": "L-2 UV-IR Block",
+      "dataSheet": "https://www.astronomik.com/en/Astronomik-L-2-UV-IR-Block-2-M48/10162200",
+      "checked": "2026-11-16",
+      "type": "uvIrCut",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "astronomik-l-3",
+      "vendor": "Astronomik",
+      "model": "L-3 UV-IR Block",
+      "dataSheet": "https://www.astronomik.com/en/Astronomik-L-3-UV-IR-Block-36mm/10163336",
+      "checked": "2026-11-16",
+      "type": "uvIrCut",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "astronomik-oiii-12nm-maxfr",
+      "vendor": "Astronomik",
+      "model": "OIII 12nm MaxFR",
+      "dataSheet": "https://www.astronomik.com/en/Narrowband-Filters/OIII/",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "OIII",
+          "centreNm": 501,
+          "widthNm": 12
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "astronomik-oiii-6nm-maxfr",
+      "vendor": "Astronomik",
+      "model": "OIII 6nm MaxFR",
+      "dataSheet": "https://www.astronomik.com/en/Astronomik-OIII-6nm-MaxFR-31mm/10253331",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "OIII",
+          "centreNm": 501,
+          "widthNm": 6
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "astronomik-sii-12nm-maxfr",
+      "vendor": "Astronomik",
+      "model": "SII 12nm MaxFR",
+      "dataSheet": "https://www.astronomik.com/en/Astronomik-SII-6nm-MaxFR-2-M48/10255200",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "SII",
+          "widthNm": 12
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "astronomik-sii-6nm-maxfr",
+      "vendor": "Astronomik",
+      "model": "SII 6nm MaxFR",
+      "dataSheet": "https://www.astronomik.com/en/Astronomik-SII-6nm-MaxFR-2-M48/10255200",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "SII",
+          "widthNm": 6
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "baader-ha-3-5nm-cmos",
+      "vendor": "Baader",
+      "model": "H-alpha Ultra-Narrowband 3.5nm (CMOS-optimized)",
+      "dataSheet": "https://www.baader-planetarium.com/en/baader-h-alpha-ultra-narrowband-filters-3-5nm-cmos-optimized.html",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "Ha",
+          "widthNm": 3.5
+        }
+      ]
+    },
+    {
+      "id": "baader-lrgb-cmos-b",
+      "vendor": "Baader",
+      "model": "LRGB CMOS-optimized B",
+      "dataSheet": "https://www.baader-planetarium.com/en/filters/l-rgb-cmos-filters/baader-lrgb-filter-set-%E2%80%93-cmos-optimized.html",
+      "checked": "2026-11-16",
+      "type": "B",
+      "sizes": [
+        "1.25in",
+        "31mm"
+      ]
+    },
+    {
+      "id": "baader-lrgb-cmos-g",
+      "vendor": "Baader",
+      "model": "LRGB CMOS-optimized G",
+      "dataSheet": "https://www.baader-planetarium.com/en/filters/l-rgb-cmos-filters/baader-lrgb-filter-set-%E2%80%93-cmos-optimized.html",
+      "checked": "2026-11-16",
+      "type": "G",
+      "sizes": [
+        "1.25in",
+        "31mm"
+      ]
+    },
+    {
+      "id": "baader-lrgb-cmos-l",
+      "vendor": "Baader",
+      "model": "LRGB CMOS-optimized L",
+      "dataSheet": "https://www.baader-planetarium.com/en/filters/l-rgb-cmos-filters/baader-lrgb-filter-set-%E2%80%93-cmos-optimized.html",
+      "checked": "2026-11-16",
+      "type": "L",
+      "bands": [
+        {
+          "line": "L",
+          "fromNm": 420,
+          "toNm": 685
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "31mm"
+      ]
+    },
+    {
+      "id": "baader-lrgb-cmos-r",
+      "vendor": "Baader",
+      "model": "LRGB CMOS-optimized R",
+      "dataSheet": "https://www.baader-planetarium.com/en/filters/l-rgb-cmos-filters/baader-lrgb-filter-set-%E2%80%93-cmos-optimized.html",
+      "checked": "2026-11-16",
+      "type": "R",
+      "sizes": [
+        "1.25in",
+        "31mm"
+      ]
+    },
+    {
+      "id": "baader-moon-skyglow",
+      "vendor": "Baader",
+      "model": "Neodymium (Moon & Skyglow) Filter",
+      "dataSheet": "https://www.baader-planetarium.com/en/baader-neodymium-moon-and-skyglow-filter.html",
+      "checked": "2026-11-16",
+      "type": "lightPollution",
+      "sizes": [
+        "1.25in",
+        "2in"
+      ]
+    },
+    {
+      "id": "baader-oiii-ultra-narrowband-cmos",
+      "vendor": "Baader",
+      "model": "OIII Ultra-Narrowband (CMOS-optimized, 3.5 / 4nm set)",
+      "dataSheet": "https://www.baader-planetarium.com/en/baader-3-5-4nm-ultra-narrowband-filter-set-cmos-optimized-h-alpha-o-iii-s-ii.html",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "OIII"
+        }
+      ]
+    },
+    {
+      "id": "baader-sii-ultra-narrowband-cmos",
+      "vendor": "Baader",
+      "model": "SII Ultra-Narrowband (CMOS-optimized, 3.5 / 4nm set)",
+      "dataSheet": "https://www.baader-planetarium.com/en/baader-3-5-4nm-ultra-narrowband-filter-set-cmos-optimized-h-alpha-o-iii-s-ii.html",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "SII"
+        }
+      ]
+    },
+    {
+      "id": "baader-uv-ir-cut-l-cmos",
+      "vendor": "Baader",
+      "model": "UV/IR-Cut / L-Filter (CMOS-optimized)",
+      "dataSheet": "https://www.baader-planetarium.com/en/baader-uvir-cut--l-filter-%E2%80%93-cmos-optimized.html",
+      "checked": "2026-11-16",
+      "type": "uvIrCut",
+      "bands": [
+        {
+          "line": "L",
+          "fromNm": 420,
+          "toNm": 685
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm"
+      ]
+    },
+    {
+      "id": "chroma-ha-3nm",
+      "vendor": "Chroma",
+      "model": "H-alpha 3nm Bandpass (27001)",
+      "dataSheet": "https://www.chroma.com/products/parts/27001-h-alpha-3nm-bandpass/",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "Ha",
+          "widthNm": 3
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "chroma-ha-5nm",
+      "vendor": "Chroma",
+      "model": "H-alpha 5nm Bandpass (27002)",
+      "dataSheet": "https://www.chroma.com/products/parts/27002-h-alpha-5nm-bandpass/",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "Ha",
+          "widthNm": 5
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "chroma-lrgb-b",
+      "vendor": "Chroma",
+      "model": "LRGB B",
+      "dataSheet": "https://www.chroma.com/products/sets/27101-lrgb/",
+      "checked": "2026-11-16",
+      "type": "B",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "chroma-lrgb-g",
+      "vendor": "Chroma",
+      "model": "LRGB G",
+      "dataSheet": "https://www.chroma.com/products/sets/27101-lrgb/",
+      "checked": "2026-11-16",
+      "type": "G",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "chroma-lrgb-l",
+      "vendor": "Chroma",
+      "model": "LRGB L",
+      "dataSheet": "https://www.chroma.com/products/sets/27101-lrgb/",
+      "checked": "2026-11-16",
+      "type": "L",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "chroma-lrgb-r",
+      "vendor": "Chroma",
+      "model": "LRGB R",
+      "dataSheet": "https://www.chroma.com/products/sets/27101-lrgb/",
+      "checked": "2026-11-16",
+      "type": "R",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "chroma-oiii-3nm",
+      "vendor": "Chroma",
+      "model": "OIII 3nm Bandpass (27006)",
+      "dataSheet": "https://www.chroma.com/products/parts/27006-oiii-3nm-bandpass/",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "OIII",
+          "widthNm": 3
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "chroma-oiii-5nm",
+      "vendor": "Chroma",
+      "model": "OIII 5nm Bandpass (27007)",
+      "dataSheet": "https://www.chroma.com/products/filters/astronomy/narrowband/oiii/",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "OIII",
+          "widthNm": 5
+        }
+      ]
+    },
+    {
+      "id": "chroma-sii-3nm",
+      "vendor": "Chroma",
+      "model": "SII 3nm Bandpass (27009)",
+      "dataSheet": "https://www.chroma.com/products/parts/27009-sii-3nm-bandpass/",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "SII",
+          "widthNm": 3
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm",
+        "50mm",
+        "50x50mm"
+      ]
+    },
+    {
+      "id": "chroma-sii-5nm",
+      "vendor": "Chroma",
+      "model": "SII 5nm Bandpass (27010)",
+      "dataSheet": "https://www.chroma.com/products/filters/astronomy/narrowband/sii/",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "SII",
+          "widthNm": 5
+        }
+      ]
+    },
+    {
+      "id": "optolong-ha-3nm",
+      "vendor": "Optolong",
+      "model": "H-alpha 3nm (SHO-3nm kit)",
+      "dataSheet": "https://www.optolong.com/cms/document/detail/id/161.html",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "Ha",
+          "centreNm": 656,
+          "widthNm": 3
+        }
+      ],
+      "sizes": [
+        "2in",
+        "36mm"
+      ]
+    },
+    {
+      "id": "optolong-ha-7nm",
+      "vendor": "Optolong",
+      "model": "H-alpha 7nm (SHO kit)",
+      "dataSheet": "https://www.optolong.com/cms/document/detail/id/53.html",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "Ha",
+          "centreNm": 656,
+          "widthNm": 7
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm"
+      ]
+    },
+    {
+      "id": "optolong-l-enhance",
+      "vendor": "Optolong",
+      "model": "L-eNhance",
+      "dataSheet": "https://www.optolong.com/cms/document/detail/id/16.html",
+      "checked": "2026-11-16",
+      "type": "dualBand",
+      "bands": [
+        {
+          "line": "Ha"
+        },
+        {
+          "line": "Hb"
+        },
+        {
+          "line": "OIII"
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "clipCanonApsc"
+      ]
+    },
+    {
+      "id": "optolong-l-extreme",
+      "vendor": "Optolong",
+      "model": "L-eXtreme",
+      "dataSheet": "https://www.optolong.com/cms/document/detail/id/100.html",
+      "checked": "2026-11-16",
+      "type": "dualBand",
+      "bands": [
+        {
+          "line": "Ha",
+          "widthNm": 7
+        },
+        {
+          "line": "OIII",
+          "widthNm": 7
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in"
+      ]
+    },
+    {
+      "id": "optolong-l-pro",
+      "vendor": "Optolong",
+      "model": "L-Pro",
+      "dataSheet": "https://www.optolong.com/cms/document/detail/id/13.html",
+      "checked": "2026-11-16",
+      "type": "lightPollution",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "m77",
+        "clipCanonApsc",
+        "clipCanonFf",
+        "clipNikonFf",
+        "clipSonyFf"
+      ]
+    },
+    {
+      "id": "optolong-l-synergy",
+      "vendor": "Optolong",
+      "model": "L-Synergy",
+      "dataSheet": "https://www.optolong.com/cms/document/detail/id/484.html",
+      "checked": "2026-11-16",
+      "type": "dualBand",
+      "bands": [
+        {
+          "line": "OIII",
+          "widthNm": 7
+        },
+        {
+          "line": "SII",
+          "widthNm": 7
+        }
+      ],
+      "sizes": [
+        "2in"
+      ]
+    },
+    {
+      "id": "optolong-l-ultimate",
+      "vendor": "Optolong",
+      "model": "L-Ultimate",
+      "dataSheet": "https://www.optolong.com/cms/document/detail/id/192.html",
+      "checked": "2026-11-16",
+      "type": "dualBand",
+      "bands": [
+        {
+          "line": "Ha",
+          "widthNm": 3
+        },
+        {
+          "line": "OIII",
+          "widthNm": 3
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in"
+      ]
+    },
+    {
+      "id": "optolong-lrgb-b",
+      "vendor": "Optolong",
+      "model": "LRGB B",
+      "dataSheet": "https://www.optolong.com/cms/document/detail/id/49.html",
+      "checked": "2026-11-16",
+      "type": "B",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm"
+      ]
+    },
+    {
+      "id": "optolong-lrgb-g",
+      "vendor": "Optolong",
+      "model": "LRGB G",
+      "dataSheet": "https://www.optolong.com/cms/document/detail/id/49.html",
+      "checked": "2026-11-16",
+      "type": "G",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm"
+      ]
+    },
+    {
+      "id": "optolong-lrgb-l",
+      "vendor": "Optolong",
+      "model": "LRGB L",
+      "dataSheet": "https://www.optolong.com/cms/document/detail/id/49.html",
+      "checked": "2026-11-16",
+      "type": "L",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm"
+      ]
+    },
+    {
+      "id": "optolong-lrgb-r",
+      "vendor": "Optolong",
+      "model": "LRGB R",
+      "dataSheet": "https://www.optolong.com/cms/document/detail/id/49.html",
+      "checked": "2026-11-16",
+      "type": "R",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm"
+      ]
+    },
+    {
+      "id": "optolong-oiii-3nm",
+      "vendor": "Optolong",
+      "model": "OIII 3nm (SHO-3nm kit)",
+      "dataSheet": "https://www.optolong.com/cms/document/detail/id/161.html",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "OIII",
+          "centreNm": 500,
+          "widthNm": 3
+        }
+      ],
+      "sizes": [
+        "2in",
+        "36mm"
+      ]
+    },
+    {
+      "id": "optolong-oiii-6-5nm",
+      "vendor": "Optolong",
+      "model": "OIII 6.5nm",
+      "dataSheet": "https://www.optolong.com/cms/document/detail/id/62.html",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "OIII",
+          "centreNm": 500,
+          "widthNm": 6.5
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm"
+      ]
+    },
+    {
+      "id": "optolong-sii-3nm",
+      "vendor": "Optolong",
+      "model": "SII 3nm (SHO-3nm kit)",
+      "dataSheet": "https://www.optolong.com/cms/document/detail/id/161.html",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "SII",
+          "centreNm": 672,
+          "widthNm": 3
+        }
+      ],
+      "sizes": [
+        "2in",
+        "36mm"
+      ]
+    },
+    {
+      "id": "optolong-sii-6-5nm",
+      "vendor": "Optolong",
+      "model": "SII 6.5nm (SHO kit)",
+      "dataSheet": "https://www.optolong.com/cms/document/detail/id/53.html",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "SII",
+          "centreNm": 672
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm"
+      ]
+    },
+    {
+      "id": "optolong-uv-ir-cut",
+      "vendor": "Optolong",
+      "model": "UV/IR Cut",
+      "dataSheet": "https://www.optolong.com/cms/document/detail/id/146.html",
+      "checked": "2026-11-16",
+      "type": "uvIrCut",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "31mm",
+        "36mm"
+      ]
+    },
+    {
+      "id": "svbony-cls",
+      "vendor": "Svbony",
+      "model": "CLS",
+      "dataSheet": "https://www.svbony.com/products/cls-filter",
+      "checked": "2026-11-16",
+      "type": "lightPollution",
+      "sizes": [
+        "1.25in",
+        "2in",
+        "clipCanonApsc"
+      ]
+    },
+    {
+      "id": "svbony-sv220-ha-oiii-7nm",
+      "vendor": "Svbony",
+      "model": "SV220 7nm H-alpha & OIII",
+      "dataSheet": "https://www.svbony.com/products/sv220-dual-band-7nm-nebula-filter",
+      "checked": "2026-11-16",
+      "type": "dualBand",
+      "bands": [
+        {
+          "line": "Ha",
+          "centreNm": 656.3,
+          "widthNm": 7
+        },
+        {
+          "line": "OIII",
+          "centreNm": 500.7,
+          "widthNm": 7
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in"
+      ]
+    },
+    {
+      "id": "svbony-sv220-sii-oiii-7nm",
+      "vendor": "Svbony",
+      "model": "SV220 7nm SII & OIII",
+      "dataSheet": "https://www.svbony.com/products/7nm-oiii-sii-narrowband-filter",
+      "checked": "2026-11-16",
+      "type": "dualBand",
+      "bands": [
+        {
+          "line": "SII",
+          "widthNm": 7
+        },
+        {
+          "line": "OIII",
+          "widthNm": 7
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in"
+      ]
+    },
+    {
+      "id": "zwo-duo-band",
+      "vendor": "ZWO",
+      "model": "Duo-Band",
+      "dataSheet": "https://www.zwoastro.com/product/duo-band-filters/",
+      "checked": "2026-11-16",
+      "type": "dualBand",
+      "bands": [
+        {
+          "line": "Ha",
+          "centreNm": 656.3,
+          "widthNm": 15
+        },
+        {
+          "line": "OIII",
+          "centreNm": 500.7,
+          "widthNm": 35
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "2in"
+      ]
+    },
+    {
+      "id": "zwo-ha-7nm",
+      "vendor": "ZWO",
+      "model": "H-alpha 7nm",
+      "dataSheet": "https://www.zwoastro.com/product/ha-filters/",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "Ha",
+          "centreNm": 656,
+          "widthNm": 7
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "31mm",
+        "2in",
+        "36mm"
+      ]
+    },
+    {
+      "id": "zwo-lrgb-b",
+      "vendor": "ZWO",
+      "model": "LRGB B",
+      "dataSheet": "https://www.zwoastro.com/product/lrgb-filters/",
+      "checked": "2026-11-16",
+      "type": "B",
+      "sizes": [
+        "1.25in",
+        "31mm",
+        "2in",
+        "36mm"
+      ]
+    },
+    {
+      "id": "zwo-lrgb-g",
+      "vendor": "ZWO",
+      "model": "LRGB G",
+      "dataSheet": "https://www.zwoastro.com/product/lrgb-filters/",
+      "checked": "2026-11-16",
+      "type": "G",
+      "sizes": [
+        "1.25in",
+        "31mm",
+        "2in",
+        "36mm"
+      ]
+    },
+    {
+      "id": "zwo-lrgb-l",
+      "vendor": "ZWO",
+      "model": "LRGB L",
+      "dataSheet": "https://www.zwoastro.com/product/lrgb-filters/",
+      "checked": "2026-11-16",
+      "type": "L",
+      "sizes": [
+        "1.25in",
+        "31mm",
+        "2in",
+        "36mm"
+      ]
+    },
+    {
+      "id": "zwo-lrgb-r",
+      "vendor": "ZWO",
+      "model": "LRGB R",
+      "dataSheet": "https://www.zwoastro.com/product/lrgb-filters/",
+      "checked": "2026-11-16",
+      "type": "R",
+      "sizes": [
+        "1.25in",
+        "31mm",
+        "2in",
+        "36mm"
+      ]
+    },
+    {
+      "id": "zwo-oiii-7nm",
+      "vendor": "ZWO",
+      "model": "OIII 7nm",
+      "dataSheet": "https://www.zwoastro.com/product/oiii-filters/",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "OIII",
+          "centreNm": 500,
+          "widthNm": 7
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "31mm",
+        "2in",
+        "36mm"
+      ]
+    },
+    {
+      "id": "zwo-sii-7nm",
+      "vendor": "ZWO",
+      "model": "SII 7nm",
+      "dataSheet": "https://www.zwoastro.com/product/sii-filters/",
+      "checked": "2026-11-16",
+      "type": "narrowband",
+      "bands": [
+        {
+          "line": "SII",
+          "centreNm": 672,
+          "widthNm": 7
+        }
+      ],
+      "sizes": [
+        "1.25in",
+        "31mm",
+        "2in",
+        "36mm"
+      ]
+    },
+    {
+      "id": "zwo-uv-ir-cut",
+      "vendor": "ZWO",
+      "model": "UV/IR Cut",
+      "dataSheet": "https://www.zwoastro.com/product/ircut-filters/",
+      "checked": "2026-11-16",
+      "type": "uvIrCut",
+      "sizes": [
+        "1.25in",
+        "2in"
+      ]
+    }
+  ]
+}

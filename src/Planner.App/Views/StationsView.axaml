@@ -1,0 +1,56 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Planner.App.ViewModels"
+             xmlns:ctl="using:Planner.App.Controls"
+             x:Class="Planner.App.Views.StationsView"
+             x:DataType="vm:StationsViewModel">
+  <!-- The imaging stations, on the Stations tab of Settings (#95, #309, #340): the active station, switch the connection on, check it, add or remove one. -->
+  <StackPanel x:Name="NinaPanel" Spacing="8">
+    <TextBlock Text="Imaging stations" FontWeight="SemiBold" />
+    <TextBlock Text="Nothing is asked of any station until the connection is on. A NINA is checked with read-only routes of its Advanced API every minute; a Polaris station by a login, a read of the loaded sequence and a logout every ten minutes, and never again on its own after a refused password." FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" />
+    <StackPanel IsVisible="{Binding HasStations}" Spacing="6">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+        <!-- #340: the active station is chosen with the selector in the top left corner of the main window; this section edits that one. -->
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <!-- #379: the same device chip as the rail and the status bar. -->
+          <TextBlock x:Name="StationActiveChip" Text="{Binding ActiveChipText}" FontWeight="SemiBold" VerticalAlignment="Center"
+                     AutomationProperties.Name="{Binding ActiveChip.Spoken}" />
+          <TextBlock x:Name="StationActiveName" Text="{Binding ActiveChoice.Label}" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <Button x:Name="NinaRemoveButton" Grid.Column="1" Content="Remove" Command="{Binding RemoveCommand}" />
+      </Grid>
+      <WrapPanel ItemSpacing="10" LineSpacing="6">
+        <CheckBox x:Name="NinaEnabledChoice" Content="Connection on" IsChecked="{Binding Enabled}" />
+        <Button x:Name="NinaCheckButton" Content="Check now" Command="{Binding CheckCommand}" />
+      </WrapPanel>
+      <ItemsControl ItemsSource="{Binding Details}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="x:String">
+            <TextBlock Text="{Binding}" FontSize="12" TextWrapping="Wrap" Margin="0,1" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <Button x:Name="StationPinButton" Content="{Binding PinButtonLabel}" Command="{Binding PinCertificateCommand}" HorizontalAlignment="Left"
+              IsVisible="{Binding PendingCertificate, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <TextBlock x:Name="NinaRemoteWarning" Text="{Binding RemoteWarning}" FontSize="12" TextWrapping="Wrap" Classes="warning" ctl:TextRendering.Mode="Antialias"
+                 IsVisible="{Binding RemoteWarning, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    </StackPanel>
+    <Expander Header="Add a station" IsExpanded="{Binding !HasStations}">
+      <StackPanel Spacing="6">
+        <ComboBox x:Name="StationFormKind" ItemsSource="{x:Static vm:StationsViewModel.Kinds}" SelectedItem="{Binding FormKind}" />
+        <TextBox x:Name="NinaFormName" Text="{Binding FormName}" Watermark="Name, for example AstroPC" />
+        <Grid ColumnDefinitions="*,90" ColumnSpacing="6">
+          <TextBox x:Name="NinaFormHost" Text="{Binding FormHost}" Watermark="Host: localhost or a network name" />
+          <TextBox x:Name="NinaFormPort" Grid.Column="1" Text="{Binding FormPort}" Watermark="Port" />
+        </Grid>
+        <ComboBox x:Name="NinaFormVersion" ItemsSource="{Binding ApiVersions}" SelectedItem="{Binding FormApiVersion}" IsVisible="{Binding FormIsNina}" />
+        <TextBox x:Name="NinaFormUser" Text="{Binding FormUser}" Watermark="User (only if the Advanced API asks for a login)" IsVisible="{Binding FormIsNina}" />
+        <TextBox x:Name="StationFormCertificate" Text="{Binding FormCertificate}" Watermark="Certificate SHA-256 (empty: the first check shows it to pin)" IsVisible="{Binding FormIsPolaris}" />
+        <TextBox x:Name="NinaFormPassword" Text="{Binding FormPassword}" PasswordChar="●" Watermark="Password (kept in the system credential store)" />
+        <Button x:Name="NinaAddButton" Content="Add" Command="{Binding AddCommand}" HorizontalAlignment="Left" />
+        <TextBlock x:Name="NinaFormMessage" Text="{Binding FormMessage}" FontSize="12" TextWrapping="Wrap"
+                   IsVisible="{Binding FormMessage, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+    </Expander>
+  </StackPanel>
+</UserControl>

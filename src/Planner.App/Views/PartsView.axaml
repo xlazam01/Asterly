@@ -1,0 +1,148 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Planner.App.ViewModels"
+             x:Class="Planner.App.Views.PartsView"
+             x:DataType="vm:PartsViewModel">
+  <!-- The Parts tab (#322): every piece of equipment kept once, by category and kind; a Rig only picks parts. -->
+  <StackPanel x:Name="PartsPanel" Spacing="10">
+    <ItemsControl x:Name="PartCategories" ItemsSource="{Binding CategoryTabs}">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="4" /></ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:PartTab">
+          <Button Classes="tab" Content="{Binding Label}" Classes.chosen="{Binding IsChosen}"
+                  Command="{Binding $parent[ItemsControl].((vm:PartsViewModel)DataContext).ChooseCategoryCommand}" CommandParameter="{Binding Key}" />
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+    <Border Height="1" Margin="0,-10,0,0" Background="{DynamicResource AsterlyRuleBrush}" />
+    <ItemsControl x:Name="PartKinds" ItemsSource="{Binding KindTabs}">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate><WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="6" /></ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:PartTab">
+          <Button Classes="chip" Content="{Binding Label}" Classes.chosen="{Binding IsChosen}"
+                  Command="{Binding $parent[ItemsControl].((vm:PartsViewModel)DataContext).ChooseKindCommand}" CommandParameter="{Binding Key}" />
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <!-- The parts catalogue (#342, CAT-002): search as you type, category and vendor filters, the key values per row. -->
+    <Border x:Name="CataloguePicker" IsVisible="{Binding IsPicking}" BorderBrush="{DynamicResource AsterlyRuleBrush}" BorderThickness="1" CornerRadius="4" Padding="10">
+      <StackPanel Spacing="8">
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
+          <TextBox x:Name="CatalogueSearch" Text="{Binding SearchText}" Watermark="Search vendor or model" />
+          <ComboBox x:Name="CatalogueCategory" Grid.Column="1" ItemsSource="{Binding CategoryChoices}" SelectedItem="{Binding CategoryChoice}" MinWidth="180" IsVisible="{Binding HasCategoryChoice}" />
+          <ComboBox x:Name="CatalogueVendor" Grid.Column="2" ItemsSource="{Binding VendorChoices}" SelectedItem="{Binding VendorChoice}" MinWidth="160" />
+          <Button Grid.Column="3" Content="Close" Command="{Binding CatalogueCommand}" />
+        </Grid>
+        <ScrollViewer MaxHeight="320">
+          <ItemsControl x:Name="CatalogueRows" ItemsSource="{Binding Results}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:CatalogueRow">
+                <Grid ColumnDefinitions="260,*,Auto" ColumnSpacing="12" Margin="0,2">
+                  <TextBlock Text="{Binding Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="1" Text="{Binding KeyValues}" VerticalAlignment="Center" FontSize="12" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}" TextTrimming="CharacterEllipsis" />
+                  <Button Grid.Column="2" Content="Add" Command="{Binding $parent[ItemsControl].((vm:PartsViewModel)DataContext).PickCommand}" CommandParameter="{Binding}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <TextBlock x:Name="CatalogueCount" Text="{Binding ResultsText}" VerticalAlignment="Center" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+          <Button x:Name="CatalogueRequestButton" Content="Not listed? Request it" Command="{Binding RequestCommand}" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <Grid ColumnDefinitions="240,*" ColumnSpacing="16">
+      <StackPanel Spacing="8">
+        <ListBox x:Name="PartList" ItemsSource="{Binding Names}" SelectedItem="{Binding Selected}" MinHeight="120" />
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <Button x:Name="PartNewButton" Content="New part" Command="{Binding NewCommand}" />
+          <Button x:Name="PartCatalogueButton" Content="Add from catalogue" Command="{Binding CatalogueCommand}" />
+        </StackPanel>
+      </StackPanel>
+
+      <StackPanel x:Name="PartForm" Grid.Column="1" Spacing="8" IsVisible="{Binding HasForm}">
+        <TextBlock Text="{Binding KindTitle}" FontWeight="SemiBold" />
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" IsVisible="{Binding HasOrigin}">
+          <TextBlock x:Name="PartOrigin" Text="{Binding OriginText}" TextWrapping="Wrap" FontSize="12" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}" VerticalAlignment="Center" />
+          <Button x:Name="PartUnlinkButton" Grid.Column="1" Content="Unlink from catalogue" Command="{Binding UnlinkCommand}" VerticalAlignment="Center" />
+        </Grid>
+        <StackPanel x:Name="PartUpdate" Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasUpdate}">
+          <TextBlock Text="{Binding UpdateText}" TextWrapping="Wrap" MaxWidth="520" VerticalAlignment="Center" />
+          <Button x:Name="PartApplyButton" Content="Apply" Command="{Binding ApplyCommand}" />
+        </StackPanel>
+        <Grid ColumnDefinitions="200,*" ColumnSpacing="12">
+          <TextBlock Text="Name" VerticalAlignment="Center" />
+          <TextBox x:Name="PartNameInput" Grid.Column="1" Text="{Binding Name}" />
+        </Grid>
+        <ItemsControl x:Name="PartFields" ItemsSource="{Binding Fields}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:PartFieldRow">
+              <Grid ColumnDefinitions="200,*,Auto,Auto" ColumnSpacing="12" Margin="0,3,0,0">
+                <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="2" Text="{Binding SourceText}" IsVisible="{Binding HasSource}" VerticalAlignment="Center" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+                <Button Grid.Column="3" Content="Reset" Command="{Binding ResetCommand}" IsVisible="{Binding CanReset}" />
+                <TextBox Grid.Column="1" Text="{Binding Value}" IsVisible="{Binding IsText}" />
+                <ComboBox Grid.Column="1" ItemsSource="{Binding Choices}" SelectedItem="{Binding Value}" IsVisible="{Binding IsChoice}" MinWidth="160" HorizontalAlignment="Left">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="x:String"><TextBlock Text="{Binding Converter={x:Static vm:RigEditorViewModel.Words}}" /></DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <StackPanel x:Name="PartFilters" Spacing="6" IsVisible="{Binding HasFilters}">
+          <Grid ColumnDefinitions="*,*,130,150,90,Auto" ColumnSpacing="6">
+            <TextBlock Text="Name" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            <TextBlock Grid.Column="1" Text="Name on the station" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            <TextBlock Grid.Column="2" Text="Kind" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            <TextBlock Grid.Column="3" Text="Role" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            <TextBlock Grid.Column="4" Text="Flat exposure (s)" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" />
+          </Grid>
+          <ItemsControl x:Name="PartFilterRows" ItemsSource="{Binding Filters}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:FilterEditRow">
+                <Grid ColumnDefinitions="*,*,130,150,90,Auto" ColumnSpacing="6" Margin="0,2">
+                  <TextBox Text="{Binding Name}" Watermark="Filter name" />
+                  <TextBox Grid.Column="1" Text="{Binding StationName}" Watermark="Name on the filter wheel (if different)" />
+                  <ComboBox Grid.Column="2" ItemsSource="{x:Static vm:RigEditorViewModel.KindChoices}" SelectedItem="{Binding Kind}" HorizontalAlignment="Stretch">
+                    <ComboBox.ItemTemplate>
+                      <DataTemplate x:DataType="x:String"><TextBlock Text="{Binding Converter={x:Static vm:RigEditorViewModel.Words}}" /></DataTemplate>
+                    </ComboBox.ItemTemplate>
+                  </ComboBox>
+                  <ComboBox Grid.Column="3" ItemsSource="{x:Static vm:RigEditorViewModel.RoleChoices}" SelectedItem="{Binding Role}" HorizontalAlignment="Stretch">
+                    <ComboBox.ItemTemplate>
+                      <DataTemplate x:DataType="x:String"><TextBlock Text="{Binding Converter={x:Static vm:RigEditorViewModel.Words}}" /></DataTemplate>
+                    </ComboBox.ItemTemplate>
+                  </ComboBox>
+                  <TextBox Grid.Column="4" Text="{Binding FlatExposure}" Watermark="flat s" />
+                  <Button Grid.Column="5" Content="Remove" Command="{Binding $parent[ItemsControl].((vm:PartsViewModel)DataContext).RemoveFilterCommand}" CommandParameter="{Binding}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button x:Name="PartAddFilterButton" Content="Add filter" Command="{Binding AddFilterCommand}" HorizontalAlignment="Left" />
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button x:Name="PartSaveButton" Classes="primary" Content="Save part" Command="{Binding SaveCommand}" IsEnabled="{Binding IsDirty}" />
+          <Button x:Name="PartRevertButton" Content="Revert" Command="{Binding RevertCommand}" IsEnabled="{Binding IsDirty}" IsVisible="{Binding !IsNew}" />
+        </StackPanel>
+
+        <TextBlock x:Name="PartUsedBy" Text="{Binding UsedByText}" TextWrapping="Wrap" FontSize="12" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}"
+                   IsVisible="{Binding UsedByText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <Button x:Name="PartDeleteButton" Content="Delete part" Command="{Binding DeleteCommand}" HorizontalAlignment="Left" IsVisible="{Binding !IsNew}" />
+      </StackPanel>
+    </Grid>
+    <TextBlock x:Name="PartMessage" Text="{Binding Message}" TextWrapping="Wrap"
+               IsVisible="{Binding Message, Converter={x:Static ObjectConverters.IsNotNull}}" />
+  </StackPanel>
+</UserControl>

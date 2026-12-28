@@ -1,0 +1,18 @@
+# Polaris export and upload (#308 follow-up)
+
+Decided 2026-11-13. Background and the station's API: `docs/research/polaris-api.md`.
+
+- Polaris (NINA on Linux) is a second export target. It does not read the owner's NINA template (ADR 0002 is about NINA): Asterly builds a Polaris `SequenceDocument` from the plan. Martin approved this scope change on 2026-11-13.
+- `asterly export --polaris` writes the document (POL-001): a Sequential root with unpark, cool camera (cooled cameras only), wait for dark (Sun at -18), guiding, auto-focus; flats as `TakeExposure` sets (the panel is the owner's); one `DeepSkyObject` per target (primary, then backup) with `MeridianFlip` and `DitherAfterNExposures` triggers, and per filter segment a looping `Sequential` with a `LoopUntilTime` condition and a `TakeExposure`; then stop guiding, park, warm camera. Ids are numbered, so the same plan gives the same file.
+- Light exposure, gain, offset and binning come from the Rig (STN-003, `docs/stations.md`); `--exposure`, `--gain`, `--offset` and `--binning` override them for one export. Without either: 180 s, the camera's own gain and offset, binning 1. They are shown in the summary.
+- All times are UTC clock times (`HH:mm`). A night that runs past midnight UTC always does in Europe, so the export warns once. How Polaris treats a `WaitUntilTime` or `LoopUntilTime` earlier than the clock is not tested; look at the first real night.
+- `asterly polaris-upload --file <doc> --host <host>` (POL-002) logs in, reads the loaded document, refuses unless the sequencer is `Idle`, posts the document to `/api/sequencer/document/json`, prints the station's own validation, and logs out. It never calls start. Only five routes are on the list, and the upload uses four of them.
+- The password comes from `ASTERLY_POLARIS_PASSWORD` or a masked prompt, never from an argument or a file. Nothing is stored yet; the credential store key would be `Asterly Polaris <name>` when an instance list is added.
+- The station's certificate is self-signed. `--cert-sha256 <hex>` pins it; `--trust-cert` accepts any for one call and prints the fingerprint to pin next time.
+- Checked with fakes (POL-001 builder, POL-002 client) and live on 2026-11-13: the sample export for 2026-11-20 loaded into the owner's station (sequencer Idle, empty sequence replaced), and the station's own validation reported no errors. It was not started. Not yet checked: how the station treats a time earlier than the clock (a night past midnight UTC), and a real run.
+- Not built: an app button, an instance list, a stored password, flats panel brightness and cover, a rotator move.
+
+## Reading a station (POL-003, #309)
+
+- `PolarisApiClient.ReadAsync` logs in, reads `GET /api/sequencer/document` (the sequencer state, the loaded document's name and how many nodes its tree holds) and `GET /api/filterwheel/status` (whether a wheel is connected and its filter names, which Preflight compares with the Rig's station names, as for a NINA), and logs out. Four routes, no change on the station. A station that does not answer the wheel route is still connected; its wheel is reported as not reported. It is the app's station check and what Send shows as "what will be replaced".
+- A refused password or a lockout sets `AuthFailed`: the station counts failed logins (5 per minute), so a timer must never retry one. Polaris answers a lockout with the same `401` as a wrong password (`docs/research/polaris-api.md`, section 8), so the refused-password sentence names both; `429` is kept for a station or proxy that sends it. A certificate that is not the pinned one sets `CertificateUntrusted` and reports the fingerprint it saw, for the owner to pin.

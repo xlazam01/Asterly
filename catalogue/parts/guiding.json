@@ -1,0 +1,56 @@
+{
+  "version": "2026.11.1",
+  "category": "guiding",
+  "entries": [
+    {
+      "id": "svbony-sv165",
+      "vendor": "Svbony",
+      "model": "SV165 30mm F4 Mini Guide Scope",
+      "dataSheet": "https://www.svbony.com/products/sv165-mini-guider-scope",
+      "checked": "2026-11-16",
+      "type": "guideScope",
+      "apertureMm": 30
+    },
+    {
+      "id": "zwo-30f4-mini-guide-scope",
+      "vendor": "ZWO",
+      "model": "30mm F4 Mini Guide Scope",
+      "dataSheet": "https://www.zwoastro.com/product/zwo-30f4-mini-guide-scope/",
+      "checked": "2026-11-16",
+      "type": "guideScope",
+      "apertureMm": 30,
+      "focalLengthMm": 120
+    },
+    {
+      "id": "zwo-oag-l",
+      "vendor": "ZWO",
+      "model": "OAG-L",
+      "dataSheet": "https://www.zwoastro.com/product/zwo-off-axis-guider/",
+      "checked": "2026-11-16",
+      "type": "oag"
+    },
+    {
+      "id": "generic-guide-scope-50",
+      "vendor": "Generic",
+      "model": "Guide scope 50 mm",
+      "generic": true,
+      "type": "guideScope",
+      "apertureMm": 50
+    },
+    {
+      "id": "generic-guide-scope-60",
+      "vendor": "Generic",
+      "model": "Guide scope 60 mm",
+      "generic": true,
+      "type": "guideScope",
+      "apertureMm": 60
+    },
+    {
+      "id": "generic-oag",
+      "vendor": "Generic",
+      "model": "Off-axis guider",
+      "generic": true,
+      "type": "oag"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+{ "schemaVersion": 1, "name": "orion-done", "target": "NGC1976", "state": "complete",
+  "goals": [ { "filter": "L-Pro", "hours": 6 } ], "progress": [ { "filter": "L-Pro", "hours": 6, "source": "manual" } ] }

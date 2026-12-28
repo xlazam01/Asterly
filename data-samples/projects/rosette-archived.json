@@ -1,0 +1,2 @@
+﻿{ "schemaVersion": 1, "name": "rosette-archived", "target": "NGC2237", "state": "archived",
+  "goals": [ { "filter": "Dual-band", "hours": 8 } ], "progress": [ { "filter": "Dual-band", "hours": 2, "source": "manual" } ] }

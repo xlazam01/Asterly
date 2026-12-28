@@ -1,0 +1,1027 @@
+{
+  "version": "2026.11.1",
+  "category": "telescope",
+  "entries": [
+    {
+      "id": "askar-103apo",
+      "vendor": "Askar",
+      "model": "103APO",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/79.html",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 103,
+      "focalLengthMm": 700.4,
+      "reducers": [
+        "askar-103apo-flattener",
+        "askar-103apo-08x",
+        "askar-103apo-06x"
+      ]
+    },
+    {
+      "id": "askar-107phq",
+      "vendor": "Askar",
+      "model": "107PHQ",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/28.html",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 107,
+      "focalLengthMm": 749,
+      "imageCircleMm": 44,
+      "reducers": [
+        "askar-phq-07x"
+      ]
+    },
+    {
+      "id": "askar-120apo",
+      "vendor": "Askar",
+      "model": "120APO",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/84.html",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 120,
+      "focalLengthMm": 840,
+      "reducers": [
+        "askar-120apo-flattener",
+        "askar-120apo-08x"
+      ]
+    },
+    {
+      "id": "askar-130phq",
+      "vendor": "Askar",
+      "model": "130PHQ",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/78.html",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 130,
+      "focalLengthMm": 1000,
+      "imageCircleMm": 60,
+      "reducers": [
+        "askar-phq-07x"
+      ]
+    },
+    {
+      "id": "askar-140apo",
+      "vendor": "Askar",
+      "model": "140APO",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/90.html",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 140,
+      "focalLengthMm": 980,
+      "reducers": [
+        "askar-140apo-flattener",
+        "askar-140apo-08x"
+      ]
+    },
+    {
+      "id": "askar-151phq",
+      "vendor": "Askar",
+      "model": "151PHQ",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/70.html",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 151,
+      "focalLengthMm": 1057,
+      "imageCircleMm": 60,
+      "reducers": [
+        "askar-phq-07x"
+      ]
+    },
+    {
+      "id": "askar-71f",
+      "vendor": "Askar",
+      "model": "71F",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/101.html",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 71,
+      "focalLengthMm": 490,
+      "imageCircleMm": 44,
+      "reducers": [
+        "askar-71f-075x"
+      ]
+    },
+    {
+      "id": "askar-fma135",
+      "vendor": "Askar",
+      "model": "FMA135",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/32.html",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 30,
+      "focalLengthMm": 135
+    },
+    {
+      "id": "askar-fma180-pro",
+      "vendor": "Askar",
+      "model": "FMA180 Pro",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/69.html",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 40,
+      "focalLengthMm": 180,
+      "imageCircleMm": 44,
+      "backfocusMm": 55
+    },
+    {
+      "id": "askar-fma230",
+      "vendor": "Askar",
+      "model": "FMA230",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/21.html",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 50,
+      "focalLengthMm": 275,
+      "reducers": [
+        "askar-fma230-084x"
+      ]
+    },
+    {
+      "id": "askar-fra300-pro",
+      "vendor": "Askar",
+      "model": "FRA300 Pro",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/22.html",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 60,
+      "focalLengthMm": 300,
+      "imageCircleMm": 44
+    },
+    {
+      "id": "askar-fra400",
+      "vendor": "Askar",
+      "model": "FRA400",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/34.html",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 72,
+      "focalLengthMm": 400,
+      "imageCircleMm": 44,
+      "reducers": [
+        "askar-f39-fra400-fra500"
+      ]
+    },
+    {
+      "id": "askar-fra500",
+      "vendor": "Askar",
+      "model": "FRA500",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/35.html",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 90,
+      "focalLengthMm": 500,
+      "imageCircleMm": 55,
+      "reducers": [
+        "askar-f39-fra400-fra500"
+      ]
+    },
+    {
+      "id": "askar-fra600",
+      "vendor": "Askar",
+      "model": "FRA600",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/36.html",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 108,
+      "focalLengthMm": 600,
+      "imageCircleMm": 66,
+      "reducers": [
+        "askar-f39-fra600"
+      ]
+    },
+    {
+      "id": "askar-sqa106",
+      "vendor": "Askar",
+      "model": "SQA106",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/SQA106.html",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 106,
+      "focalLengthMm": 509,
+      "imageCircleMm": 55
+    },
+    {
+      "id": "askar-sqa55",
+      "vendor": "Askar",
+      "model": "SQA55",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/SQA55.html",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 55,
+      "focalLengthMm": 264,
+      "imageCircleMm": 44
+    },
+    {
+      "id": "askar-sqa70",
+      "vendor": "Askar",
+      "model": "SQA70",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/SQA70.html",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 70,
+      "focalLengthMm": 336,
+      "imageCircleMm": 44
+    },
+    {
+      "id": "askar-sqa85",
+      "vendor": "Askar",
+      "model": "SQA85",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/SQA85.html",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 85,
+      "focalLengthMm": 408
+    },
+    {
+      "id": "sharpstar-15028hnt",
+      "vendor": "Sharpstar",
+      "model": "15028HNT-AL",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/15028HNT-AL.html",
+      "checked": "2026-11-16",
+      "type": "newtonian",
+      "apertureMm": 150,
+      "focalLengthMm": 420,
+      "imageCircleMm": 44,
+      "backfocusMm": 55
+    },
+    {
+      "id": "sharpstar-61edph-iii",
+      "vendor": "Sharpstar",
+      "model": "61EDPH III",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/72.html",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 61,
+      "focalLengthMm": 360,
+      "imageCircleMm": 44,
+      "backfocusMm": 55,
+      "reducers": [
+        "sharpstar-61edph-iii-reducer",
+        "sharpstar-61edph-iii-flattener"
+      ]
+    },
+    {
+      "id": "sharpstar-76edph",
+      "vendor": "Sharpstar",
+      "model": "76EDPH",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/48.html",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 76,
+      "focalLengthMm": 418,
+      "reducers": [
+        "sharpstar-76edph-reducer"
+      ]
+    },
+    {
+      "id": "sharpstar-94edph",
+      "vendor": "Sharpstar",
+      "model": "94EDPH",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/49.html",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 94,
+      "focalLengthMm": 517,
+      "reducers": [
+        "sharpstar-94edph-reducer"
+      ]
+    },
+    {
+      "id": "sharpstar-140ph",
+      "vendor": "Sharpstar",
+      "model": "AL-140PH APO",
+      "dataSheet": "https://www.sharpstar-optics.com/Products_1/50.html",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 140,
+      "focalLengthMm": 910,
+      "reducers": [
+        "sharpstar-140ph-073x"
+      ]
+    },
+    {
+      "id": "sigma-105-f1-4-dg-hsm-art",
+      "vendor": "Sigma",
+      "model": "105mm F1.4 DG HSM",
+      "dataSheet": "https://www.sigma-global.com/en/lenses/a018_105_14/",
+      "checked": "2026-11-16",
+      "type": "lens",
+      "focalLengthMm": 105,
+      "fNumber": 1.4
+    },
+    {
+      "id": "sigma-135-f1-8-dg-hsm-art",
+      "vendor": "Sigma",
+      "model": "135mm F1.8 DG HSM",
+      "dataSheet": "https://www.sigma-global.com/en/lenses/a017_135_18/",
+      "checked": "2026-11-16",
+      "type": "lens",
+      "focalLengthMm": 135,
+      "fNumber": 1.8
+    },
+    {
+      "id": "skywatcher-bk130pds",
+      "vendor": "Sky-Watcher",
+      "model": "BK130PDS",
+      "dataSheet": "https://www.skywatcher.com/product/bkp-130-ds/",
+      "checked": "2026-11-16",
+      "type": "newtonian",
+      "apertureMm": 130,
+      "focalLengthMm": 650,
+      "reducers": [
+        "skywatcher-f5-coma-corrector"
+      ]
+    },
+    {
+      "id": "skywatcher-bk150pds",
+      "vendor": "Sky-Watcher",
+      "model": "BK150PDS",
+      "dataSheet": "https://www.skywatcher.com/product/bkp-150-ds/",
+      "checked": "2026-11-16",
+      "type": "newtonian",
+      "apertureMm": 150,
+      "focalLengthMm": 750,
+      "reducers": [
+        "skywatcher-f5-coma-corrector"
+      ]
+    },
+    {
+      "id": "skywatcher-bk200pds",
+      "vendor": "Sky-Watcher",
+      "model": "BK200PDS",
+      "dataSheet": "https://www.skywatcher.com/product/bkp-p200-ds/",
+      "checked": "2026-11-16",
+      "type": "newtonian",
+      "apertureMm": 200,
+      "focalLengthMm": 1000,
+      "reducers": [
+        "skywatcher-f5-coma-corrector"
+      ]
+    },
+    {
+      "id": "skywatcher-esprit-100ed",
+      "vendor": "Sky-Watcher",
+      "model": "Esprit 100ED",
+      "dataSheet": "https://inter-static.skywatcher.com/upfiles/en_download_caty01390352363.pdf",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 100,
+      "focalLengthMm": 550,
+      "imageCircleMm": 40,
+      "reducers": [
+        "skywatcher-esprit-100ed-flattener"
+      ]
+    },
+    {
+      "id": "skywatcher-esprit-120ed",
+      "vendor": "Sky-Watcher",
+      "model": "Esprit 120ED",
+      "dataSheet": "https://inter-static.skywatcher.com/upfiles/en_download_caty01416868621.pdf",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 120,
+      "focalLengthMm": 840,
+      "imageCircleMm": 44,
+      "reducers": [
+        "skywatcher-esprit-120ed-flattener",
+        "skywatcher-esprit-120ed-reducer-flattener"
+      ]
+    },
+    {
+      "id": "skywatcher-esprit-150ed",
+      "vendor": "Sky-Watcher",
+      "model": "Esprit 150ED",
+      "dataSheet": "https://inter-static.skywatcher.com/upfiles/en_download_caty01416868668.pdf",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 150,
+      "focalLengthMm": 1050,
+      "imageCircleMm": 44,
+      "reducers": [
+        "skywatcher-esprit-150ed-flattener",
+        "skywatcher-esprit-150ed-reducer-flattener"
+      ]
+    },
+    {
+      "id": "skywatcher-esprit-80ed",
+      "vendor": "Sky-Watcher",
+      "model": "Esprit 80ED",
+      "dataSheet": "https://inter-static.skywatcher.com/upfiles/en_download_caty01410467945.pdf",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 80,
+      "focalLengthMm": 400,
+      "imageCircleMm": 33,
+      "reducers": [
+        "skywatcher-esprit-80ed-flattener"
+      ]
+    },
+    {
+      "id": "skywatcher-evolux-62ed",
+      "vendor": "Sky-Watcher",
+      "model": "Evolux 62ED",
+      "dataSheet": "https://www.skywatcher.com/product/evolux-62ed/",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 62,
+      "focalLengthMm": 400,
+      "reducers": [
+        "skywatcher-evolux-62ed-reducer"
+      ]
+    },
+    {
+      "id": "skywatcher-evolux-82ed",
+      "vendor": "Sky-Watcher",
+      "model": "Evolux 82ED",
+      "dataSheet": "https://www.skywatcher.com/product/evolux-82ed/",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 82,
+      "focalLengthMm": 530,
+      "reducers": [
+        "skywatcher-evolux-82ed-reducer"
+      ]
+    },
+    {
+      "id": "skywatcher-evostar-100ed",
+      "vendor": "Sky-Watcher",
+      "model": "Evostar 100ED",
+      "dataSheet": "http://skywatcher.com/product/bk-100ed-otaw/",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 100,
+      "focalLengthMm": 900,
+      "reducers": [
+        "skywatcher-evostar-100ed-reducer"
+      ]
+    },
+    {
+      "id": "skywatcher-evostar-120ed",
+      "vendor": "Sky-Watcher",
+      "model": "Evostar 120ED",
+      "dataSheet": "http://skywatcher.com/product/bk-120ed-otaw/",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 120,
+      "focalLengthMm": 900,
+      "reducers": [
+        "skywatcher-evostar-120ed-reducer"
+      ]
+    },
+    {
+      "id": "skywatcher-evostar-72ed",
+      "vendor": "Sky-Watcher",
+      "model": "Evostar 72ED",
+      "dataSheet": "https://www.skywatcher.com/product/evostar-72ed/",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 72,
+      "focalLengthMm": 420,
+      "reducers": [
+        "skywatcher-evostar-72ed-reducer-flattener"
+      ]
+    },
+    {
+      "id": "skywatcher-evostar-80ed",
+      "vendor": "Sky-Watcher",
+      "model": "Evostar 80ED",
+      "dataSheet": "http://skywatcher.com/product/bk-80ed-otaw/",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 80,
+      "focalLengthMm": 600,
+      "reducers": [
+        "skywatcher-evostar-80ed-reducer"
+      ]
+    },
+    {
+      "id": "skywatcher-quattro-150p",
+      "vendor": "Sky-Watcher",
+      "model": "Quattro 150P",
+      "dataSheet": "https://www.skywatcher.com/product/quattro-150p/",
+      "checked": "2026-11-16",
+      "type": "newtonian",
+      "apertureMm": 150,
+      "focalLengthMm": 600,
+      "reducers": [
+        "skywatcher-f4-coma-corrector"
+      ]
+    },
+    {
+      "id": "skywatcher-quattro-200p",
+      "vendor": "Sky-Watcher",
+      "model": "Quattro 200P",
+      "dataSheet": "https://www.skywatcher.com/product/quattro-200-st/",
+      "checked": "2026-11-16",
+      "type": "newtonian",
+      "apertureMm": 205,
+      "focalLengthMm": 800,
+      "reducers": [
+        "skywatcher-f4-coma-corrector"
+      ]
+    },
+    {
+      "id": "skywatcher-quattro-250p",
+      "vendor": "Sky-Watcher",
+      "model": "Quattro 250P",
+      "dataSheet": "https://www.skywatcher.com/product/quattro-250-st/",
+      "checked": "2026-11-16",
+      "type": "newtonian",
+      "apertureMm": 254,
+      "focalLengthMm": 1000,
+      "reducers": [
+        "skywatcher-f4-coma-corrector"
+      ]
+    },
+    {
+      "id": "skywatcher-skymax-127",
+      "vendor": "Sky-Watcher",
+      "model": "Skymax 127",
+      "dataSheet": "https://www.skywatcher.com/product/bk-mak127-otaw/",
+      "checked": "2026-11-16",
+      "type": "maksutov",
+      "apertureMm": 127,
+      "focalLengthMm": 1500
+    },
+    {
+      "id": "skywatcher-skymax-180",
+      "vendor": "Sky-Watcher",
+      "model": "Skymax 180",
+      "dataSheet": "https://www.skywatcher.com/product/bk-mak180-otaw/",
+      "checked": "2026-11-16",
+      "type": "maksutov",
+      "apertureMm": 180,
+      "focalLengthMm": 2700
+    },
+    {
+      "id": "skywatcher-startravel-102",
+      "vendor": "Sky-Watcher",
+      "model": "Startravel 102",
+      "dataSheet": "https://www.skywatcherusa.com/products/startravel-102-az3",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 102,
+      "focalLengthMm": 510
+    },
+    {
+      "id": "stellarvue-svx102t",
+      "vendor": "Stellarvue",
+      "model": "SVX102T",
+      "dataSheet": "https://www.stellarvue.com/product/svx102t",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 101.5,
+      "focalLengthMm": 714,
+      "fNumber": 7,
+      "reducers": [
+        "stellarvue-sffr-75-102t"
+      ]
+    },
+    {
+      "id": "takahashi-epsilon-130d",
+      "vendor": "Takahashi",
+      "model": "Epsilon-130D",
+      "dataSheet": "https://takahashi-europe.com/catalog/reflectors/epsilon/epsilon-130d/epsilon-130d",
+      "checked": "2026-11-16",
+      "type": "newtonian",
+      "apertureMm": 130,
+      "focalLengthMm": 430,
+      "fNumber": 3.3,
+      "imageCircleMm": 44,
+      "backfocusMm": 56.2
+    },
+    {
+      "id": "takahashi-epsilon-160ed",
+      "vendor": "Takahashi",
+      "model": "Epsilon-160ED",
+      "dataSheet": "https://takahashi-europe.com/catalog/reflectors/epsilon/epsilon-160ed/epsilon-160ed",
+      "checked": "2026-11-16",
+      "type": "newtonian",
+      "apertureMm": 160,
+      "focalLengthMm": 530,
+      "fNumber": 3.3,
+      "imageCircleMm": 44,
+      "backfocusMm": 56.2
+    },
+    {
+      "id": "takahashi-fc-100df",
+      "vendor": "Takahashi",
+      "model": "FC-100DF",
+      "dataSheet": "https://takahashi-europe.com/catalog/refractors/doublets/fc-100/fc-100df",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 100,
+      "focalLengthMm": 740,
+      "fNumber": 7.4,
+      "backfocusMm": 223,
+      "reducers": [
+        "takahashi-fc-fs-mfl-104",
+        "takahashi-76d-fl"
+      ]
+    },
+    {
+      "id": "takahashi-fc-100dz",
+      "vendor": "Takahashi",
+      "model": "FC-100DZ",
+      "dataSheet": "https://takahashi-europe.com/catalog/refractors/doublets/fc-100dz/fc-100dz",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 100,
+      "focalLengthMm": 800,
+      "fNumber": 8,
+      "backfocusMm": 223,
+      "reducers": [
+        "takahashi-fc-fs-mfl-104"
+      ]
+    },
+    {
+      "id": "takahashi-foa-60q",
+      "vendor": "Takahashi",
+      "model": "FOA-60Q",
+      "dataSheet": "https://takahashi-europe.com/catalog/refractors/doublets/foa-60/foa-60q",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 60,
+      "focalLengthMm": 530,
+      "fNumber": 8.8,
+      "imageCircleMm": 44,
+      "backfocusMm": 175.6
+    },
+    {
+      "id": "takahashi-fsq-106edx4",
+      "vendor": "Takahashi",
+      "model": "FSQ-106EDX4",
+      "dataSheet": "https://takahashi-europe.com/catalog/refractors/wide-field-astrograph-refractors/fsq-106edx4/fsq-106edx4",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 106,
+      "focalLengthMm": 530,
+      "fNumber": 5,
+      "imageCircleMm": 88,
+      "backfocusMm": 178,
+      "reducers": [
+        "takahashi-rd-qe073",
+        "takahashi-645rd-qe072",
+        "takahashi-f3rd-06"
+      ]
+    },
+    {
+      "id": "takahashi-fsq-85edx",
+      "vendor": "Takahashi",
+      "model": "FSQ-85EDX",
+      "dataSheet": "https://takahashi-europe.com/catalog/refractors/wide-field-astrograph-refractors/fsq-85edx/fsq-85edx",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 85,
+      "focalLengthMm": 450,
+      "fNumber": 5.3,
+      "backfocusMm": 197.5,
+      "reducers": [
+        "takahashi-rd-qe073"
+      ]
+    },
+    {
+      "id": "takahashi-toa-130nfb",
+      "vendor": "Takahashi",
+      "model": "TOA-130NFB",
+      "dataSheet": "https://takahashi-europe.com/catalog/refractors/triplets/toa-130/toa-130nfb",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 130,
+      "focalLengthMm": 1000,
+      "fNumber": 7.7,
+      "backfocusMm": 274.5,
+      "reducers": [
+        "takahashi-toa-35rd",
+        "takahashi-67fl"
+      ]
+    },
+    {
+      "id": "takahashi-toa-130ns",
+      "vendor": "Takahashi",
+      "model": "TOA-130NS",
+      "dataSheet": "https://takahashi-europe.com/catalog/refractors/triplets/toa-130/toa-130ns",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 130,
+      "focalLengthMm": 1000,
+      "fNumber": 7.7,
+      "backfocusMm": 222.5,
+      "reducers": [
+        "takahashi-toa-35rd"
+      ]
+    },
+    {
+      "id": "williamoptics-cat-71",
+      "vendor": "William Optics",
+      "model": "Cat 71",
+      "dataSheet": "https://support.williamoptics.com/products/cat-71",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 71,
+      "focalLengthMm": 348,
+      "imageCircleMm": 43
+    },
+    {
+      "id": "williamoptics-fluorostar-120",
+      "vendor": "William Optics",
+      "model": "Fluorostar 120",
+      "dataSheet": "https://support.williamoptics.com/products/fluorostar-120",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 120,
+      "focalLengthMm": 780,
+      "imageCircleMm": 43,
+      "reducers": [
+        "williamoptics-flat-68iii",
+        "williamoptics-flat-7a"
+      ]
+    },
+    {
+      "id": "williamoptics-fluorostar-91",
+      "vendor": "William Optics",
+      "model": "Fluorostar 91",
+      "dataSheet": "https://support.williamoptics.com/products/fluorostar-91",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 91,
+      "focalLengthMm": 540,
+      "imageCircleMm": 43,
+      "reducers": [
+        "williamoptics-flat-68iii",
+        "williamoptics-flat-6aiii",
+        "williamoptics-ultra-flat-91"
+      ]
+    },
+    {
+      "id": "williamoptics-gt-71-ii",
+      "vendor": "William Optics",
+      "model": "Gran Turismo 71 II",
+      "dataSheet": "https://support.williamoptics.com/products/gran-turismo-71-ii",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 71,
+      "focalLengthMm": 419,
+      "imageCircleMm": 44,
+      "reducers": [
+        "williamoptics-flat-6aiii",
+        "williamoptics-flat-gt"
+      ]
+    },
+    {
+      "id": "williamoptics-gt-81-iv",
+      "vendor": "William Optics",
+      "model": "Gran Turismo 81 IV",
+      "dataSheet": "https://support.williamoptics.com/products/gran-turismo-81-iv",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 81,
+      "focalLengthMm": 478,
+      "imageCircleMm": 45,
+      "reducers": [
+        "williamoptics-flat-6aiii",
+        "williamoptics-flat-gt"
+      ]
+    },
+    {
+      "id": "williamoptics-gt-81-wifd",
+      "vendor": "William Optics",
+      "model": "Gran Turismo 81 WIFD",
+      "dataSheet": "https://support.williamoptics.com/products/gran-turismo-81-wifd",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 81,
+      "focalLengthMm": 478,
+      "imageCircleMm": 45,
+      "reducers": [
+        "williamoptics-flat-6aiii",
+        "williamoptics-flat-68iii",
+        "williamoptics-flat-gt"
+      ]
+    },
+    {
+      "id": "williamoptics-gt-102",
+      "vendor": "William Optics",
+      "model": "GT 102",
+      "dataSheet": "https://support.williamoptics.com/products/gt-102",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 102,
+      "focalLengthMm": 703,
+      "reducers": [
+        "williamoptics-flat-6aiii"
+      ]
+    },
+    {
+      "id": "williamoptics-pleiades-111",
+      "vendor": "William Optics",
+      "model": "Pleiades 111",
+      "dataSheet": "https://support.williamoptics.com/products/pleiades-111",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 111,
+      "focalLengthMm": 528,
+      "imageCircleMm": 45,
+      "backfocusMm": 55
+    },
+    {
+      "id": "williamoptics-pleiades-68",
+      "vendor": "William Optics",
+      "model": "Pleiades 68",
+      "dataSheet": "https://support.williamoptics.com/products/pleiades-68",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 68,
+      "focalLengthMm": 260,
+      "imageCircleMm": 48,
+      "backfocusMm": 55
+    },
+    {
+      "id": "williamoptics-redcat-51-mk2-5",
+      "vendor": "William Optics",
+      "model": "RedCat 51 MK2.5",
+      "dataSheet": "https://support.williamoptics.com/products/cat-51-ii",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 51,
+      "focalLengthMm": 250,
+      "imageCircleMm": 43
+    },
+    {
+      "id": "williamoptics-redcat-51-wifd",
+      "vendor": "William Optics",
+      "model": "RedCat 51 WIFD",
+      "dataSheet": "https://support.williamoptics.com/products/cat-51-wifd",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 51,
+      "focalLengthMm": 250,
+      "imageCircleMm": 48,
+      "backfocusMm": 55
+    },
+    {
+      "id": "williamoptics-redcat-61-wifd",
+      "vendor": "William Optics",
+      "model": "RedCat 61 WIFD",
+      "dataSheet": "https://support.williamoptics.com/products/cat-61-wifd",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 61,
+      "focalLengthMm": 300,
+      "imageCircleMm": 46,
+      "backfocusMm": 55
+    },
+    {
+      "id": "williamoptics-redcat-71-wifd",
+      "vendor": "William Optics",
+      "model": "RedCat 71 WIFD",
+      "dataSheet": "https://support.williamoptics.com/products/cat-71-wifd",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 71,
+      "focalLengthMm": 350,
+      "imageCircleMm": 48,
+      "backfocusMm": 55
+    },
+    {
+      "id": "williamoptics-zenithstar-61-ii",
+      "vendor": "William Optics",
+      "model": "Zenithstar 61 II",
+      "dataSheet": "https://support.williamoptics.com/products/zenithstar-61-ii",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 61,
+      "focalLengthMm": 360,
+      "imageCircleMm": 45,
+      "reducers": [
+        "williamoptics-flat-61a",
+        "williamoptics-flat-61r"
+      ]
+    },
+    {
+      "id": "williamoptics-zenithstar-73-iii",
+      "vendor": "William Optics",
+      "model": "Zenithstar 73 III",
+      "dataSheet": "https://support.williamoptics.com/products/zenithstar-73-iii",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 73,
+      "focalLengthMm": 430,
+      "imageCircleMm": 45,
+      "reducers": [
+        "williamoptics-flat-73a",
+        "williamoptics-flat-73r"
+      ]
+    },
+    {
+      "id": "williamoptics-zenithstar-81-wifd",
+      "vendor": "William Optics",
+      "model": "Zenithstar 81 WIFD",
+      "dataSheet": "https://support.williamoptics.com/products/zenithstar-81-wifd",
+      "checked": "2026-11-16",
+      "type": "refractor",
+      "apertureMm": 81,
+      "focalLengthMm": 559,
+      "imageCircleMm": 45,
+      "reducers": [
+        "williamoptics-flat-6aiii"
+      ]
+    },
+    {
+      "id": "zwo-ff107",
+      "vendor": "ZWO",
+      "model": "FF107 APO",
+      "dataSheet": "https://i.zwoastro.com/wp-content/uploads/2024/04/936f6978342ca2eb70d694ccec72b1c4.pdf",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 107,
+      "focalLengthMm": 749,
+      "imageCircleMm": 44,
+      "reducers": [
+        "zwo-ff107-ff130-07x"
+      ]
+    },
+    {
+      "id": "zwo-ff130",
+      "vendor": "ZWO",
+      "model": "FF130 APO",
+      "dataSheet": "https://i.zwoastro.com/wp-content/uploads/2024/04/e51c9ebdaa8bffb0a4153f72f6cd526b.pdf",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 130,
+      "focalLengthMm": 1000,
+      "imageCircleMm": 60,
+      "reducers": [
+        "zwo-ff107-ff130-07x"
+      ]
+    },
+    {
+      "id": "zwo-ff65",
+      "vendor": "ZWO",
+      "model": "FF65 APO",
+      "dataSheet": "https://i.zwoastro.com/wp-content/uploads/2024/04/42a380dcf821f03fd6030a90d47520bb.pdf",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 65,
+      "focalLengthMm": 416,
+      "imageCircleMm": 44,
+      "reducers": [
+        "zwo-ff65-075x"
+      ]
+    },
+    {
+      "id": "zwo-ff80",
+      "vendor": "ZWO",
+      "model": "FF80 APO",
+      "dataSheet": "https://i.zwoastro.com/wp-content/uploads/2024/04/67348b0ec7fbefafcf2f9517102f967d.pdf",
+      "checked": "2026-11-16",
+      "type": "petzval",
+      "apertureMm": 80,
+      "focalLengthMm": 600,
+      "imageCircleMm": 44,
+      "reducers": [
+        "zwo-ff80-076x"
+      ]
+    },
+    {
+      "id": "celestron-edgehd8",
+      "vendor": "Celestron",
+      "model": "EdgeHD 8",
+      "dataSheet": "https://www.celestron.com/products/edgehd-8-optical-tube-assembly-cge-dovetail",
+      "checked": "2026-11-16",
+      "type": "sct",
+      "apertureMm": 203.2,
+      "focalLengthMm": 2032
+    },
+    {
+      "id": "celestron-edgehd925",
+      "vendor": "Celestron",
+      "model": "EdgeHD 9.25",
+      "dataSheet": "https://www.celestron.com/products/edgehd-925-optical-tube-assembly-cge-dovetail",
+      "checked": "2026-11-16",
+      "type": "sct",
+      "apertureMm": 234.95,
+      "focalLengthMm": 2350
+    },
+    {
+      "id": "celestron-edgehd11",
+      "vendor": "Celestron",
+      "model": "EdgeHD 11",
+      "dataSheet": "https://www.celestron.com/products/edgehd-11-optical-tube-assembly-cge-dovetail",
+      "checked": "2026-11-16",
+      "type": "sct",
+      "apertureMm": 279.4,
+      "focalLengthMm": 2800
+    },
+    {
+      "id": "celestron-edgehd14",
+      "vendor": "Celestron",
+      "model": "EdgeHD 14",
+      "dataSheet": "https://www.celestron.com/products/edgehd-14-optical-tube-assembly-cge-dovetail",
+      "checked": "2026-11-16",
+      "type": "sct",
+      "apertureMm": 356,
+      "focalLengthMm": 3910
+    }
+  ]
+}

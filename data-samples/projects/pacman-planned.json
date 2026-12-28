@@ -1,0 +1,2 @@
+{ "schemaVersion": 1, "name": "pacman-planned", "target": "NGC0281", "state": "planned", "mode": "narrowband",
+  "goals": [ { "filter": "Dual-band", "hours": 10 } ] }

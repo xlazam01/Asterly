@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- The version a published build carries (tools/publish.ps1 names the zip after it; Settings' diagnostics shows it). -->
+    <Version>0.1.0</Version>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- The program icon (#337): the exe in Explorer; the window takes the same file for the taskbar and title bar. Drawn by tools/icon/make-icon.py. -->
+    <ApplicationIcon>Assets\asterly.ico</ApplicationIcon>
+    <!-- Declares Windows 10/11 support, which the native child window of the camera's video needs (see app.manifest). -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <!-- The win-x64 build (tools/publish.ps1) carries only its own VLC files; the package otherwise adds x86 and ARM64 too, about 94 MB zipped. -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' == 'win-x64'">
+    <VlcWindowsX86Enabled>false</VlcWindowsX86Enabled>
+    <VlcWindowsArm64Enabled>false</VlcWindowsArm64Enabled>
+  </PropertyGroup>
+
+  <!-- VLC's module for satellite receivers also takes a camera's rtsp:// address when the camera refuses the stream. It cannot play it, opens
+       UDP ports on every address (a Windows Firewall prompt, #438) and then hangs, so it is left out and the refusal shows at once. -->
+  <ItemGroup>
+    <VlcWindowsX64ExcludeFiles Include="plugins\access\libsatip_plugin.dll" />
+    <VlcWindowsX86ExcludeFiles Include="plugins\access\libsatip_plugin.dll" />
+    <VlcWindowsArm64ExcludeFiles Include="plugins\access\libsatip_plugin.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Planner.Engine\Planner.Engine.csproj" />
+    <ProjectReference Include="..\Planner.Core\Planner.Core.csproj" />
+    <ProjectReference Include="..\Planner.Export.Nina\Planner.Export.Nina.csproj" />
+    <ProjectReference Include="..\Planner.Data\Planner.Data.csproj" />
+    <ProjectReference Include="..\Planner.Weather\Planner.Weather.csproj" />
+    <ProjectReference Include="..\Planner.Sync\Planner.Sync.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The fonts of the interface (SIL Open Font License, the licence files sit beside them): Source Sans 3 for text, Source Serif 4 for headings. -->
+    <AvaloniaResource Include="Assets\Fonts\*.ttf" />
+    <AvaloniaResource Include="Assets\asterly.ico" />
+    <AvaloniaResource Include="Assets\kofi\*.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.22" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.22" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.22" />
+    <!-- The site camera's live RTSP stream (#227, owner 2026-10-31): LibVLC plays it on every system Asterly is meant for. Windows gets
+         the native VLC files from the package; Linux uses the system's libvlc, and a phone or tablet head adds its own package. -->
+    <PackageReference Include="LibVLCSharp.Avalonia" Version="3.10.2" />
+    <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.24" Condition="$([MSBuild]::IsOSPlatform('Windows'))" />
+  </ItemGroup>
+
+</Project>
+
+
+

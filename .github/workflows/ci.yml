@@ -1,0 +1,42 @@
+﻿name: CI
+
+# Runs on GitHub's own Windows runner, and only while the repository is public, where it is free (docs/adr/0004).
+# Never use a self-hosted runner here: a pull request from a stranger would run its code on that PC (#510).
+# The same steps run locally with tools/ci.ps1.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Build
+        run: dotnet build Asterly.sln --configuration Release
+      - name: Test
+        run: dotnet test Asterly.sln --configuration Release --no-build
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: artifacts/screenshots/*.png
+          if-no-files-found: warn
+      - name: Requirement trace check
+        run: dotnet run --project tools/Planner.Trace --configuration Release --no-build

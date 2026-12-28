@@ -1,0 +1,69 @@
+{
+  "version": "2026.11.1",
+  "category": "support",
+  "entries": [
+    {
+      "id": "pegasus-falcon-rotator-v2",
+      "vendor": "Pegasus Astro",
+      "model": "Falcon Rotator v2",
+      "dataSheet": "https://pegasusastro.com/products/falcon-rotator-2/",
+      "checked": "2026-11-16",
+      "type": "rotator"
+    },
+    {
+      "id": "pegasus-focuscube-3-universal",
+      "vendor": "Pegasus Astro",
+      "model": "FocusCube 3 Universal",
+      "dataSheet": "https://pegasusastro.com/products/focuscube-3-universal/",
+      "checked": "2026-11-16",
+      "type": "focuser"
+    },
+    {
+      "id": "pegasus-pocket-powerbox-advance-gen2",
+      "vendor": "Pegasus Astro",
+      "model": "Pocket Powerbox Advance Gen2",
+      "dataSheet": "https://pegasusastro.com/products/pocket-powerbox-advance-gen2/",
+      "checked": "2026-11-16",
+      "type": "powerBox"
+    },
+    {
+      "id": "pegasus-ultimate-powerbox-v3",
+      "vendor": "Pegasus Astro",
+      "model": "Ultimate Powerbox v3",
+      "dataSheet": "https://pegasusastro.com/products/ultimate-powerbox-v3/",
+      "checked": "2026-11-16",
+      "type": "powerBox"
+    },
+    {
+      "id": "primalucelab-sesto-senso-3",
+      "vendor": "PrimaLuceLab",
+      "model": "SESTO SENSO 3",
+      "dataSheet": "https://www.primalucelab.com/sesto-senso/sesto-senso-3-robotic-focusing-motor-for-external-focusers.html",
+      "checked": "2026-11-16",
+      "type": "focuser"
+    },
+    {
+      "id": "zwo-caa",
+      "vendor": "ZWO",
+      "model": "CAA",
+      "dataSheet": "https://www.zwoastro.com/product/camera-angle-adjuster/",
+      "checked": "2026-11-16",
+      "type": "rotator"
+    },
+    {
+      "id": "zwo-eaf",
+      "vendor": "ZWO",
+      "model": "EAF",
+      "dataSheet": "https://www.zwoastro.com/product/eaf/",
+      "checked": "2026-11-16",
+      "type": "focuser"
+    },
+    {
+      "id": "generic-flat-panel",
+      "vendor": "Generic",
+      "model": "Flat panel",
+      "generic": true,
+      "type": "flatPanel"
+    }
+  ]
+}

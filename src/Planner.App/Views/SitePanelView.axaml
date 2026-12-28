@@ -1,0 +1,147 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Planner.App.ViewModels"
+             xmlns:core="using:Planner.Core"
+             xmlns:ctl="using:Planner.App.Controls"
+             x:Class="Planner.App.Views.SitePanelView"
+             x:DataType="vm:MainViewModel">
+  <!-- The Site's right panel (owner, 2026-11-01): this site right now, beside the sky's geometry on the stage. What is acted on first
+       (the pier power, the site camera), then the signals (open sky, sky darkness, tonight and the current target), then the facts with the map. The
+       devices are live while the Site page is shown (#227). -->
+  <UserControl.DataTemplates>
+    <DataTemplate x:DataType="vm:PowerDeviceViewModel">
+      <ctl:CollapsibleCard CardId="{Binding CardId}" Title="{Binding Title}">
+        <StackPanel Spacing="8">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <!-- #379: the device chip (does it answer, how long ago) is one thing; the switch is another, beside it. -->
+            <TextBlock x:Name="PowerChip" Grid.Column="1" Text="{Binding ChipText}" FontWeight="SemiBold" VerticalAlignment="Center"
+                       AutomationProperties.Name="{Binding Chip.Spoken}" />
+          </Grid>
+          <TextBlock x:Name="PowerState" Text="{Binding SwitchWord, StringFormat='Switch: {0}'}" FontWeight="SemiBold" />
+          <TextBlock x:Name="PowerProblem" Text="{Binding State}" TextWrapping="Wrap" Opacity="{DynamicResource AsterlySecondaryOpacity}"
+                     IsVisible="{Binding Chip.IsProblem}" />
+          <TextBlock Text="{Binding Name}" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+          <WrapPanel Orientation="Horizontal">
+            <Button x:Name="PowerOnButton" Content="Switch on" Command="{Binding SwitchOnCommand}" IsVisible="{Binding CanSwitchOn}" Margin="0,0,8,4" />
+            <Button x:Name="PowerOffButton" Content="Switch off" Command="{Binding AskSwitchOffCommand}" IsVisible="{Binding CanSwitchOff}" Margin="0,0,8,4" />
+            <TextBlock Text="Switch the pier off?" VerticalAlignment="Center" FontWeight="SemiBold" IsVisible="{Binding ConfirmingOff}" Margin="0,0,8,4" />
+            <Button x:Name="PowerOffConfirmButton" Content="Switch off" Command="{Binding SwitchOffCommand}" IsVisible="{Binding ConfirmingOff}" Margin="0,0,8,4" />
+            <Button Content="Cancel" Command="{Binding CancelCommand}" IsVisible="{Binding ConfirmingOff}" Margin="0,0,8,4" />
+            <!-- #233: what the output is, its state and since when, the last switch from Asterly. -->
+            <ToggleButton x:Name="PowerDetailsButton" Content="Details" IsChecked="{Binding ShowDetails, Mode=OneWay}"
+                          Command="{Binding ToggleDetailsCommand}" Margin="0,0,8,4" />
+          </WrapPanel>
+          <ItemsControl x:Name="PowerDetails" ItemsSource="{Binding Details}" IsVisible="{Binding ShowDetails}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <TextBlock Text="{Binding}" TextWrapping="Wrap" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </ctl:CollapsibleCard>
+    </DataTemplate>
+
+    <DataTemplate x:DataType="vm:CameraDeviceViewModel">
+      <ctl:CollapsibleCard CardId="site.camera" Title="Site camera">
+        <StackPanel Spacing="8">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <!-- #379: the device chip beside the heading ("● live" while frames arrive); the words say what is wrong or still on its way. -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+              <TextBlock x:Name="CameraState" Text="{Binding State}" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="220" IsVisible="{Binding !IsLive}" />
+              <TextBlock x:Name="CameraChip" Text="{Binding ChipText}" FontWeight="SemiBold" VerticalAlignment="Center" AutomationProperties.Name="{Binding Chip.Spoken}" />
+            </StackPanel>
+          </Grid>
+          <!-- The video is a native window, so nothing is drawn over it: a strip right above the frame holds the move under way. The
+               strip is always there, so a move never changes the card's height. Whether frames arrive is the chip's alone (#429: the
+               mark that stood at the frame's corner said the same as "● live"). -->
+          <StackPanel Spacing="2">
+            <Grid Height="16">
+              <TextBlock x:Name="CameraMoving" Text="{Binding Moving}" VerticalAlignment="Center" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            </Grid>
+            <Border Background="#000000" Height="208"><ctl:CameraLiveView Camera="{Binding}" /></Border>
+          </StackPanel>
+          <ctl:CameraMovePad Camera="{Binding}" IsVisible="{Binding CanMove}" HorizontalAlignment="Center" />
+        </StackPanel>
+      </ctl:CollapsibleCard>
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <StackPanel Spacing="14" IsVisible="{Binding Today.Site, Converter={x:Static ObjectConverters.IsNotNull}}">
+    <ContentControl x:Name="PowerCard" Content="{Binding Today.Devices.Power}"
+                    IsVisible="{Binding Today.Devices.Power, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    <ContentControl x:Name="LightCard" Content="{Binding Today.Devices.Light}"
+                    IsVisible="{Binding Today.Devices.Light, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    <ContentControl x:Name="CameraCard" Content="{Binding Today.Devices.Camera}"
+                    IsVisible="{Binding Today.Devices.Camera, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+    <ctl:CollapsibleCard CardId="site.opensky" Title="Open sky">
+      <StackPanel Spacing="6">
+        <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="12">
+          
+          <TextBlock x:Name="OpenSkyScore" Grid.Column="1" Text="{Binding Today.Site.OpenSky.Value, StringFormat='{}{0} / 10'}" FontWeight="SemiBold" VerticalAlignment="Center" />
+          <ctl:SignalBar Grid.Column="2" Score="{Binding Today.Site.OpenSky.Value}" Level="{Binding Today.Site.OpenSky.Level}" VerticalAlignment="Center" />
+        </Grid>
+        <TextBlock x:Name="OpenSkyText" Text="{Binding Today.Site.OpenSky.Detail}" TextWrapping="Wrap" />
+        <TextBlock x:Name="SectorsText" Text="{Binding Today.Site.SectorsText}" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}" TextWrapping="Wrap" />
+        <ItemsControl x:Name="SiteHistory" ItemsSource="{Binding Today.Site.History}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="core:HorizonOutline">
+              <TextBlock Text="{Binding Text}" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}" TextWrapping="Wrap" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ctl:CollapsibleCard>
+
+    <ctl:CollapsibleCard CardId="site.darkness" Title="Sky darkness">
+      <StackPanel Spacing="6">
+        
+        <ctl:DarknessScaleBar x:Name="SiteDarkness" Scale="{Binding Today.Site.Darkness}"
+                              IsVisible="{Binding Today.Site.Darkness, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <TextBlock x:Name="SiteSkyDarkness" Text="{Binding Today.Site.SkyDarkness}" TextWrapping="Wrap" />
+      </StackPanel>
+    </ctl:CollapsibleCard>
+
+    <!-- The facts with the map of the Site under them, beside the coordinates it shows (owner, 2026-11-01). -->
+    <ctl:CollapsibleCard CardId="site.facts" Title="Site facts and map">
+      <StackPanel Spacing="10">
+      <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="4">
+        <TextBlock Text="Coordinates" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+        <TextBlock x:Name="SiteCoordinates" Grid.Column="1" Text="{Binding Today.Site.Coordinates}" TextWrapping="Wrap" />
+        <TextBlock Grid.Row="1" Text="Elevation" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Today.Site.Elevation}" />
+        <TextBlock Grid.Row="2" Text="Time zone" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Today.Site.TimeZone}" />
+        <TextBlock Grid.Row="3" Text="Pier" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Today.Site.Pier}" />
+        <TextBlock Grid.Row="4" Text="Meridian" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+        <TextBlock x:Name="SiteMeridian" Grid.Row="4" Grid.Column="1" Text="{Binding Today.Site.MeridianText}" />
+        <TextBlock Grid.Row="5" Text="Limit" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+        <TextBlock x:Name="SiteHorizonText" Grid.Row="5" Grid.Column="1" Text="{Binding Today.Site.LimitShort}" />
+        <TextBlock Grid.Row="6" Text="Photo" Opacity="{DynamicResource AsterlySecondaryOpacity}"
+                   IsVisible="{Binding Today.Site.LandscapeText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <TextBlock x:Name="SiteLandscapeText" Grid.Row="6" Grid.Column="1" Text="{Binding Today.Site.LandscapeText}" TextWrapping="Wrap"
+                   IsVisible="{Binding Today.Site.LandscapeText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </Grid>
+
+      <!-- #218: drawn from the local cache; only the tiles in view are asked for, while this page is shown and Asterly is online. -->
+      <DockPanel IsVisible="{Binding Today.Map, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <TextBlock x:Name="MapStatus" DockPanel.Dock="Bottom" Text="{Binding Today.MapStatus}" TextWrapping="Wrap" Margin="0,6,0,0"
+                   IsVisible="{Binding Today.MapStatus, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <Grid>
+          <ctl:SiteMapView x:Name="SiteMapView" Map="{Binding Today.Map}" Paths="{Binding Today.MapPaths}" />
+          <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="6" Spacing="4">
+            <Button x:Name="MapZoomInButton" Content="+" Width="28" Height="28" Padding="0" HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center" Command="{Binding Today.ZoomInCommand}" IsEnabled="{Binding Today.CanZoomIn}"
+                    AutomationProperties.Name="Zoom the map in" />
+            <Button x:Name="MapZoomOutButton" Content="−" Width="28" Height="28" Padding="0" HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center" Command="{Binding Today.ZoomOutCommand}" IsEnabled="{Binding Today.CanZoomOut}"
+                    AutomationProperties.Name="Zoom the map out" />
+          </StackPanel>
+        </Grid>
+      </DockPanel>
+      </StackPanel>
+    </ctl:CollapsibleCard>
+  </StackPanel>
+</UserControl>

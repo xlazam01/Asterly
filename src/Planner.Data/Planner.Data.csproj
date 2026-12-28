@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Planner.Engine\Planner.Engine.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The parts catalogue (#342) ships inside the app; see docs/parts-catalogue.md. -->
+    <EmbeddedResource Include="..\..\catalogue\parts\*.json" LogicalName="parts/%(Filename)%(Extension)" />
+    <!-- The simple NINA template, used when the owner has none (docs/nina-template.md): a file beside the exe, so it can be copied and changed. -->
+    <Content Include="..\..\nina\simple.template.json" Link="nina\simple.template.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

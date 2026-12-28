@@ -1,0 +1,29 @@
+id,partOf,source
+NGC1893,IC0410,OpenNGC note on NGC 1893: NED considers NGC 1893 and IC 410 the same object (the cluster inside the Tadpoles)
+B033,IC0434,OpenNGC note on IC 434: the emission nebula behind the Horsehead (B33); IC0434 is named Horsehead Nebula region (#241)
+NGC2023,IC0434,LBN 954 reflection nebula 15' from IC 434's centre (OpenNGC positions); inside the 90' Horsehead region frame
+IC1283,IC1284,One complex in Sagittarius (IC 1283-4 with NGC 6589-90); centres 8' apart in OpenNGC; IC 1284 has the larger extent
+NGC6589,IC1284,Reflection nebula of the IC 1283-4 complex; OpenNGC note: not IC 1283
+NGC6590,IC1284,Reflection nebula of the IC 1283-4 complex (pair with NGC 6589)
+IC1871,IC1848,HII knot (LBN 669) 48' from IC 1848 inside the Soul Nebula's Sh2-199 extent of 120'
+IC0349,Mel022,Barnard's Merope Nebula: reflection nebulosity of the Pleiades (M45)
+NGC1432,Mel022,Maia Nebula: reflection nebulosity of the Pleiades (M45)
+NGC1435,Mel022,Merope Nebula: reflection nebulosity of the Pleiades (M45)
+NGC1982,NGC1976,M43 (De Mairan's Nebula) is part of the Orion Nebula, 8' from M42's centre
+NGC1973,NGC1977,Part of the Running Man Nebula (NGC 1973-1975-1977)
+NGC1975,NGC1977,Part of the Running Man Nebula (NGC 1973-1975-1977)
+NGC2175,NGC2174,Cluster inside the Monkey Head Nebula; OpenNGC types NGC 2175 Cl+N and names NGC 2174 Monkey Head; both 40'x30' (LBN 854)
+NGC2185,NGC2183,Reflection nebula 3.5' from NGC 2183 inside its 12' extent (OpenNGC positions and sizes)
+NGC2237,NGC2238,Rosette A: part of the Rosette Nebula (C 49)
+NGC2246,NGC2238,Rosette B: part of the Rosette Nebula (C 49)
+NGC2239,NGC2238,The Rosette's central cluster (C 50, NGC 2244 is its duplicate in OpenNGC); 19' from the nebula's centre
+NGC6530,NGC6523,The open cluster inside the Lagoon Nebula (M8)
+IC4703,NGC6611,OpenNGC note on IC 4703: the nebula associated with the open cluster M16 = NGC 6611 (Eagle Nebula)
+NGC6997,NGC7000,Open cluster inside the North America Nebula, 29' from its centre
+NGC6995,NGC6992,Southern knot of the Eastern Veil; OpenNGC gives both the names Eastern Veil, Network Nebula
+NGC0869,C014,h Persei: one half of the Double Cluster (Caldwell 14)
+NGC0884,C014,chi Persei: one half of the Double Cluster (Caldwell 14)
+NGC4039,NGC4038,Antennae Galaxies: one interacting pair under one name in OpenNGC
+NGC4435,NGC4438,The Eyes: OpenNGC note on NGC 4435 and NGC 4438 (one pair under one name)
+NGC4567,NGC4568,Siamese Twins: one interacting pair under one name in OpenNGC
+NGC5195,NGC5194,M51's companion galaxy, 4' from its centre: inside every M51 frame

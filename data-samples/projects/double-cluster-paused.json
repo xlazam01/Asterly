@@ -1,0 +1,2 @@
+{ "schemaVersion": 1, "name": "double-cluster-paused", "target": "NGC0869", "state": "paused",
+  "goals": [ { "filter": "UV-IR cut", "hours": 3 } ], "progress": [ { "filter": "UV-IR cut", "hours": 1, "source": "manual" } ] }

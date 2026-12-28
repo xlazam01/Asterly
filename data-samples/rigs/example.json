@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "name": "example",
+  "scope": { "name": "Example 100 mm refractor", "focalLengthMm": 900 },
+  "camera": {
+    "name": "Example cooled colour camera", "sensorWidthMm": 23.5, "sensorHeightMm": 15.7, "pixelSizeUm": 3.76,
+    "cooled": true, "darks": "none"
+  },
+  "filters": [
+    { "name": "Dual-band", "kind": "narrowband", "role": "dualBand", "flatExposureSec": 3.0 },
+    { "name": "SII-OIII", "kind": "narrowband", "role": "siiOiii", "flatExposureSec": 3.0 },
+    { "name": "L-Pro", "kind": "broadband", "role": "lightPollution", "flatExposureSec": 1.0 },
+    { "name": "UV-IR cut", "kind": "broadband", "role": "uvIrCut", "flatExposureSec": 1.0 }
+  ],
+  "rotator": true,
+  "mount": "german-equatorial",
+  "flatsMethod": "panel"
+}
+
+

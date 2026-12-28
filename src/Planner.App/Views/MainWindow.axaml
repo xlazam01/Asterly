@@ -1,0 +1,475 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Planner.App.ViewModels"
+        xmlns:core="using:Planner.Core"
+        xmlns:views="using:Planner.App.Views"
+        xmlns:ctl="using:Planner.App.Controls"
+        xmlns:app="using:Planner.App"
+        x:Class="Planner.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        RequestedThemeVariant="{Binding ThemeVariant}" FontWeight="{Binding BodyFontWeight}" Background="{DynamicResource AsterlyWindowBrush}"
+        ctl:TextRendering.Mode="{Binding TextRendering}"
+        ExtendClientAreaToDecorationsHint="True" ExtendClientAreaChromeHints="NoChrome" ExtendClientAreaTitleBarHeightHint="-1"
+        Padding="{Binding $self.OffScreenMargin}"
+        Title="Asterly" Icon="/Assets/asterly.ico" Width="1440" Height="900" MinWidth="{Binding MinWindowWidth}" MinHeight="{Binding MinWindowHeight}">
+  <Window.KeyBindings>
+    <KeyBinding Gesture="F5" Command="{Binding RefreshCommand}" />
+    <KeyBinding Gesture="Escape" Command="{Binding CloseSettingsCommand}" />
+    <KeyBinding Gesture="Ctrl+OemPlus" Command="{Binding ZoomCommand}" CommandParameter="in" />
+    <KeyBinding Gesture="Ctrl+Add" Command="{Binding ZoomCommand}" CommandParameter="in" />
+    <KeyBinding Gesture="Ctrl+OemMinus" Command="{Binding ZoomCommand}" CommandParameter="out" />
+    <KeyBinding Gesture="Ctrl+Subtract" Command="{Binding ZoomCommand}" CommandParameter="out" />
+    <KeyBinding Gesture="Ctrl+D0" Command="{Binding ZoomCommand}" CommandParameter="reset" />
+    <KeyBinding Gesture="Ctrl+D1" Command="{Binding SelectStageCommand}" CommandParameter="1" />
+    <KeyBinding Gesture="Ctrl+D2" Command="{Binding SelectStageCommand}" CommandParameter="2" />
+    <KeyBinding Gesture="Ctrl+D3" Command="{Binding SelectStageCommand}" CommandParameter="3" />
+    <KeyBinding Gesture="Ctrl+D4" Command="{Binding SelectStageCommand}" CommandParameter="4" />
+    <KeyBinding Gesture="Ctrl+D5" Command="{Binding SelectStageCommand}" CommandParameter="5" />
+    <KeyBinding Gesture="Ctrl+D6" Command="{Binding SelectStageCommand}" CommandParameter="6" />
+    <KeyBinding Gesture="Ctrl+D7" Command="{Binding SelectStageCommand}" CommandParameter="7" />
+    <KeyBinding Gesture="Ctrl+D8" Command="{Binding SelectStageCommand}" CommandParameter="8" />
+    <KeyBinding Gesture="Ctrl+D9" Command="{Binding SelectStageCommand}" CommandParameter="9" />
+  </Window.KeyBindings>
+  <!-- A frameless window that is maximised reaches past the edge of the screen; OffScreenMargin is the part to keep clear so the status bar stays visible. -->
+  <LayoutTransformControl x:Name="ScaleHost">
+    <LayoutTransformControl.LayoutTransform>
+      <ScaleTransform ScaleX="{Binding UiScale}" ScaleY="{Binding UiScale}" />
+    </LayoutTransformControl.LayoutTransform>
+  <Grid RowDefinitions="*,Auto" ColumnDefinitions="268,*">
+
+    <!-- sidebar: the steps, recent targets or projects, and the account at the bottom left; navy in the light look (docs/adr/0008) -->
+    <ThemeVariantScope Grid.Row="0" Grid.Column="0" RequestedThemeVariant="{Binding SidebarThemeVariant}">
+    <Border Background="{DynamicResource AsterlySidebarBrush}" BorderThickness="0,0,1,0" BorderBrush="{DynamicResource AsterlyRuleBrush}">
+      <DockPanel Margin="12,10,12,10">
+        <Border x:Name="BrandRow" DockPanel.Dock="Top" Padding="4,4,4,8" Background="Transparent" PointerPressed="OnDragRegionPressed">
+          <TextBlock Text="Asterly" FontSize="20" FontWeight="SemiBold" Classes="serif" VerticalAlignment="Center" />
+        </Border>
+
+        <!-- #340, STN-006: the active station, under the name and above the Site and the Rig: like them it sets what every screen shows.
+             The plan, Preflight, Export and Send use it; choosing another makes it active on every screen. The box shows the mark (disc
+             online, square failed, hollow ring off or not checked) and the station; the list says each one's state in words too. -->
+        <StackPanel x:Name="StationRow" DockPanel.Dock="Top" Spacing="2" Margin="4,0,4,8">
+          <TextBlock Text="Station" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+          <Panel>
+            <ComboBox x:Name="StationSelector" ItemsSource="{Binding Stations.Choices}" SelectedItem="{Binding Stations.ActiveChoice}"
+                      HorizontalAlignment="Stretch" VerticalAlignment="Center" FontSize="12" IsVisible="{Binding HasExportStations}"
+                      AutomationProperties.Name="{Binding Stations.ActiveChoice.AccessibleName, StringFormat='Active station: {0}'}">
+              <ComboBox.SelectionBoxItemTemplate>
+                <DataTemplate x:DataType="vm:StationChoice">
+                  <StackPanel Orientation="Horizontal" Spacing="6" AutomationProperties.Name="{Binding AccessibleName}">
+                    <!-- #379: the device chip, a shape and the age of the last check; never hue alone. -->
+                    <TextBlock Text="{Binding ChipText}" VerticalAlignment="Center" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                  </StackPanel>
+                </DataTemplate>
+              </ComboBox.SelectionBoxItemTemplate>
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:StationChoice">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" AutomationProperties.Name="{Binding AccessibleName}">
+                    <TextBlock Text="{Binding ChipText}" VerticalAlignment="Center" FontWeight="SemiBold" />
+                    <StackPanel Grid.Column="1">
+                      <TextBlock Text="{Binding Label}" />
+                      <TextBlock Text="{Binding State}" FontSize="11" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+                    </StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <Button x:Name="StationSetUpButton" Command="{Binding OpenStationsSettingsCommand}" HorizontalAlignment="Stretch" VerticalAlignment="Center" FontSize="12"
+                    IsVisible="{Binding !HasExportStations}" AutomationProperties.Name="Station: not set up. Opens Stations in Settings.">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <ctl:SignalMark Level="{x:Null}" Width="12" Height="12" VerticalAlignment="Center" />
+                <TextBlock Text="No station" />
+              </StackPanel>
+            </Button>
+          </Panel>
+        </StackPanel>
+
+        <!-- #385: Site and Rig side by side, label above each, the boxes sharing the width so the right edge is the one of Station and Night. -->
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,*" ColumnSpacing="8" Margin="4,0,4,10" x:Name="SiteRigRow">
+          <StackPanel Spacing="2">
+            <TextBlock Text="Site" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            <ComboBox x:Name="SiteChoice" ItemsSource="{Binding Sites}" SelectedItem="{Binding SelectedSite}" HorizontalAlignment="Stretch" FontSize="12" AutomationProperties.Name="Site: where you observe" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="2">
+            <TextBlock Text="Rig" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+            <ComboBox x:Name="RigChoice" ItemsSource="{Binding RigChoices}" SelectedItem="{Binding SelectedRig}" HorizontalAlignment="Stretch" FontSize="12" AutomationProperties.Name="Rig" />
+          </StackPanel>
+        </Grid>
+
+        <!-- The night to plan and the current target sit with the Site and the Rig: together they say what every stage shows. -->
+        <StackPanel x:Name="NightRow" DockPanel.Dock="Top" Spacing="4" Margin="4,0,4,12">
+          <TextBlock Text="Night" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+          <DatePicker x:Name="DateChoice" SelectedDate="{Binding SelectedDate}" HorizontalAlignment="Stretch" MinWidth="0" FontSize="12">
+            <DatePicker.Styles>
+              <!-- #92: the picker's own button is named after its layout grid otherwise. -->
+              <Style Selector="DatePicker /template/ Button#PART_FlyoutButton">
+                <Setter Property="AutomationProperties.Name" Value="Night to plan: choose a date" />
+              </Style>
+            </DatePicker.Styles>
+          </DatePicker>
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="4">
+            <Button x:Name="PreviousNightButton" Grid.Column="0" Content="&#x25C2;" Width="28" Command="{Binding PreviousNightCommand}" AutomationProperties.Name="Previous night" />
+            <Button x:Name="TonightButton" Grid.Column="1" Content="Tonight" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Command="{Binding TonightCommand}" />
+            <Button x:Name="NextNightButton" Grid.Column="2" Content="&#x25B8;" Width="28" Command="{Binding NextNightCommand}" AutomationProperties.Name="Next night" />
+          </Grid>
+          <!-- #124: the current target on every stage; it opens the target on Pick. Always shown (#186), so the rail below never moves. -->
+          <TextBlock Text="Target" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" Margin="0,6,0,0" />
+          <Button x:Name="CurrentTargetChip" Command="{Binding OpenCurrentTargetCommand}" Padding="10,2" HorizontalAlignment="Stretch"
+                  BorderThickness="1" BorderBrush="{DynamicResource AsterlyLineBrush}" CornerRadius="14"
+                  IsEnabled="{Binding HasCurrentTarget}"
+                  AutomationProperties.Name="{Binding CurrentTargetText, StringFormat='Current target: {0}'}">
+            <TextBlock Text="{Binding CurrentTargetText}" FontSize="12" TextTrimming="CharacterEllipsis" />
+          </Button>
+        </StackPanel>
+
+        <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,*,Auto,Auto,Auto" Margin="0,10,0,0" x:Name="AccountRow">
+          <!-- #397: the avatar opens Sync (the account is the sync's), like the mark beside it. -->
+          <Button x:Name="AvatarButton" Grid.Column="0" Width="32" Height="32" Padding="0" CornerRadius="16" VerticalAlignment="Top" BorderThickness="1" BorderBrush="{DynamicResource AsterlyRuleBrush}"
+                  Background="Transparent" Command="{Binding OpenSyncSettingsCommand}" AutomationProperties.Name="{Binding UserName, StringFormat='{}{0}: open Sync'}">
+            <TextBlock Text="{Binding UserInitials}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" />
+          </Button>
+          <TextBlock Grid.Column="1" Text="{Binding UserName}" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+          <!-- SYNC-022: the sync mark, on every page once sync is set up. A shape (disc, triangle, square, ring), never hue alone;
+               the word is its name and is said in full on the Sync tab it opens. -->
+          <Button x:Name="SyncMarkButton" Grid.Column="2" Width="32" Height="32" Padding="0" Background="Transparent" BorderThickness="0"
+                  IsVisible="{Binding ShowSyncMark}" Command="{Binding OpenSyncSettingsCommand}"
+                  AutomationProperties.Name="{Binding SyncMarkWord}">
+            <ctl:SignalMark Level="{Binding SyncMarkLevel}" Width="12" Height="12" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Button>
+          <!-- #428: the Ko-fi cup, quiet in the account corner on every page; the same link as Settings, About. No banner, no badge, no count. -->
+          <Button x:Name="SupportButton" Grid.Column="3" Width="32" Height="32" Padding="0" Background="Transparent" BorderThickness="0"
+                  Command="{Binding OpenSupportCommand}" AutomationProperties.Name="{x:Static app:About.SupportText}" ToolTip.Tip="{x:Static app:About.SupportText}">
+            <PathIcon Width="16" Height="16" Data="M2,21H20V19H2M20,8H18V5H20M20,3H4V13A4,4 0 0,0 8,17H14A4,4 0 0,0 18,13V10H20A2,2 0 0,0 22,8V5C22,3.89 21.1,3 20,3Z" />
+          </Button>
+          <Button x:Name="SettingsButton" Grid.Column="4" Width="36" Height="32" Padding="0" Background="Transparent" BorderThickness="0"
+                  Command="{Binding OpenSettingsCommand}" AutomationProperties.Name="Settings">
+            <Panel>
+            <PathIcon Width="18" Height="18" Data="M12 15.5A3.5 3.5 0 0 1 8.5 12A3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5a3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97c0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65A.488.488 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1c0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.08.73 1.69.98l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66Z" />
+            <!-- A filled disc: a shape and a place, not a colour, so it reads in night mode too. -->
+            <Ellipse x:Name="SettingsUnsavedDot" Width="9" Height="9" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-4,-5,0"
+                     Fill="{Binding $parent[Button].Foreground}" IsVisible="{Binding HasUnsavedSettings}"
+                     AutomationProperties.Name="Settings has changes that are not saved" />
+            </Panel>
+          </Button>
+        </Grid>
+
+        <!-- The rail (ADR 0006): Today with its four pages indented under it, then Pick, a label with its two pages, Targets and Projects. -->
+        <ListBox x:Name="StageRail" DockPanel.Dock="Top" ItemsSource="{Binding Rail}" SelectedItem="{Binding StageSelection}">
+          <ListBox.Styles>
+            <Style Selector="ListBoxItem" x:DataType="vm:StageViewModel">
+              <Setter Property="IsVisible" Value="{Binding IsInRail}" />
+              <!-- #186: tighter than the theme's 12,9,12,12, so the whole rail fits the smallest window. -->
+              <Setter Property="Padding" Value="10,2" />
+              <Setter Property="MinHeight" Value="0" />
+              <Setter Property="AutomationProperties.Name" Value="{Binding Label}" />
+            </Style>
+            <!-- The selected stage gets its mark and a bold label; hover only a faint fill, so the two never look alike (#106). -->
+            <Style Selector="ListBoxItem:selected TextBlock#StageLabel">
+              <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+          </ListBox.Styles>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:StageViewModel">
+              <StackPanel>
+                <TextBlock x:Name="StageGroupLabel" Text="{Binding GroupLabel}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" Margin="4,2,0,2"
+                           IsVisible="{Binding GroupLabel, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <Grid ColumnDefinitions="16,*" Margin="{Binding Indent}">
+                  <TextBlock x:Name="StageMark" Grid.Column="0" Text="&#x203A;" FontWeight="Bold" Padding="4,4,0,4"
+                             IsVisible="{Binding $parent[ListBoxItem].IsSelected}" />
+                  <TextBlock x:Name="StageLabel" Grid.Column="1" Text="{Binding Label}" Padding="2,4" />
+                </Grid>
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- The time column is named in the heading, so "1.5 h" reads as the target's usable time on the planned night. -->
+        <DockPanel DockPanel.Dock="Top" Margin="6,16,6,4">
+          <TextBlock x:Name="SidebarHoursHeading" DockPanel.Dock="Right" Text="{Binding SidebarHoursHeading}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+          <TextBlock Text="{Binding SidebarHeading}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+        </DockPanel>
+        <TextBlock x:Name="SidebarEmpty" DockPanel.Dock="Top" Text="{Binding SidebarEmptyText}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" Margin="6,0,6,0" TextWrapping="Wrap"
+                   IsVisible="{Binding !SidebarItems.Count}" />
+        <ScrollViewer>
+          <ItemsControl x:Name="SidebarList" ItemsSource="{Binding SidebarItems}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:MainViewModel+SidebarItem">
+                <Button Command="{Binding Open}" AutomationProperties.Name="{Binding Spoken}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="6,4" Margin="0,1" CornerRadius="4"
+                        Classes.chosen="{Binding IsSelected}">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Grid.Column="0" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="1" Text="{Binding Detail}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                  </Grid>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+    </ThemeVariantScope>
+
+    <!-- main: the top strip (also the window's drag area), the stage, and on Today the right panel -->
+    <DockPanel Grid.Row="0" Grid.Column="1">
+      <Border x:Name="HeaderStrip" DockPanel.Dock="Top" Padding="16,6,0,6" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource AsterlyRuleBrush}"
+              Background="Transparent" PointerPressed="OnDragRegionPressed" DoubleTapped="OnDragRegionDoubleTapped">
+        <!-- #81: the title takes what is left and trims; the controls hang off the right edge in one row, so no stage moves them. -->
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+          <TextBlock Grid.Column="0" Text="{Binding HeaderTitle}" FontWeight="SemiBold" FontSize="15" Classes="serif" VerticalAlignment="Center"
+                     TextTrimming="CharacterEllipsis" MaxWidth="320" />
+          <!-- Tonight's favourability in the top bar, right after the title (owner, 2026-11-29): in view on every page (owner, 2026-11-29), so the right
+               panel keeps room for the satellite and The night while working with the keogram. Each chip is the signal's name and score
+               with a strip of ten cells under it (fill and number, not hue alone); a click opens its detail (no tooltips, #411). Clipped,
+               never wrapped, so the bar keeps its height in a narrow window. -->
+          <ItemsControl x:Name="TitleSignals" Grid.Column="1" ItemsSource="{Binding Signals}"
+                        Margin="16,0,0,0" VerticalAlignment="Center" ClipToBounds="True"
+                        AutomationProperties.Name="{Binding FavourabilityTitle}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="6" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="core:TrafficScore">
+                <Button Classes="signalChip" Padding="8,3" Background="Transparent" BorderThickness="1" BorderBrush="{DynamicResource AsterlyRuleBrush}"
+                        CornerRadius="4" AutomationProperties.Name="{Binding Label}">
+                  <StackPanel Spacing="3">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                      <TextBlock Text="{Binding Label}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}" VerticalAlignment="Center" />
+                      <TextBlock Text="{Binding Value, TargetNullValue='-'}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <ctl:SignalStrip Score="{Binding Value}" Level="{Binding Level}" HorizontalAlignment="Stretch" />
+                  </StackPanel>
+                  <Button.Flyout>
+                    <Flyout Placement="BottomEdgeAlignedLeft">
+                      <StackPanel Spacing="6" MaxWidth="320">
+                        <TextBlock FontWeight="SemiBold">
+                          <Run Text="{Binding Label}" /><Run Text="  " /><Run Text="{Binding Value, StringFormat='{}{0} / 10', TargetNullValue='-'}" />
+                        </TextBlock>
+                        <ctl:SignalBar Score="{Binding Value}" Level="{Binding Level}" Width="240" HorizontalAlignment="Left" />
+                        <TextBlock Text="{Binding Detail}" FontSize="12" TextWrapping="Wrap" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+                      </StackPanel>
+                    </Flyout>
+                  </Button.Flyout>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <!-- No Refresh button: the forecast is asked again every 30 minutes (#73), and F5 plans again at once. -->
+          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" Margin="12,0">
+            <!-- The look beside Night mode (docs/adr/0008): Dark by default or Light; night mode takes over while it is on. -->
+            <ComboBox x:Name="LookChoice" ItemsSource="{Binding LookChoices}" SelectedItem="{Binding Look}" IsVisible="{Binding !IsNightMode}"
+                      MinWidth="92" VerticalAlignment="Center" />
+            <CheckBox x:Name="NightChoice" Content="Night mode" IsChecked="{Binding IsNightMode}" VerticalAlignment="Center" />
+            <CheckBox x:Name="ProChoice" Content="Pro" IsChecked="{Binding IsProMode}" VerticalAlignment="Center" />
+          </StackPanel>
+          <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Top">
+            <Button x:Name="MinimizeButton" Content="&#x2013;" Width="44" Height="32" Click="OnMinimize" Background="Transparent" BorderThickness="0" />
+            <Button x:Name="MaximizeButton" Content="&#x25A2;" Width="44" Height="32" Click="OnMaximize" Background="Transparent" BorderThickness="0" />
+            <Button x:Name="CloseButton" Content="&#x2715;" Width="44" Height="32" Click="OnClose" Background="Transparent" BorderThickness="0" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Always 3 px tall, so showing the bar while a plan is made moves nothing below it. -->
+      <Panel DockPanel.Dock="Top" Height="3">
+        <ProgressBar x:Name="PlanningBar" IsIndeterminate="True" MinHeight="3" Height="3" IsVisible="{Binding IsBusy}"
+                     AutomationProperties.Name="Planning" />
+      </Panel>
+
+      <TextBlock x:Name="ErrorBanner" DockPanel.Dock="Top" Margin="16,8" TextWrapping="Wrap" Classes="error" ctl:TextRendering.Mode="Antialias"
+                 Text="{Binding ErrorMessage, StringFormat='Error: {0}'}"
+                 IsVisible="{Binding ErrorMessage, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+      <!-- The page and, over its top edge, the framing question (#440). -->
+      <Panel x:Name="PageLayer">
+      <!-- #121: the right panel takes 36 % of the width between 340 and 460 px, so a narrow window keeps room for the stage. -->
+      <ctl:AdaptiveSplit x:Name="StageSplit" SideShare="0.36" SideMin="340" SideMax="460" Gap="0">
+      <Grid x:Name="StageArea" Margin="16,8,16,12" Opacity="{Binding IsBusy, Converter={x:Static vm:MainViewModel.BusyOpacity}}">
+        <views:ConditionsView IsVisible="{Binding ShowConditions}" />
+        <views:WeatherView IsVisible="{Binding ShowWeather}" />
+        <views:SkyView IsVisible="{Binding ShowSky}" />
+        <views:SiteView IsVisible="{Binding ShowSite}" />
+        <views:PickView IsVisible="{Binding ShowList}" />
+        <TextBlock x:Name="StagePlaceholder" Text="{Binding PlaceholderText}" IsVisible="{Binding ShowPlaceholder}"
+                   Margin="16" TextWrapping="Wrap" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+        <Border x:Name="SettingsPage" IsVisible="{Binding IsSettingsOpen}">
+          <views:SettingsView DataContext="{Binding Settings}" />
+        </Border>
+      </Grid>
+      <!-- The right panel: Today's favourability and night. On Site the site right now is the right column inside SiteView (#386), so it is not here. -->
+      <Border x:Name="RightPanel" BorderThickness="1,0,0,0" BorderBrush="{DynamicResource AsterlyRuleBrush}"
+              IsVisible="{Binding ShowRightPanel}" Opacity="{Binding IsBusy, Converter={x:Static vm:MainViewModel.BusyOpacity}}">
+        <ScrollViewer>
+          <Panel>
+          <StackPanel Margin="14,12,14,12" Spacing="14" IsVisible="{Binding ShowConditions}">
+            <TextBlock x:Name="CustomThresholdsText" Text="{Binding CustomThresholdsNote}" Classes="warning" ctl:TextRendering.Mode="Antialias" TextWrapping="Wrap"
+                       IsVisible="{Binding CustomThresholdsNote, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <!-- #457: the last three hours from the satellite round the Site, and the satellite's cloud now against the forecast. In Today's
+                 right panel under the favourability (owner, 2026-11-29): it tells what the sky is doing now, beside its Sky now signal. -->
+            <ctl:CollapsibleCard CardId="today.satellite" Title="Satellite" When="{Binding Satellite.IsAvailable}">
+              <StackPanel Spacing="8">
+                <!-- The panel is narrow: the choices wrap, and the slider takes a row of its own. -->
+                <WrapPanel ItemSpacing="8" LineSpacing="6">
+                  <ToggleButton x:Name="SatelliteGeoColour" Content="GeoColour" IsChecked="{Binding Satellite.IsGeoColour, Mode=OneWay}"
+                                Command="{Binding Satellite.ChooseLayerCommand}" CommandParameter="geocolour" />
+                  <ToggleButton x:Name="SatelliteFog" Content="Low cloud and fog" IsChecked="{Binding Satellite.IsFog, Mode=OneWay}"
+                                Command="{Binding Satellite.ChooseLayerCommand}" CommandParameter="fog" />
+                  <Button x:Name="SatellitePlay" Content="{Binding Satellite.PlayLabel}" Command="{Binding Satellite.PlayCommand}" MinWidth="72" />
+                </WrapPanel>
+                <Slider x:Name="SatelliteSlider" Minimum="0" Maximum="{Binding Satellite.LastIndex}" Value="{Binding Satellite.Index}"
+                        IsSnapToTickEnabled="True" TickFrequency="1" HorizontalAlignment="Stretch" AutomationProperties.Name="Satellite frame" />
+                <!-- A fixed height (2026-11-29): when it followed the panel's width, the panel's scroll bar coming and going changed the width,
+                     the height and the bar again, and Asterly stopped with "Infinite layout loop detected". The picture fits inside it. -->
+                <ctl:SatelliteLoopView x:Name="SatelliteLoop" Height="280" FramePath="{Binding Satellite.FramePath}" BordersPath="{Binding Satellite.BordersPath}"
+                                       Box="{Binding Satellite.Box}" Label="{Binding Satellite.FrameLabel}" Attribution="{Binding Satellite.Attribution}"
+                                       SiteX="{Binding Satellite.SiteX}" SiteY="{Binding Satellite.SiteY}" />
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" IsVisible="{Binding Satellite.CheckText, Converter={x:Static ObjectConverters.IsNotNull}}">
+                  <ctl:SignalMark Level="{Binding Satellite.CheckLevel}" VerticalAlignment="Top" Margin="0,3,0,0" />
+                  <TextBlock x:Name="SatelliteCheck" Grid.Column="1" Text="{Binding Satellite.CheckText}" FontSize="14" TextWrapping="Wrap" />
+                </Grid>
+                <TextBlock x:Name="SatelliteStatus" Text="{Binding Satellite.Status}" FontSize="12" TextWrapping="Wrap" Opacity="{DynamicResource AsterlySecondaryOpacity}"
+                           IsVisible="{Binding Satellite.Status, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              </StackPanel>
+            </ctl:CollapsibleCard>
+            <ctl:CollapsibleCard CardId="today.night" Title="The night">
+              <StackPanel Spacing="6">
+            
+            <!-- #185: in a narrow panel the bar takes a row of its own under the label and the value, rather than shrinking to a stub. -->
+            <ItemsControl x:Name="TonightTiles" ItemsSource="{Binding Tiles}" Grid.IsSharedSizeScope="True" ctl:Compact.Below="330">
+              <ItemsControl.Styles>
+                <Style Selector="ItemsControl#TonightTiles ctl|GaugeBar.tileBar">
+                  <Setter Property="Grid.Column" Value="2" />
+                </Style>
+                <Style Selector="ItemsControl#TonightTiles.compact ctl|GaugeBar.tileBar">
+                  <Setter Property="Grid.Row" Value="1" />
+                  <Setter Property="Grid.Column" Value="1" />
+                  <Setter Property="Grid.ColumnSpan" Value="4" />
+                  <Setter Property="Margin" Value="0,4,0,0" />
+                </Style>
+              </ItemsControl.Styles>
+              <ItemsControl.ItemTemplate>
+                <!-- Icon, label, the value as a bar against the verdict's limit (#98), and the number with its unit. -->
+                <DataTemplate x:DataType="core:TonightTile">
+                  <!-- The value column is shared by every row, so a long value ("1.0-1.25 arcsec") does not shorten its own bar (#102). -->
+                  <Grid ColumnSpacing="8" Margin="0,4" RowDefinitions="Auto,Auto">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="26" />
+                      <ColumnDefinition Width="96" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" SharedSizeGroup="TileValue" />
+                      <ColumnDefinition Width="Auto" SharedSizeGroup="TileUnit" />
+                    </Grid.ColumnDefinitions>
+                    <ctl:TileIcon Label="{Binding Label}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="{Binding Label}" Opacity="{DynamicResource AsterlySecondaryOpacity}" VerticalAlignment="Center" />
+                    <ctl:GaugeBar Classes="tileBar" Gauge="{Binding Gauge}" VerticalAlignment="Center" />
+                    <!-- The number and its unit in columns of their own, shared by every row: numbers right-aligned, units left-aligned, so both line up. -->
+                    <TextBlock Grid.Column="3" Text="{Binding Value}" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                    <TextBlock Grid.Column="4" Text="{Binding Unit}" Opacity="{DynamicResource AsterlySecondaryOpacity}" VerticalAlignment="Center" MinWidth="44" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+              </StackPanel>
+            </ctl:CollapsibleCard>
+            <ctl:CollapsibleCard CardId="today.outputs" Title="Outputs">
+              <StackPanel Spacing="6">
+            <!-- #397: each file opens its folder with the file selected; the time it was written, and a mark when the plan changed since. -->
+            <ItemsControl x:Name="ExportList" ItemsSource="{Binding RecentOutputs}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:OutputEntry">
+                  <Button Classes="outputRow" Padding="0,2" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch"
+                          Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).OpenOutputCommand}" CommandParameter="{Binding Path}">
+                    <StackPanel>
+                      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <TextBlock Text="{Binding Name}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Grid.Column="1" Text="{Binding Time}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+                      </Grid>
+                      <TextBlock Text="{Binding OlderText}" FontSize="12" FontWeight="SemiBold" IsVisible="{Binding Older}" />
+                    </StackPanel>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="No exports yet." FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" IsVisible="{Binding !RecentExports.Count}" />
+              </StackPanel>
+            </ctl:CollapsibleCard>
+          </StackPanel>
+          </Panel>
+        </ScrollViewer>
+      </Border>
+
+      </ctl:AdaptiveSplit>
+        <!-- #389, #426, #440: another target would replace unsaved framing changes: ask first, on whichever page the switch came from.
+             The question lies over the top of the page (#440), so nothing on the page moves when it appears or goes. -->
+        <Border x:Name="FramingPrompt" ZIndex="10" VerticalAlignment="Top" Margin="16,8,16,0" Padding="12,8" CornerRadius="8" BorderThickness="2"
+                BorderBrush="{DynamicResource AsterlyLineBrush}" Background="{DynamicResource AsterlyWindowBrush}" BoxShadow="0 4 16 0 #80000000"
+                IsVisible="{Binding HasFramingPrompt}">
+          <StackPanel Spacing="6">
+            <TextBlock x:Name="FramingPromptText" Text="{Binding FramingPromptText}" TextWrapping="Wrap" FontWeight="SemiBold" />
+            <WrapPanel ItemSpacing="8" LineSpacing="6">
+              <Button x:Name="FramingPromptSave" Classes="primary" Content="Save" Command="{Binding SaveFramingAndOpenCommand}" />
+              <Button x:Name="FramingPromptDiscard" Content="Discard" Command="{Binding DiscardFramingCommand}" />
+              <Button x:Name="FramingPromptCancel" Content="Cancel" Command="{Binding StayOnFramingCommand}" />
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+        <!-- #447: a newer release, over the top right of the page like the framing question (#440), so nothing on the page moves.
+             Opened only after the main window is there; Later asks again at the next start, Skip stays quiet until a newer version. -->
+        <Border x:Name="UpdatePrompt" ZIndex="11" VerticalAlignment="Top" HorizontalAlignment="Right" MaxWidth="520" Margin="16,8,16,0" Padding="12,10"
+                CornerRadius="8" BorderThickness="2" BorderBrush="{DynamicResource AsterlyLineBrush}" Background="{DynamicResource AsterlyWindowBrush}"
+                BoxShadow="0 4 16 0 #80000000" IsVisible="{Binding Updater.IsOpen, FallbackValue=False}">
+          <StackPanel Spacing="6" DataContext="{Binding Updater}" x:DataType="vm:UpdaterViewModel">
+            <TextBlock x:Name="UpdatePromptTitle" Text="{Binding Title}" TextWrapping="Wrap" FontWeight="SemiBold" />
+            <TextBlock x:Name="UpdatePromptSubtitle" Text="{Binding Subtitle}" TextWrapping="Wrap" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}"
+                       IsVisible="{Binding IsOffer}" />
+            <TextBlock x:Name="UpdatePromptNotes" Text="{Binding Notes}" TextWrapping="Wrap" FontSize="12" MaxHeight="180" IsVisible="{Binding HasNotes}" />
+            <ProgressBar x:Name="UpdatePromptProgress" Minimum="0" Maximum="100" Value="{Binding Progress}" MinHeight="4" Height="4" IsVisible="{Binding IsDownloading}" />
+            <TextBlock x:Name="UpdatePromptMessage" Text="{Binding Message}" TextWrapping="Wrap" IsVisible="{Binding HasMessage}" />
+            <WrapPanel ItemSpacing="8" LineSpacing="6">
+              <Button x:Name="UpdateNowButton" Classes="primary" Content="Update now" Command="{Binding UpdateNowCommand}" IsVisible="{Binding CanUpdateHere}" />
+              <Button x:Name="UpdatePageButton" Classes="primary" Content="Open the release page" Command="{Binding OpenPageCommand}" IsVisible="{Binding ShowOpenPage}" />
+              <Button x:Name="UpdateLaterButton" Content="Later" Command="{Binding LaterCommand}" IsVisible="{Binding IsOffer}" />
+              <Button x:Name="UpdateSkipButton" Content="Skip this version" Command="{Binding SkipCommand}" IsVisible="{Binding IsOffer}" />
+              <Button x:Name="UpdateRestartButton" Classes="primary" Content="Restart and update" Command="{Binding RestartCommand}" IsVisible="{Binding IsReady}" />
+              <Button x:Name="UpdateCloseButton" Content="Close" Command="{Binding CloseCommand}" IsVisible="{Binding CanClose}" />
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+      </Panel>
+    </DockPanel>
+
+    <!-- status bar -->
+    <Border x:Name="StatusBar" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Padding="14,4" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource AsterlyRuleBrush}"
+            Background="{DynamicResource AsterlySidebarBrush}">
+      <Grid ColumnDefinitions="*,Auto">
+        <!-- #182: the forecast credit the services require is docked first, so it always keeps a place (trimmed, with the full text in its
+             tooltip); the statuses then trim in turn instead of running under it or under the right-hand group. -->
+        <DockPanel Grid.Column="0" ClipToBounds="True" Margin="0,0,18,0">
+          <TextBlock x:Name="AttributionText" DockPanel.Dock="Right" Margin="22,0,0,0" MaxWidth="400" Text="{Binding AttributionShort}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}"
+                     TextTrimming="CharacterEllipsis" IsVisible="{Binding AttributionShort, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <!-- #379: the same device chip as the rail (shape and age), then the station and what it said; no tooltip over the bar. -->
+          <Button x:Name="NinaStatusButton" DockPanel.Dock="Left" Margin="0,0,22,0" FontSize="12" Padding="0" Background="Transparent" BorderThickness="0"
+                  Command="{Binding OpenStationsSettingsCommand}" AutomationProperties.Name="{Binding StationBarText}">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <TextBlock x:Name="StationBarChip" Text="{Binding Stations.ActiveChipText, FallbackValue='&#x25CB;'}" FontWeight="SemiBold" />
+              <TextBlock x:Name="StationBarWords" Text="{Binding StationBarWords}" />
+            </StackPanel>
+          </Button>
+          <TextBlock x:Name="WeatherStatusText" DockPanel.Dock="Left" Margin="0,0,22,0" Text="{Binding WeatherStatus}" FontSize="12" TextTrimming="CharacterEllipsis" />
+          <TextBlock x:Name="SeeingStatusText" Text="{Binding SeeingStatus}" FontSize="12" TextTrimming="CharacterEllipsis" />
+        </DockPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="18">
+          <StackPanel x:Name="DarkLeftStatus" Orientation="Horizontal" Spacing="6" IsVisible="{Binding DarkLeft, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <ctl:GaugeBar Gauge="{Binding DarkLeftGauge}" Width="40" VerticalAlignment="Center" />
+            <TextBlock x:Name="DarkLeftText" Text="{Binding DarkLeft.Text}" FontSize="12" />
+          </StackPanel>
+          <TextBlock x:Name="PlanStatusText" Text="{Binding StatusText}" FontSize="12" />
+          <TextBlock Text="{Binding DataStatus}" FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+  </LayoutTransformControl>
+</Window>

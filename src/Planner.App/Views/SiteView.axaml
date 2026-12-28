@@ -1,0 +1,104 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Planner.App.ViewModels"
+             xmlns:core="using:Planner.Core"
+             xmlns:ctl="using:Planner.App.Controls"
+             xmlns:views="using:Planner.App.Views"
+             x:Class="Planner.App.Views.SiteView"
+             x:DataType="vm:MainViewModel">
+  <!-- Today, Site (#109): what this place lets you image. The sky as a dome with tonight's paths and the horizon round the compass
+       (with the Site's Stellarium photo landscape behind them when there is one, older horizons and light domes over them), the open
+       sky as a signal, the sky darkness on the Bortle scale, how long each declination stays above the limit, the year's dark, tonight's
+       cost of the limit for the current and recent targets, and a second Site beside this one. Like Weather and Sky and Moon (owner,
+       2026-10-31): the whole width, no heading of its own and no explanation lines. The location is edited in Settings, Sites (#107). -->
+  <!-- #227: the all-sky camera's picture, live while this page is shown, is the largest thing at the top; power, camera, the signals and
+       the facts are in the Site panel on the right (SitePanelView, owner 2026-11-01). -->
+  <UserControl.DataTemplates>
+    <DataTemplate x:DataType="vm:PictureDeviceViewModel">
+      <ctl:CollapsibleCard CardId="site.allsky" Title="All-sky camera">
+        <!-- #449: the chip and the web page button in one 32 px row, then only the sky circle (488 px), so the card is as tall as the
+             Sky dome's (520 px) beside it. -->
+        <StackPanel Spacing="8">
+          <StackPanel Orientation="Horizontal" Spacing="8" Height="32" HorizontalAlignment="Right">
+            <!-- #379: the device chip, a shape and the age of the last picture; the words only when it does not answer. -->
+            <TextBlock x:Name="AllSkyState" Text="{Binding State}" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="320" IsVisible="{Binding Chip.IsProblem}" />
+            <TextBlock x:Name="AllSkyChip" Text="{Binding ChipText}" FontWeight="SemiBold" VerticalAlignment="Center" AutomationProperties.Name="{Binding Chip.Spoken}" />
+            <Button x:Name="AllSkyWebPage" Content="Open web page" Command="{Binding OpenWebPageCommand}" IsVisible="{Binding HasWebPage}"
+                    VerticalAlignment="Center" AutomationProperties.HelpText="{Binding WebPage}" />
+          </StackPanel>
+          <ctl:DevicePictureView x:Name="AllSkyPicture" Source="{Binding Picture}" Circle="{Binding SkyCircle}" Side="488" HorizontalAlignment="Center" />
+        </StackPanel>
+      </ctl:CollapsibleCard>
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <!-- #386: one scroll for the page; the Site panel is the right column inside it, not a scroller of its own. -->
+  <ScrollViewer>
+    <ctl:AdaptiveSplit x:Name="SitePageSplit" SideShare="0.36" SideMin="340" SideMax="460" Gap="16" Margin="0,0,16,0">
+    <StackPanel Margin="16,8" Spacing="14"
+                IsVisible="{Binding Today.Site, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <!-- #397: a Site with no devices and no Horizon has no tiles and an empty horizon; one line and the way on. -->
+      <Border x:Name="EmptySiteCard" Classes="card" IsVisible="{Binding Today.SiteIsEmpty}">
+        <WrapPanel ItemSpacing="12" LineSpacing="6">
+          <TextBlock x:Name="EmptySiteText" Text="No devices or horizon for this Site" VerticalAlignment="Center" />
+          <Button x:Name="EmptySiteButton" Content="Open Site settings &#x203A;" Command="{Binding Today.OpenLocationsCommand}" />
+        </WrapPanel>
+      </Border>
+
+      <ctl:CardMenu x:Name="SiteCardMenu" />
+      <!-- #449 (owner, 2026-11-21): the all-sky picture, cropped to its sky circle, with the Sky dome and its tracks to its right at the
+           same height, half and half of the row (owner, 2026-11-30); Declination reach under them. Without an all-sky camera the dome stands beside Declination reach as before
+           (SiteSkyRows moves the cards). Under each other when the stage is narrow (the Site panel takes its share). -->
+      <ctl:SiteSkyRows x:Name="SiteSkyRows" Spacing="14"
+                       HasAllSky="{Binding Today.Devices.AllSky, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <ctl:AdaptiveSplit x:Name="SiteDomeSplit" SideShare="0.5" SideMin="552" SideMax="552" Gap="16" StackBelow="1100">
+        <ContentControl x:Name="AllSkyCard" Content="{Binding Today.Devices.AllSky}"
+                        IsVisible="{Binding Today.Devices.AllSky, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+        <ctl:CollapsibleCard x:Name="SiteDomeCard" CardId="site.dome" Title="Sky dome">
+          <ctl:SkyDome x:Name="SiteDome" Width="520" Height="520"
+                       Profile="{Binding Today.Site.Limit}" Landscape="{Binding Today.Site.Landscape}" StripTop="{Binding Today.Site.StripTopDeg}"
+                       Pole="{Binding Today.Site.Pole}" Equator="{Binding Today.Site.Equator}" Marker="{Binding Today.Site.Marker}"
+                       TargetPath="{Binding Today.Site.TargetPath}" MoonPath="{Binding Today.Site.MoonPath}"
+                       History="{Binding Today.Site.History}" LightDomes="{Binding Today.Site.LightDomes}"
+                       AutomationProperties.Name="{Binding Today.Site.Horizon}" />
+        </ctl:CollapsibleCard>
+      </ctl:AdaptiveSplit>
+
+      <Panel x:Name="SiteReachRow">
+        <ctl:CollapsibleCard x:Name="SiteReachCard" CardId="site.reach" Title="Declination reach">
+          <StackPanel Spacing="6">
+            <!-- #388: the declinations that matter are named lines on the chart and the target's hours are on its own line; no sentences. -->
+            <ctl:ReachChart x:Name="SiteReach" Rows="{Binding Today.Site.Reach}" Marker="{Binding Today.Site.Marker}" Ticks="{Binding Today.Site.ReachTicks}" Height="260" />
+          </StackPanel>
+        </ctl:CollapsibleCard>
+      </Panel>
+      </ctl:SiteSkyRows>
+
+      <!-- A second Site (#219) is chosen here and its limit drawn over this one's; tonight's cost card is gone (owner, 2026-11-01). -->
+      <ctl:CollapsibleCard CardId="site.horizon" Title="Horizon">
+        <StackPanel Spacing="8">
+          <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right" IsVisible="{Binding Today.CanCompare}">
+            <TextBlock Text="Compare with" VerticalAlignment="Center" />
+            <ComboBox x:Name="SiteCompareChoice" ItemsSource="{Binding Today.CompareChoices}" SelectedItem="{Binding Today.CompareWith}" MinWidth="160" />
+          </StackPanel>
+          <ctl:HorizonChart x:Name="SiteHorizon" Profile="{Binding Today.Site.Limit}" Minimum="{Binding Today.Site.FlatMinimumDeg}"
+                            Landscape="{Binding Today.Site.Landscape}" StripTop="{Binding Today.Site.StripTopDeg}" Height="260"
+                            History="{Binding Today.Site.History}" LightDomes="{Binding Today.Site.LightDomes}" Comparison="{Binding Today.Comparison}"
+                            AutomationProperties.Name="{Binding Today.Site.Horizon}" />
+        </StackPanel>
+      </ctl:CollapsibleCard>
+
+      <ctl:CollapsibleCard CardId="site.year" Title="Dark through the year" When="{Binding Today.Site.Year, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <StackPanel Spacing="6">
+          
+          <TextBlock x:Name="SiteYearText" Text="{Binding Today.Site.Year.Text}" />
+          <ctl:DarkYearChart x:Name="SiteYear" Year="{Binding Today.Site.Year}" Height="160" />
+        </StackPanel>
+      </ctl:CollapsibleCard>
+
+    </StackPanel>
+    <views:SitePanelView x:Name="SitePanel" Margin="0,8,0,12" />
+    </ctl:AdaptiveSplit>
+  </ScrollViewer>
+</UserControl>

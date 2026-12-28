@@ -87,4 +87,14 @@ public sealed class FirstStartTests : IDisposable
         Assert.Contains(FirstStart.LocalTimeZone(), zones);
         Assert.All(zones, z => Assert.Contains('/', z));
     }
+
+    [Theory]
+    [InlineData("UTC", "Etc/UTC")]
+    [InlineData("Dateline Standard Time", "Etc/GMT+12")]
+    public void A_computer_set_to_UTC_or_a_plain_offset_finds_its_own_zone_in_the_list(string windowsZone, string expected)
+    {
+        var local = TimeZoneInfo.FindSystemTimeZoneById(windowsZone);
+        Assert.Equal(expected, FirstStart.LocalTimeZone(local));
+        Assert.Contains(expected, FirstStart.TimeZones(local));
+    }
 }

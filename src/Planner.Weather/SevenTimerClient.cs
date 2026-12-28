@@ -7,14 +7,14 @@ namespace Planner.Weather;
 
 /// <summary>
 /// Fetches the 7Timer! ASTRO forecast (seeing and transparency, about 3 days) for a Site. The service asks for no key and
-/// allows non-commercial use; it updates four times a day, so an answer is kept for three hours. It is plain HTTP and the
-/// Site's coordinates leave the machine, so the app only calls it when the owner has ticked it.
+/// allows non-commercial use; it updates four times a day, so an answer is kept for three hours. The Site's
+/// coordinates leave the machine, so they go over HTTPS, rounded to about a kilometre, and only when the owner has ticked it.
 /// </summary>
 public sealed class SevenTimerClient : ISeeingSource
 {
     public const string Attribution = "Seeing and transparency forecast from 7Timer! (www.7timer.info), free for non-commercial use, no warranty";
 
-    private const string Endpoint = "http://www.7timer.info/bin/api.pl";
+    private const string Endpoint = "https://www.7timer.info/bin/api.pl";
     private static readonly TimeSpan KeepFor = TimeSpan.FromHours(3);
     private static readonly TimeSpan DefaultTimeout = TimeSpan.FromSeconds(15);
 
@@ -36,9 +36,9 @@ public sealed class SevenTimerClient : ISeeingSource
 
     public async Task<SeeingResult> GetAsync(Site site, CancellationToken cancellationToken = default)
     {
-        // 7Timer! takes coordinates to a thousandth of a degree and rounds anything finer.
-        var latitude = site.LatitudeDeg.ToString("0.000", CultureInfo.InvariantCulture);
-        var longitude = site.LongitudeDeg.ToString("0.000", CultureInfo.InvariantCulture);
+        // A hundredth of a degree, about 1 km: the forecast grid is far coarser, and the exact place stays on this PC.
+        var latitude = site.LatitudeDeg.ToString("0.00", CultureInfo.InvariantCulture);
+        var longitude = site.LongitudeDeg.ToString("0.00", CultureInfo.InvariantCulture);
 
         if (ReadCache(latitude, longitude) is { } cached && cached.FetchedAt + KeepFor > _clock() && TryParse(cached.Body) is { } fresh)
             return new SeeingResult(fresh, null, Attribution, FromCache: true);

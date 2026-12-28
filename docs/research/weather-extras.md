@@ -15,7 +15,7 @@ Source: https://docs.api.met.no/doc/locationforecast/datamodel and https://api.m
 
 Source: http://www.7timer.info/doc.php?lang=en
 
-- Machine-readable: `http://www.7timer.info/bin/api.pl?lon=..&lat=..&product=astro&output=json` (plain HTTP in the documentation). No API key.
+- Machine-readable: `http://www.7timer.info/bin/api.pl?lon=..&lat=..&product=astro&output=json` (plain HTTP in the documentation; the same address answers over HTTPS, which Asterly uses since 2026-12-28). No API key.
 - Gives cloud cover (9 levels), astronomical seeing (8 levels, below 0.5 to above 2.5 arcseconds), transparency (8 levels), lifted index, 10 m wind (8 levels), temperature, humidity warnings, rain/snow chances. Forecast range 3 days; updated four times a day. The time step of ASTRO is not stated in the documentation.
 - Free for non-commercial use. No licence name, rate limit or attribution requirement is stated; the author asks developers to tell them when the data is used. No warranty.
 - Sends the Site's coordinates (rounded to 0.001 degrees) to a third party, so it would be opt-in like the MET Norway forecast.

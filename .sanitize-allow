@@ -16,3 +16,7 @@
 ^src/Planner\.Export\.Nina/NinaApi\.cs:.*such as localhost or 192\.168\.1\.20\.
 ^tests/Planner\.Export\.Nina\.Tests/NinaApiTests\.cs:.*"(http://)?192\.168\.1\.20
 ^tests/Planner\.Core\.Tests/SiteDeviceClientsTests\.cs:.*realm="http-auth@example\.org"
+# The authors' own copyright lines in the licence texts of shipped libraries, which must stay as they are (owner OK, 2026-12-28).
+^licences/CosineKitty\.AstronomyEngine\.txt:.*Copyright \(c\) 2019-2023 Don Cross
+^licences/Tmds\.DBus\.Protocol\.txt:.*Copyright 2006 Alp Toker
+^licences/Tmds\.DBus\.Protocol\.txt:.*Copyright 2016 Tom Deseyn

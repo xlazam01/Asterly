@@ -49,6 +49,8 @@ $licences = Join-Path $out "licences"
 New-Item -ItemType Directory -Force $licences | Out-Null
 Copy-Item "src/Planner.App/Assets/Fonts/OFL-*.txt" $licences
 Copy-Item "docs/third-party.md" (Join-Path $licences "third-party.md")
+# The libraries: their list with versions and sources, and every licence text. Stops when a library that ships has none.
+& (Join-Path $PSScriptRoot "licences.ps1") -App $out
 # Asterly itself is GPL-3.0-or-later (docs/adr/0015): the licence text goes with every binary.
 Copy-Item "LICENSE" (Join-Path $out "LICENSE.txt")
 
@@ -78,7 +80,8 @@ a catalogue of your own elsewhere and set it in Settings > Basic > Catalogue fol
 NINA: the export uses the simple template in the nina folder until you have one of your own. Try the sequence with NINA's simulators first.
 
 Licence: Asterly is free software under the GNU General Public License, version 3 or later (LICENSE.txt). The source is at
-https://github.com/xlazam01/Asterly. The OpenNGC catalogue by Mattia Verga is CC BY-SA 4.0 (catalogue\openngc). Third-party material and its licences: see the licences folder.
+https://github.com/xlazam01/Asterly. The OpenNGC catalogue by Mattia Verga is CC BY-SA 4.0 (catalogue\openngc). Third-party material and its licences: see the licences folder;
+licences\libraries.txt lists every library with its version, licence and source.
 "@ | Set-Content -Encoding utf8 (Join-Path $out "README.txt")
 
 # The simple NINA template comes with the build (Planner.Data.csproj); without it a new user cannot export.

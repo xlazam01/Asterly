@@ -36,9 +36,10 @@ public static class FirstStart
 
     /// <summary>
     /// The IANA time zones this system knows, sorted; a Site file names its zone that way. Windows names one zone per offset, so each is
-    /// turned into the IANA name of every country that uses it (Central Europe gives Europe/Prague, Europe/Budapest, ...).
+    /// turned into the IANA name of every country that uses it (Central Europe gives Europe/Prague, Europe/Budapest, ...). The Etc/ zones are
+    /// left out, except the one this computer is set to (Etc/UTC on an imaging PC that runs on UTC).
     /// </summary>
-    public static IReadOnlyList<string> TimeZones()
+    public static IReadOnlyList<string> TimeZones(TimeZoneInfo? local = null)
     {
         var regions = CultureInfo.GetCultures(CultureTypes.SpecificCultures)
             .Select(c => { try { return new RegionInfo(c.Name).TwoLetterISORegionName; } catch (ArgumentException) { return null; } })
@@ -59,13 +60,14 @@ public static class FirstStart
                     names.Add(iana);
         }
 
-        return names.Where(id => id.Contains('/') && !id.StartsWith("Etc/", StringComparison.Ordinal)).Order(StringComparer.Ordinal).ToList();
+        var own = LocalTimeZone(local);
+        return names.Where(id => id.Contains('/') && !id.StartsWith("Etc/", StringComparison.Ordinal)).Append(own).Distinct().Order(StringComparer.Ordinal).ToList();
     }
 
     /// <summary>This computer's time zone as an IANA name for its region (Europe/Prague in Czechia), or Europe/Prague when it has none.</summary>
-    public static string LocalTimeZone()
+    public static string LocalTimeZone(TimeZoneInfo? local = null)
     {
-        var local = TimeZoneInfo.Local;
+        local ??= TimeZoneInfo.Local;
         if (local.HasIanaId && local.Id.Contains('/'))
             return local.Id;
         string? region = null;

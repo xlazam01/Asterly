@@ -74,7 +74,7 @@ public sealed class SevenTimerTests : IDisposable
 
     [Fact]
     [Trait("Requirement", "COND-006")]
-    public async Task The_request_names_the_application_and_sends_coordinates_rounded_to_a_thousandth_of_a_degree()
+    public async Task The_request_goes_over_https_names_the_application_and_sends_coordinates_rounded_to_a_hundredth_of_a_degree()
     {
         var handler = new FakeHandler { Respond = _ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(Body) } };
 
@@ -82,9 +82,10 @@ public sealed class SevenTimerTests : IDisposable
 
         var request = Assert.Single(handler.Requests);
         Assert.Equal(UserAgent, Assert.Single(request.Headers.GetValues("User-Agent")));
-        Assert.Equal("www.7timer.info", request.RequestUri!.Host);
+        Assert.Equal("https", request.RequestUri!.Scheme);
+        Assert.Equal("www.7timer.info", request.RequestUri.Host);
         Assert.Equal("/bin/api.pl", request.RequestUri.AbsolutePath);
-        Assert.Contains("lon=14.438&lat=50.076&product=astro&output=json", request.RequestUri.Query);
+        Assert.Contains("lon=14.44&lat=50.08&product=astro&output=json", request.RequestUri.Query);
         Assert.NotNull(result.Snapshot);
         Assert.Contains("7Timer", result.Attribution);
     }

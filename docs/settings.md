@@ -8,7 +8,7 @@ What used to be fixed in code or only a start-up argument. Each line shows its d
 - Look (Dark, Light), Site and Rig at start. These apply at once.
 - Forecast sources: MET Norway forecast and 7Timer seeing, both on by default (#96, 2026-10-23). They are used from the start and
   whenever Asterly plans; switching one plans again at once. They live only in Settings (the toolbar boxes are gone), next to a line saying
-  each sends the Site's coordinates (MET Norway rounded to 0.0001 degrees, 7Timer! to 0.001 degrees over plain HTTP).
+  each sends the Site's coordinates (MET Norway rounded to 0.0001 degrees, 7Timer! and Open-Meteo to 0.01 degrees).
   While the app is open, a source that is on is asked again every 30 minutes (#73; not a setting in v1). MET Norway's cached answer is
   used until it expires, as before. The status bar says "updated" (the forecast's issue time) and "checked" (when Asterly last asked). A
   refresh that fails keeps the last good forecast of this session in use and says so; with no earlier answer it is "not available". A

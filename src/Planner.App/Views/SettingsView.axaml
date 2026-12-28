@@ -135,7 +135,7 @@
               <CheckBox x:Name="ModelsOnStartSetting" Content="Other models (Open-Meteo)" IsChecked="{Binding ModelsOnStart}" />
             </StackPanel>
             <TextBlock FontSize="12" Opacity="{DynamicResource AsterlySecondaryOpacity}" TextWrapping="Wrap" IsVisible="{Binding #ForecastInfo.IsChecked}"
-                       Text="Used from the start and whenever Asterly plans; a change applies when saved. Each sends your Site's coordinates: to MET Norway rounded to 0.0001 degrees, to 7Timer! rounded to 0.001 degrees over plain HTTP, to Open-Meteo rounded to 0.01 degrees. The other models are asked only with MET Norway on and only show how far they agree with it; the verdict stays MET Norway's." />
+                       Text="Used from the start and whenever Asterly plans; a change applies when saved. Each sends your Site's coordinates: to MET Norway rounded to 0.0001 degrees, to 7Timer! and Open-Meteo rounded to 0.01 degrees. The other models are asked only with MET Norway on and only show how far they agree with it; the verdict stays MET Norway's." />
           </StackPanel>
         </Grid>
 

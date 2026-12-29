@@ -1,4 +1,4 @@
-# Publishes Asterly as a self-contained Windows build and zips it (#72, docs/try-v1.md).
+# Publishes Asterly as a self-contained Windows build and zips it (#72, docs/releasing.md).
 #   powershell -File tools/publish.ps1              publish, zip, then a new user's first start on that zip (tools/first-start-e2e.ps1)
 #   powershell -File tools/publish.ps1 -NoSmoke     skip that check (no window is opened)
 #   powershell -File tools/publish.ps1 -Version 0.1.1-test   another version than the csproj's (for an updater test, #447)
@@ -65,6 +65,10 @@ Copy-Item -Recurse "catalogue/openngc" $catalogue
 Asterly $version for Windows (x64)
 
 Start Asterly.exe, or Planner.App.exe, in this folder. Nothing needs installing: the .NET runtime is included.
+Windows warns about an unknown publisher, because the app is not signed: choose "More info", then "Run anyway".
+
+What to try first: https://github.com/xlazam01/Asterly/blob/main/docs/try-v1.md
+Report a problem: https://github.com/xlazam01/Asterly/issues/new/choose (public, so leave out coordinates, addresses and passwords)
 
 Data folder: Asterly reads your Sites, Rigs and Projects from a data folder, by default Documents\Asterly; the first start wizard sets
 it, or start Asterly with --data <folder>. Keep it, and every other file of yours, outside this folder: an update replaces this folder

@@ -45,6 +45,8 @@ Get-FileHash Asterly-<version>-win-x64.zip
 
 ## What to look at
 
+[Trying Asterly](docs/try-v1.md) goes through the app page by page. In short:
+
 - Is the order of targets what you would pick yourself? If not, which one is wrong, and why?
 - Are the numbers right for your rig: field of view, usable hours, the Moon?
 - Does the verdict match the sky you got?
@@ -89,7 +91,7 @@ There is no account, no Asterly server and no telemetry. These services are aske
 ## Your files
 
 - Sites, Rigs and Projects are plain JSON files in your data folder, by default `Documents\Asterly`.
-- Settings and saved pictures are in `%LOCALAPPDATA%\Asterly`.
+- Settings are in the same folder. Saved pictures, stations and the log are in `%LOCALAPPDATA%\Asterly`.
 - Passwords are in the Windows Credential Manager.
 
 To remove Asterly, delete the folder you unpacked. Delete the two folders above as well if you do not want to keep your data.

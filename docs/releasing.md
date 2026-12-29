@@ -11,7 +11,8 @@ assets, so every release follows these steps:
    settings (`ASTERLY_LOCAL_FOLDER`). A zip that fails is removed.
 3. Create the GitHub release with the tag `v<version>`, a few lines of release notes (the first eight lines show in the app's question),
    and both files attached under exactly those names. A release without the `.sha256` file is offered with its page only, never
-   installed.
+   installed. The app is not signed, so Windows warns about an unknown publisher at the first start. Say so in the notes, with the way
+   past it: **More info**, then **Run anyway**. The zip's `README.txt` and the README say the same.
 
 The zip holds one folder, `Asterly`, with `Asterly.exe`, `Planner.App.exe`, the runtime, `catalogue/`, `licences/`, `README.txt` and
 `asterly-files.txt`, the list of all these files. The updater moves or deletes a folder only when it holds nothing that is not on its

@@ -102,6 +102,31 @@ public sealed class Zigbee2MqttClientTests
 
     [Theory]
     [Trait("Requirement", "DEV-001")]
+    [InlineData("silent", "did not answer")]
+    [InlineData("hangs up", "closed the connection without an answer")]
+    [InlineData("refuses", "refused the connection")]
+    public async Task Only_a_broker_that_said_no_is_reported_as_refusing(string broker, string expected)
+    {
+        using var listener = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, 0);
+        listener.Start();
+        var port = ((System.Net.IPEndPoint)listener.LocalEndpoint).Port;
+        var asking = new Zigbee2MqttClient(TimeSpan.FromSeconds(broker == "silent" ? 1 : 15)).GetAsync(Light(port), null, CancellationToken.None);
+
+        using var connection = await listener.AcceptTcpClientAsync();
+        if (broker == "hangs up")
+            connection.Close();
+        else if (broker == "refuses")
+        {
+            Assert.True(await connection.GetStream().ReadAsync(new byte[256]) > 0);
+            await connection.GetStream().WriteAsync(new byte[] { 0x20, 0x02, 0x00, 0x03 });   // MQTT CONNACK: server unavailable
+        }
+
+        var failed = await Assert.ThrowsAsync<DeviceException>(() => asking);
+        Assert.Contains(expected, failed.Message);
+    }
+
+    [Theory]
+    [Trait("Requirement", "DEV-001")]
     [InlineData("192.0.2.10", "192.0.2.10", 1883)]
     [InlineData("mqtt://broker.local:1884", "broker.local", 1884)]
     [InlineData("mqtt://broker.local", "broker.local", 1883)]

@@ -242,7 +242,7 @@ public class SiteDevicesAppTests
         var shelly = new FakeShelly();
         var http = new HttpClient(shelly);
         var clients = new SiteDeviceClients(new ShellyClient(http), new PictureFeedClient(http, http), new OnvifClient(http),
-            new MemoryCredentialStore(), new Zigbee2MqttClient(TimeSpan.FromMilliseconds(500)));
+            new MemoryCredentialStore(), new Zigbee2MqttClient(TimeSpan.FromSeconds(2)));   // each silent check takes this long; a loaded machine needs more than 0.5 s to connect
         var power = new PowerDeviceViewModel("home", new SiteDevice(SiteDeviceRole.Power, "Pier power", "Shelly", "192.0.2.131", null, Source.Manual),
             clients) { CheckInterval = Quick };
         var device = new SiteDevice(SiteDeviceRole.Light, "Pier LED", "IKEA LED", $"mqtt://127.0.0.1:{port}", null, Source.Manual,

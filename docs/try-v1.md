@@ -10,7 +10,10 @@ Download, the Windows warning, known limits and what goes over the network are i
 2. The wizard asks for a data folder, your Site, your Rig, which online sources you want, the NINA sky cache (optional) and NINA on this PC
    (optional). Nothing is written before Finish.
    - West longitudes are negative, and so are south latitudes.
-   - Name your filters exactly as in your NINA profile.
+   - Tick the filters you have. If your NINA profile names them differently (for example `Ha 7nm`), enter those names after the first
+     start: in **Settings > Rigs** press **Convert to parts** and **Save**, then in **Settings > Parts > Filter set** fill in **Name on the
+     station** and press **Save part**. The export then uses the names NINA knows. In 0.1.0, press **Convert to parts** a second time if
+     **Save** stays grey.
 3. A small window then checks the data folder, the Site, the star catalogue and the sources you switched on, and opens the main window. If
    something required is missing, it says what and offers a way to fix it.
 
@@ -25,6 +28,10 @@ You can run the wizard again from **Settings > Basic**.
 
 The plan is made again by itself when you change the Site, the Rig or the night, and every 30 minutes while a forecast is on. **F5** plans at
 once, for example after you edited a file in the data folder.
+
+**No target tonight?** On a cloudy night, or one without a clear window, there is nothing to pick, frame or export. Press **Go to** (the next
+good night) on Today, or step to another night with the arrows. If no night of the week is good, untick **MET Norway forecast** in
+**Settings > Basic** and save: the plan then uses darkness, the Moon and the targets alone.
 
 ## Page by page
 

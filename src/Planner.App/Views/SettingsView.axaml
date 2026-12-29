@@ -44,10 +44,10 @@
             <TextBlock Grid.Column="1" Text="{Binding Heading}" TextWrapping="Wrap" FontWeight="SemiBold" />
           </Grid>
           <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="6">
-            <TextBlock TextWrapping="Wrap" VerticalAlignment="Center"><Run Text="This computer: " /><Run Text="{Binding MineText}" /></TextBlock>
-            <Button Grid.Column="1" Classes="primary" Content="Keep this computer's" Command="{Binding KeepMineCommand}" HorizontalAlignment="Stretch" />
-            <TextBlock Grid.Row="1" TextWrapping="Wrap" VerticalAlignment="Center"><Run Text="The repo: " /><Run Text="{Binding TheirsText}" /></TextBlock>
-            <Button Grid.Row="1" Grid.Column="1" Content="Take the repo's" Command="{Binding TakeTheirsCommand}" HorizontalAlignment="Stretch" />
+            <TextBlock TextWrapping="Wrap" VerticalAlignment="Center"><Run Text="{Binding MineLabel, Mode=OneWay}" /><Run Text="{Binding MineText}" /></TextBlock>
+            <Button Grid.Column="1" Classes="primary" Content="{Binding KeepMineText}" Command="{Binding KeepMineCommand}" HorizontalAlignment="Stretch" />
+            <TextBlock Grid.Row="1" TextWrapping="Wrap" VerticalAlignment="Center"><Run Text="{Binding TheirsLabel, Mode=OneWay}" /><Run Text="{Binding TheirsText}" /></TextBlock>
+            <Button Grid.Row="1" Grid.Column="1" Content="{Binding TakeTheirsText}" Command="{Binding TakeTheirsCommand}" HorizontalAlignment="Stretch" />
           </Grid>
         </StackPanel>
       </Border>

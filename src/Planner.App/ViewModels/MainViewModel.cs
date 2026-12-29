@@ -1451,13 +1451,13 @@ public sealed class MainViewModel : ViewModelBase
     private bool SimpleTemplateWorks()
     {
         var path = NinaTemplateFile.SimplePath();
-        if (!StationExport.NeedsTemplate || ExportPreview is not { Problems.Count: > 0 } || !File.Exists(path)
+        if (_selectedPick is null || !StationExport.NeedsTemplate || ExportPreview is not { Problems.Count: > 0 } || !File.Exists(path)
             || NinaTemplateFile.IsSimple(NinaTemplateFile.Inspect(_dataFolder, EffectiveTemplatePath).Path))
             return false;
 
         try
         {
-            StationExport.Build(_result!, ExportFlow.Choose(_result!, _selectedPick!.Id, null, !_includeBackup, _userFlats),
+            StationExport.Build(_result!, ExportFlow.Choose(_result!, _selectedPick.Id, null, !_includeBackup, _userFlats),
                 new ExportInputs(_clock().UtcDateTime, File.ReadAllText(path)));
             return true;
         }
@@ -1595,13 +1595,20 @@ public sealed class MainViewModel : ViewModelBase
     {
         ExportStatus = null;
         _lastExport = null;
+        var none = Array.Empty<string>();
         if (!IsExportStage || _result is null || _selectedPick is null)
         {
-            ExportPreview = null;
+            ExportLanes = null;
+            HasBackupCandidate = false;
+            // Without a target the page says why nothing can be exported, not an empty card with grey buttons.
+            ExportPreview = IsExportStage && _result is not null
+                ? new ExportPreview(none, none, new[] { Picks?.Empty ?? "No target is chosen. Choose one on Targets." })
+                : null;
+            Raise(nameof(ShowExportGoToNight));
             return;
         }
 
-        var none = Array.Empty<string>();
+        Raise(nameof(ShowExportGoToNight));
         // What would be exported, said first and even without a template (#87).
         try
         {
@@ -3217,6 +3224,7 @@ public sealed class MainViewModel : ViewModelBase
         // #381: with no target the dead end gets a way out, a button to the next good night of the week.
         _nextGoodNight = BestPicks.Count > 0 ? null : Tonight.NextGoodNightRow(WeekScreen.From(_result), _result.Plan.Night.Night.LocalDate);
         Raise(nameof(HasNextGoodNight));
+        Raise(nameof(ShowExportGoToNight));
         Raise(nameof(NextGoodNightText));
         Raise(nameof(ShowTargetsGoToNight));
         NoTargetsNote = BestPicks.Count > 0
@@ -3263,6 +3271,9 @@ public sealed class MainViewModel : ViewModelBase
 
     /// <summary>The empty Targets page shows the same button; a filter that merely hides every row of a night with targets does not.</summary>
     public bool ShowTargetsGoToNight => HasNextGoodNight && Picks?.Empty is not null;
+
+    /// <summary>The same way out on Export when the night has no target to export.</summary>
+    public bool ShowExportGoToNight => HasNextGoodNight && _selectedPick is null;
 
     public AsyncRelayCommand GoToNextGoodNightCommand => _goToNextGoodNight ??= new AsyncRelayCommand(() =>
         _nextGoodNight is { } night ? PlanNightAsync(night.Date) : Task.CompletedTask);

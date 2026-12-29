@@ -226,7 +226,7 @@ public sealed class RigEditorViewModel : ViewModelBase, IProfileEditor
     /// <summary>Reads the part files again after the Parts tab changed one: the pickers list them and the values shown are the part's own.</summary>
     public void RefreshParts()
     {
-        RefreshPartChoices();
+        RefreshPartChoices(keepUnsaved: IsDirty);
         if (!IsDirty && _selected is not null)
             Load(_selected);
         else
@@ -287,7 +287,7 @@ public sealed class RigEditorViewModel : ViewModelBase, IProfileEditor
                 _sections[kind].Name = display;
             if (kind == PartKind.Rotator)
                 RotatorName = display;
-            SetPartValue(kind, file);
+            SetNewPart(kind, file);
             made.Add($"{PartWord(kind)} {file}");
         }
 
@@ -316,7 +316,8 @@ public sealed class RigEditorViewModel : ViewModelBase, IProfileEditor
 
     public bool HasRotatorPart => _parts[PartKind.Rotator].Length > 0;
 
-    private void RefreshPartChoices()
+    /// <param name="keepUnsaved">Keeps a part this form will write on the next save in its list, although it has no file yet.</param>
+    private void RefreshPartChoices(bool keepUnsaved = false)
     {
         // A list with the same items keeps its instance and raises nothing: a dropdown given a new ItemsSource keeps its old selection and
         // writes it back to the Rig, which put the rail Rig's parts into a new Rig (#391).
@@ -324,15 +325,35 @@ public sealed class RigEditorViewModel : ViewModelBase, IProfileEditor
         foreach (var kind in Enum.GetValues<PartKind>())
         {
             var list = new[] { "" }.Concat(EquipmentLibrary.Names(_dataFolder, kind)).ToList();
+            if (keepUnsaved && !list.Contains(_parts[kind]))
+                list.Add(_parts[kind]);
             if (_partChoices.TryGetValue(kind, out var old) && old.SequenceEqual(list))
                 continue;
             _partChoices[kind] = list;
             changed = true;
         }
 
-        if (!changed)
-            return;
+        if (changed)
+            RaisePartChoices();
+    }
 
+    /// <summary>
+    /// Chooses a part that is written by the next save. Its name goes into the dropdown's list first: a dropdown given a selection it does
+    /// not list clears it and writes that back, which undid "Convert to parts" on the open page.
+    /// </summary>
+    private void SetNewPart(PartKind kind, string file)
+    {
+        if (!_partChoices[kind].Contains(file))
+        {
+            _partChoices[kind] = _partChoices[kind].Append(file).ToList();
+            RaisePartChoices();
+        }
+
+        SetPartValue(kind, file);
+    }
+
+    private void RaisePartChoices()
+    {
         Raise(nameof(ScopeParts));
         Raise(nameof(CameraParts));
         Raise(nameof(FilterSetParts));
@@ -554,7 +575,7 @@ public sealed class RigEditorViewModel : ViewModelBase, IProfileEditor
             return;
         }
 
-        SetPartValue(kind, file);
+        SetNewPart(kind, file);
         Message = $"The {PartWord(kind)} will be kept as the part {file} when you save; other Rigs can then use it.";
     }
 

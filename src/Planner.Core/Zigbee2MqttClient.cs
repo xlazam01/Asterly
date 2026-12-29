@@ -83,6 +83,13 @@ public sealed class Zigbee2MqttClient(TimeSpan? timeout = null)
         {
             throw new DeviceException($"{topic} did not answer on {host} within {_timeout.TotalSeconds:0} s.");
         }
+        catch (MQTTnet.Adapter.MqttConnectingFailedException ex) when (ex.Result is null)
+        {
+            // The broker took the connection but sent no reply: too slow, or it hung up. That is not a refusal.
+            throw new DeviceException(limit.IsCancellationRequested
+                ? $"The broker {host}:{port} did not answer within {_timeout.TotalSeconds:0} s."
+                : $"The broker {host}:{port} closed the connection without an answer.", ex);
+        }
         catch (MQTTnet.Adapter.MqttConnectingFailedException ex)
         {
             throw new DeviceException(ex.ResultCode is MqttClientConnectResultCode.BadUserNameOrPassword or MqttClientConnectResultCode.NotAuthorized

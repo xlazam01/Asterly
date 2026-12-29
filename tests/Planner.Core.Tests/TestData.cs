@@ -58,10 +58,25 @@ public sealed class TestData : IDisposable
         return Catalogue;
     }
 
+    /// <summary>
+    /// The app may still read the catalogue in the background when a test ends (the picture prefetch after a new survey), and Windows
+    /// deletes no open file. So the clean-up tries again for a while; a file that stays open still fails the test.
+    /// </summary>
     public void Dispose()
     {
-        if (Directory.Exists(Folder))
-            Directory.Delete(Folder, recursive: true);
+        var waited = System.Diagnostics.Stopwatch.StartNew();
+        while (Directory.Exists(Folder))
+        {
+            try
+            {
+                Directory.Delete(Folder, recursive: true);
+                return;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException && waited.Elapsed < TimeSpan.FromSeconds(10))
+            {
+                Thread.Sleep(50);
+            }
+        }
     }
 }
 

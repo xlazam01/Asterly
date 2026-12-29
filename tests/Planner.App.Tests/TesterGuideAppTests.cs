@@ -147,4 +147,133 @@ public sealed class TesterGuideAppTests : IDisposable
         Assert.False(editor.HasSyncChoice);
         Assert.Equal(310, SiteFile.Load(_data.Folder, "home").ElevationM);
     }
+
+    // ---- a Rig file edited outside Settings -------------------------------------------------------------------------
+
+    private string RigPath => Path.Combine(_data.Folder, "rigs", "main.json");
+
+    private string ScopePartPath => EquipmentLibrary.PathOf(_data.Folder, PartKind.Scope, "tube");
+
+    private void EditRigFile(double focalLength)
+    {
+        var root = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(RigPath))!;
+        root["scope"]!["focalLengthMm"] = focalLength;
+        File.WriteAllText(RigPath, root.ToJsonString());
+    }
+
+    /// <summary>The Rig's telescope becomes the part "tube" with this focal length.</summary>
+    private void WriteScopePart(double focalLength)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(ScopePartPath)!);
+        File.WriteAllText(ScopePartPath, $$"""{ "schemaVersion": 1, "name": "Tube", "focalLengthMm": {{focalLength}} }""");
+        var root = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(RigPath))!;
+        root["scope"] = new System.Text.Json.Nodes.JsonObject { ["part"] = "tube" };
+        File.WriteAllText(RigPath, root.ToJsonString());
+    }
+
+    [Fact]
+    [Trait("Requirement", "DATA-009")]
+    public void The_Rigs_tab_reads_a_file_edited_outside_the_app_again()
+    {
+        var model = Create();
+        var editor = model.Settings.RigEditor;
+
+        EditRigFile(612);
+        model.IsSettingsOpen = true;
+        Assert.Equal("612", editor.FocalLength);
+
+        EditRigFile(613);
+        model.Settings.SelectedTab = "Rigs";
+        Assert.Equal("613", editor.FocalLength);
+        Assert.False(model.Settings.HasChanges);
+    }
+
+    [Fact]
+    [Trait("Requirement", "DATA-009")]
+    public void Save_asks_before_it_writes_over_a_Rig_file_edited_outside_the_app()
+    {
+        var model = Create();
+        model.IsSettingsOpen = true;
+        model.Settings.SelectedTab = "Rigs";
+        var editor = model.Settings.RigEditor;
+        editor.LightGain = "77";
+        EditRigFile(612);
+
+        model.Settings.SaveCommand.Execute(null);
+
+        Assert.Equal(612, RigFile.Load(_data.Folder, "main").Scope.FocalLengthMm);   // nothing was written
+        Assert.StartsWith("Rigs: not saved. ", Assert.Single(model.Settings.SaveResults).Text);
+        Assert.Contains("outside Settings", editor.SyncChoice!.Heading);
+        Assert.Equal("77", editor.LightGain);
+
+        editor.SyncChoice.TakeTheirsCommand.Execute(null);
+        Assert.Equal(("612", ""), (editor.FocalLength, editor.LightGain));
+        Assert.False(model.Settings.HasChanges);
+    }
+
+    [Fact]
+    [Trait("Requirement", "DATA-009")]
+    public void Keeping_the_edits_writes_them_over_the_edited_Rig_file()
+    {
+        var model = Create();
+        var editor = model.Settings.RigEditor;
+        var focal = RigFile.Load(_data.Folder, "main").Scope.FocalLengthMm;
+        editor.LightGain = "77";
+        EditRigFile(612);
+        model.Settings.SaveCommand.Execute(null);
+
+        editor.SyncChoice!.KeepMineCommand.Execute(null);
+
+        var rig = RigFile.Load(_data.Folder, "main");
+        Assert.Equal((focal, (int?)77), (rig.Scope.FocalLengthMm, rig.Light?.Gain));
+        Assert.False(editor.HasSyncChoice);
+        Assert.False(model.Settings.HasChanges);
+
+        editor.LightGain = "78";                                                  // the app's own save is not an edit from outside
+        model.Settings.SaveCommand.Execute(null);
+        Assert.False(editor.HasSyncChoice);
+        Assert.Equal(78, RigFile.Load(_data.Folder, "main").Light?.Gain);
+    }
+
+    [Fact]
+    [Trait("Requirement", "DATA-009")]
+    public void Taking_a_Rig_file_that_cannot_be_read_says_why_and_keeps_asking()
+    {
+        var model = Create();
+        var editor = model.Settings.RigEditor;
+        editor.LightGain = "77";
+        EditRigFile(-5);
+        model.Settings.SaveCommand.Execute(null);
+
+        editor.SyncChoice!.TakeTheirsCommand.Execute(null);
+        Assert.Contains("main.json", Assert.Single(model.Settings.SaveResults).Text);
+        Assert.Equal("77", editor.LightGain);
+
+        model.Settings.SaveCommand.Execute(null);
+        Assert.True(editor.HasSyncChoice);
+        Assert.Contains("-5", File.ReadAllText(RigPath));
+    }
+
+    /// <summary>A Save of the Rig never writes a part file that exists, so a part edited outside is shown again but does not raise the question.</summary>
+    [Fact]
+    [Trait("Requirement", "DATA-009")]
+    public void A_part_file_edited_outside_the_app_is_shown_again_and_does_not_hold_up_a_Save_of_the_Rig()
+    {
+        WriteScopePart(500);
+        var model = Create();
+        var editor = model.Settings.RigEditor;
+        Assert.Equal("500", editor.FocalLength);
+
+        WriteScopePart(612);
+        model.Settings.SelectedTab = "Rigs";
+        Assert.Equal("612", editor.FocalLength);
+
+        editor.LightGain = "77";
+        WriteScopePart(613);
+        model.Settings.SaveCommand.Execute(null);
+
+        Assert.False(editor.HasSyncChoice);
+        var rig = RigFile.Load(_data.Folder, "main");
+        Assert.Equal((613.0, (int?)77), (rig.Scope.FocalLengthMm, rig.Light?.Gain));
+    }
 }

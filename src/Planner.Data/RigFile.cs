@@ -52,6 +52,10 @@ public static class RigFile
         ["lightpollution"] = FilterRole.LightPollution, ["uvircut"] = FilterRole.UvIrCut, ["other"] = FilterRole.Other,
     };
 
+    /// <summary>Throws when the Rig's file was written by a newer Asterly, which this one never writes over (SYNC-013).</summary>
+    public static void RefuseNewer(string dataFolder, string name) =>
+        SchemaVersion.KeepNewer(Path.Combine(dataFolder, "rigs", name + ".json"));
+
     /// <summary>Reads &lt;dataFolder&gt;/rigs/&lt;name&gt;.json.</summary>
     public static Rig Load(string dataFolder, string name)
     {

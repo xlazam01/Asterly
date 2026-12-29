@@ -18,6 +18,28 @@ public sealed class EditorSyncChoice
         TakeTheirsCommand = new ParameterCommand(_ => takeTheirs());
     }
 
+    private EditorSyncChoice(string what, Action keepMine, Action takeTheirs)
+        : this(what, null, keepMine, takeTheirs)
+    {
+        IsFromSync = false;
+        Heading = $"The file of {what} was changed outside Settings while you edited it here. Choose the version to keep; the other is not kept.";
+        TheirsText = "the values in the file now";
+    }
+
+    /// <summary>The same question for a file changed on this computer outside Settings, for example in a text editor.</summary>
+    public static EditorSyncChoice ForFile(string what, Action keepMine, Action takeTheirs) => new(what, keepMine, takeTheirs);
+
+    /// <summary>A sync brought the other version in; false when the file was changed on this computer.</summary>
+    public bool IsFromSync { get; } = true;
+
+    public string MineLabel => IsFromSync ? "This computer: " : "Settings: ";
+
+    public string TheirsLabel => IsFromSync ? "The repo: " : "The file: ";
+
+    public string KeepMineText => IsFromSync ? "Keep this computer's" : "Keep my edits";
+
+    public string TakeTheirsText => IsFromSync ? "Take the repo's" : "Take the file's";
+
     /// <summary>"Rig main", "Site home".</summary>
     public string What { get; }
 

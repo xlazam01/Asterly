@@ -866,6 +866,8 @@
                     </DataTemplate>
                   </ItemsControl.ItemTemplate>
                 </ItemsControl>
+                <Button x:Name="ExportGoToNightButton" Classes="primary" Content="{Binding NextGoodNightText}" Command="{Binding GoToNextGoodNightCommand}"
+                        IsVisible="{Binding ShowExportGoToNight}" HorizontalAlignment="Left" />
                 <!-- #486: shown when only the chosen template stands in the way. -->
                 <Button x:Name="UseSimpleTemplateButton" Content="Use Asterly's simple template" Command="{Binding UseSimpleTemplateCommand}"
                         IsVisible="{Binding CanUseSimpleTemplate}" />
@@ -914,7 +916,7 @@
               </StackPanel>
             </Border>
             <!-- #486: the target's values for a program or a smart telescope no file is written for. -->
-            <ctl:CollapsibleCard CardId="export.target" Title="Target values" IsVisible="{Binding TargetValues, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <ctl:CollapsibleCard CardId="export.target" Title="Target values" When="{Binding TargetValues, Converter={x:Static ObjectConverters.IsNotNull}}">
               <StackPanel Spacing="8">
                 <ItemsControl x:Name="TargetValueRows" ItemsSource="{Binding TargetValues}">
                   <ItemsControl.ItemTemplate>

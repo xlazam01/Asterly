@@ -410,7 +410,7 @@ public sealed class SiteEditorViewModel : ViewModelBase, IProfileEditor
     private IReadOnlyList<LightDomeRow> _lightDomes = Array.Empty<LightDomeRow>();
     private readonly ICredentialStore? _credentials;
     private IReadOnlyList<SiteDeviceRow> _devices;
-    private string? _loadedPrint, _loadedHorizons;
+    private string? _loadedPrint, _loadedHorizons, _loadedFiles;
 
     /// <param name="saved">Called with the Site's name after a save, so the rest of the app can look again.</param>
     /// <param name="initial">The Site to show first: the one in use; the first file when null.</param>
@@ -488,9 +488,31 @@ public sealed class SiteEditorViewModel : ViewModelBase, IProfileEditor
         SyncChoice = new EditorSyncChoice($"Site {name}", lastChange(files.First(f => f.Equals($"sites/{name}.json", StringComparison.OrdinalIgnoreCase) || f.Equals($"horizons/{name}.json", StringComparison.OrdinalIgnoreCase))), KeepMine, TakeTheirs);
     }
 
+    /// <summary>Reads the Site again when its files were changed outside Settings; a form with unsaved edits stays, and Save asks.</summary>
+    public void ReloadIfChanged()
+    {
+        if (_selected is { } name && !IsDirty && FilesText(name) != _loadedFiles)
+            Load(name);
+    }
+
+    /// <summary>The Site's file and its horizons as they are on the disk, to see a change made outside Settings; null when one cannot be read.</summary>
+    private string? FilesText(string name)
+    {
+        try
+        {
+            return string.Join("\n", new[] { "sites", "horizons" }.Select(folder => Path.Combine(_dataFolder, folder, name + ".json"))
+                .Select(path => File.Exists(path) ? File.ReadAllText(path) : ""));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
     private void KeepMine()
     {
         SyncChoice = null;
+        _loadedFiles = _selected is { } name ? FilesText(name) : null;   // the other version was seen and turned down
         _loadedHorizons = "\0";                           // the whole version is kept: the horizons too, even when unchanged here
         Save();
         SyncPicked?.Invoke();
@@ -499,8 +521,11 @@ public sealed class SiteEditorViewModel : ViewModelBase, IProfileEditor
     private void TakeTheirs()
     {
         var name = _selected;
+        var fromSync = _syncChoice?.IsFromSync ?? true;
         Load(name);
-        Message = $"Took the other computer's version of Site {name}; your unsaved edits were dropped.";
+        Message = fromSync
+            ? $"Took the other computer's version of Site {name}; your unsaved edits were dropped."
+            : $"Took the file of Site {name}; your unsaved edits were dropped.";
         SyncPicked?.Invoke();
     }
 
@@ -817,6 +842,7 @@ public sealed class SiteEditorViewModel : ViewModelBase, IProfileEditor
             return;
 
         Landscape = null;
+        _loadedFiles = FilesText(name);
         try
         {
             var site = SiteFile.Parse(File.ReadAllText(Path.Combine(_dataFolder, "sites", name + ".json")));
@@ -958,7 +984,14 @@ public sealed class SiteEditorViewModel : ViewModelBase, IProfileEditor
     {
         if (_syncChoice is { } choice)
         {
-            Message = $"Nothing was saved: {choice.What} was changed on another computer since you opened it; choose a version on the Sites tab.";
+            Message = $"Nothing was saved: {choice.What} was changed {(choice.IsFromSync ? "on another computer" : "outside Settings")} since you opened it; choose a version on the Sites tab.";
+            return;
+        }
+
+        if (!_isNew && _selected is { } open && FilesText(open) != _loadedFiles)
+        {
+            SyncChoice = EditorSyncChoice.ForFile($"Site {open}", KeepMine, TakeTheirs);
+            Message = $"Nothing was saved: Site {open} was changed outside Settings since you opened it; choose a version on the Sites tab.";
             return;
         }
 

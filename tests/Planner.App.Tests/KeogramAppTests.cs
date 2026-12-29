@@ -341,6 +341,16 @@ public sealed class KeogramAppTests : IDisposable
         Assert.False(model.ShowPickPane);                                   // no empty score boxes or Pro table
         Assert.False(model.HasCurrentTarget);
 
+        // Export says why it is off and has the same way out; no values to copy without a target.
+        model.SelectedStage = model.Stages[4];
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal("Cannot export", model.ExportPreview!.SignalText);
+        Assert.Equal(new[] { "No target can be imaged on this night." }, model.ExportPreview.Problems);
+        Assert.False(model.CanExport);
+        Assert.Null(model.ExportLanes);
+        Assert.True(window.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "ExportGoToNightButton").IsEffectivelyVisible);
+        Assert.DoesNotContain(window.GetVisualDescendants().OfType<Button>(), b => b.Name == "CopyTargetButton" && b.IsEffectivelyVisible);
+
         model.GoToNextGoodNightCommand.Execute(null);
         await model.GoToNextGoodNightCommand.WaitAsync();
         Dispatcher.UIThread.RunJobs();
@@ -348,6 +358,7 @@ public sealed class KeogramAppTests : IDisposable
         Assert.Equal(22, model.SelectedDate!.Value.Day);
         Assert.NotEmpty(model.Picks!.Rows);
         Assert.False(model.HasNextGoodNight);
+        Assert.False(model.ShowExportGoToNight);
     }
 
     [AvaloniaFact]

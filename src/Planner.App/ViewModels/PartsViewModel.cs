@@ -108,7 +108,7 @@ public sealed class PartsViewModel : ViewModelBase, IProfileEditor
     private bool _isNew;
     private string? _message;
     private string _name = "";
-    private string? _loadedPrint;
+    private string? _loadedPrint, _loadedFile;
     private IReadOnlyList<PartFieldRow> _fields = Array.Empty<PartFieldRow>();
     private IReadOnlyList<FilterEditRow> _filters = Array.Empty<FilterEditRow>();
     private readonly PartsCatalogue _catalogue;
@@ -156,6 +156,55 @@ public sealed class PartsViewModel : ViewModelBase, IProfileEditor
     }
 
     public string Tab => "Parts";
+
+    private EditorSyncChoice? _syncChoice;
+
+    /// <summary>Set while the part's file was changed outside Settings under unsaved edits: Save waits for the pick, as on the Rigs tab.</summary>
+    public EditorSyncChoice? SyncChoice { get => _syncChoice; private set { if (Set(ref _syncChoice, value)) Raise(nameof(HasSyncChoice)); } }
+
+    public bool HasSyncChoice => _syncChoice is not null;
+
+    /// <summary>Raised after the user picked a version, so the Save bar reports it.</summary>
+    public event Action? SyncPicked;
+
+    /// <summary>Reads the part again when its file was changed outside Settings; a form with unsaved edits stays, and Save asks.</summary>
+    public void ReloadIfChanged()
+    {
+        if (_selected is { } file && !IsDirty && TextOnDisk(file) != _loadedFile)
+            Load(file);
+    }
+
+    /// <summary>The part's file as it is on the disk, to see a change made outside Settings; null when it cannot be read.</summary>
+    private string? TextOnDisk(string file)
+    {
+        try
+        {
+            return EquipmentLibrary.ReadText(_dataFolder, _kind, file) ?? "";
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
+    private string What(string file) => $"{KindTitle.ToLowerInvariant()} part {file}";
+
+    private void KeepMine()
+    {
+        SyncChoice = null;
+        _loadedFile = _selected is { } file ? TextOnDisk(file) : null;   // the other version was seen and turned down
+        Save();
+        SyncPicked?.Invoke();
+    }
+
+    private void TakeTheirs()
+    {
+        var file = _selected;
+        Load(file);
+        // A file that cannot be read leaves the edits in the form, and the loader's message says why.
+        Message ??= $"Took the file of the {What(file!)}; your unsaved edits were dropped.";
+        SyncPicked?.Invoke();
+    }
 
     public IReadOnlyList<PartTab> CategoryTabs { get; }
 
@@ -406,6 +455,7 @@ public sealed class PartsViewModel : ViewModelBase, IProfileEditor
         }
 
         var data = _catalogue.ToPart(entry, _kind);
+        SyncChoice = null;
         IsNew = true;
         _selected = null;
         Raise(nameof(Selected));
@@ -483,6 +533,7 @@ public sealed class PartsViewModel : ViewModelBase, IProfileEditor
 
     private void Load(string? file)
     {
+        SyncChoice = null;
         IsNew = false;
         _selected = file;
         Raise(nameof(Selected));
@@ -497,10 +548,12 @@ public sealed class PartsViewModel : ViewModelBase, IProfileEditor
             return;
         }
 
+        var text = TextOnDisk(file);
         try
         {
             Show(PartFile.Read(_dataFolder, _kind, file));
             _loadedPrint = Print();
+            _loadedFile = text;
             Message = null;
         }
         catch (DataFileException ex)
@@ -513,6 +566,7 @@ public sealed class PartsViewModel : ViewModelBase, IProfileEditor
 
     private void StartNew()
     {
+        SyncChoice = null;
         IsNew = true;
         _selected = null;
         Raise(nameof(Selected));
@@ -540,6 +594,23 @@ public sealed class PartsViewModel : ViewModelBase, IProfileEditor
         if (_isNew && file.Length == 0)
         {
             Message = "Nothing was saved: the name is empty; the part is kept under it.";
+            return;
+        }
+
+        if (!_isNew && (_syncChoice is not null || TextOnDisk(file) != _loadedFile))
+        {
+            try
+            {
+                EquipmentLibrary.RefuseNewer(_dataFolder, _kind, file);         // neither version could be saved: the reason is said, not asked about
+            }
+            catch (DataFileException ex)
+            {
+                Message = "Nothing was saved: " + ex.Message;
+                return;
+            }
+
+            SyncChoice ??= EditorSyncChoice.ForFile(What(file), KeepMine, TakeTheirs);
+            Message = $"Nothing was saved: the {What(file)} was changed outside Settings since you opened it; choose a version on the Parts tab.";
             return;
         }
 

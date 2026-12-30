@@ -276,4 +276,122 @@ public sealed class TesterGuideAppTests : IDisposable
         var rig = RigFile.Load(_data.Folder, "main");
         Assert.Equal((613.0, (int?)77), (rig.Scope.FocalLengthMm, rig.Light?.Gain));
     }
+
+    // ---- a part file edited outside Settings ------------------------------------------------------------------------
+
+    private static PartFieldRow FocalLength(PartsViewModel parts) => parts.Fields.Single(f => f.Field.Key == "focalLengthMm");
+
+    private double FiledFocalLength => RigFile.Load(_data.Folder, "main").Scope.FocalLengthMm;
+
+    [Fact]
+    [Trait("Requirement", "DATA-009")]
+    public void The_Parts_tab_reads_a_file_edited_outside_the_app_again()
+    {
+        WriteScopePart(500);
+        var model = Create();
+        var parts = model.Settings.Parts;
+        Assert.Equal(("tube", "500"), (parts.Selected, FocalLength(parts).Value));
+
+        WriteScopePart(612);
+        model.IsSettingsOpen = true;
+        Assert.Equal("612", FocalLength(parts).Value);
+
+        WriteScopePart(613);
+        model.Settings.SelectedTab = "Parts";
+        Assert.Equal("613", FocalLength(parts).Value);
+        Assert.False(model.Settings.HasChanges);
+    }
+
+    [AvaloniaFact]
+    [Trait("Requirement", "DATA-009")]
+    public async Task Save_asks_on_the_open_page_before_it_writes_over_a_part_file_edited_outside_the_app()
+    {
+        WriteScopePart(500);
+        var model = Create();
+        var window = new Planner.App.Views.MainWindow { DataContext = model, Width = 1440, Height = 1300 };
+        window.Show();
+        await model.RefreshAsync();
+        model.IsSettingsOpen = true;
+        model.Settings.SelectedTab = "Parts";
+        Settle();
+        var parts = model.Settings.Parts;
+        parts.Name = "Tube two";
+        WriteScopePart(612);
+
+        model.Settings.SaveCommand.Execute(null);
+        Settle();
+
+        Assert.Equal(612, FiledFocalLength);                                      // nothing was written
+        Assert.StartsWith("Parts: not saved. ", Assert.Single(model.Settings.SaveResults).Text);
+        Assert.Contains("telescope part tube was changed outside Settings", parts.SyncChoice!.Heading);
+        Assert.Equal("Tube two", parts.Name);
+        var take = window.GetVisualDescendants().OfType<Button>().Single(b => b.IsEffectivelyVisible && b.Content as string == "Take the file's");
+
+        take.Command!.Execute(null);
+        Settle();
+        Assert.Equal(("Tube", "612"), (parts.Name, FocalLength(parts).Value));
+        Assert.False(parts.HasSyncChoice);
+        Assert.False(model.Settings.HasChanges);
+        window.Close();
+    }
+
+    [Fact]
+    [Trait("Requirement", "DATA-009")]
+    public void Keeping_the_edits_writes_them_over_the_edited_part_file()
+    {
+        WriteScopePart(500);
+        var model = Create();
+        var parts = model.Settings.Parts;
+        FocalLength(parts).Value = "550";
+        WriteScopePart(612);
+        model.Settings.SaveCommand.Execute(null);
+
+        parts.SyncChoice!.KeepMineCommand.Execute(null);
+        Assert.Equal(550, FiledFocalLength);
+        Assert.False(parts.HasSyncChoice);
+        Assert.False(model.Settings.HasChanges);
+
+        FocalLength(parts).Value = "560";                                         // the app's own save is not an edit from outside
+        model.Settings.SaveCommand.Execute(null);
+        Assert.False(parts.HasSyncChoice);
+        Assert.Equal(560, FiledFocalLength);
+    }
+
+    [Fact]
+    [Trait("Requirement", "DATA-009")]
+    public void Taking_a_part_file_that_cannot_be_read_says_why_and_keeps_asking()
+    {
+        WriteScopePart(500);
+        var model = Create();
+        var parts = model.Settings.Parts;
+        FocalLength(parts).Value = "550";
+        WriteScopePart(-5);
+        model.Settings.SaveCommand.Execute(null);
+
+        parts.SyncChoice!.TakeTheirsCommand.Execute(null);
+        Assert.Contains("tube.json", Assert.Single(model.Settings.SaveResults).Text);
+        Assert.Equal("550", FocalLength(parts).Value);
+
+        model.Settings.SaveCommand.Execute(null);
+        Assert.True(parts.HasSyncChoice);
+        Assert.Contains("-5", File.ReadAllText(ScopePartPath));
+    }
+
+    [Fact]
+    [Trait("Requirement", "SYNC-013")]
+    public void A_part_written_by_a_newer_Asterly_is_not_saved_over_and_the_editor_says_why()
+    {
+        WriteScopePart(500);
+        var model = Create();
+        var parts = model.Settings.Parts;
+        FocalLength(parts).Value = "550";
+        var newer = File.ReadAllText(ScopePartPath).Replace("\"schemaVersion\": 1", "\"schemaVersion\": 99");
+        File.WriteAllText(ScopePartPath, newer);
+
+        model.Settings.SaveCommand.Execute(null);
+
+        Assert.Contains("written by a newer Asterly, update this computer", Assert.Single(model.Settings.SaveResults).Text);
+        Assert.False(parts.HasSyncChoice);
+        Assert.Equal(newer, File.ReadAllText(ScopePartPath));
+    }
 }

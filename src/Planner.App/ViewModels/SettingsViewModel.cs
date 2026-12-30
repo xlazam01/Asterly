@@ -239,6 +239,7 @@ public sealed class SettingsViewModel : ViewModelBase
                 Raise(nameof(EditedRigIsDefault));
         };
         // A version picked after a sync changed an editor's file (SYNC-025) is reported in the Save bar like a Save (#323).
+        partsEditor.SyncPicked += () => ReportPick(partsEditor);
         rigEditor.SyncPicked += () => ReportPick(rigEditor);
         siteEditor.SyncPicked += () => ReportPick(siteEditor);
         siteEditor.PropertyChanged += (_, e) =>
@@ -261,6 +262,7 @@ public sealed class SettingsViewModel : ViewModelBase
     {
         SiteEditor.ReloadIfChanged();                      // a file edited outside the app (F5) is not shown with its old values
         RigEditor.ReloadIfChanged();
+        Parts.ReloadIfChanged();
         if (site is not null && !SiteEditor.IsDirty && SiteEditor.Names.Contains(site) && SiteEditor.Selected != site)
             SiteEditor.Selected = site;
         if (rig is not null && !RigEditor.IsDirty && RigEditor.Names.Contains(rig) && RigEditor.Selected != rig)
@@ -308,6 +310,8 @@ public sealed class SettingsViewModel : ViewModelBase
                 SiteEditor.ReloadIfChanged();
             if (IsRigsTab)
                 RigEditor.ReloadIfChanged();
+            if (IsPartsTab)
+                Parts.ReloadIfChanged();
             Raise(nameof(IsLocationsTab));
             Raise(nameof(HasSaveAndReset));
         }

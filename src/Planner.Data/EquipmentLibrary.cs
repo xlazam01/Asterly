@@ -52,6 +52,9 @@ public static class EquipmentLibrary
             : Directory.EnumerateFiles(folder, "*.json").Select(p => Path.GetFileNameWithoutExtension(p)!).OrderBy(n => n, StringComparer.Ordinal).ToList();
     }
 
+    /// <summary>Throws when the part's file was written by a newer Asterly, which this one never writes over (SYNC-013).</summary>
+    public static void RefuseNewer(string dataFolder, PartKind kind, string part) => SchemaVersion.KeepNewer(PathOf(dataFolder, kind, part));
+
     /// <summary>The text of a part file, or null when there is none.</summary>
     public static string? ReadText(string dataFolder, PartKind kind, string part) =>
         RigFile.IsValidName(part) && File.Exists(PathOf(dataFolder, kind, part)) ? File.ReadAllText(PathOf(dataFolder, kind, part)) : null;

@@ -174,8 +174,9 @@ How the app part behaves where the list above leaves a choice (`src/Planner.App/
   editor `sites/<name>.json` and `horizons/<name>.json`. A Save then answers in the Save bar "Rigs: not saved. Rig main was changed
   on another computer since you opened it; choose a version on the Rigs tab.", and the tab shows both versions with "Keep this
   computer's" and "Take the repo's". Keeping this computer's writes the whole form (for a Site, its horizons too) as a new change;
-  taking the repo's shows the file and drops the edits. Either result is reported in the Save bar. Part files a Rig uses and
-  Projects (edited in place) are not covered.
+  taking the repo's shows the file and drops the edits. Either result is reported in the Save bar. The Parts
+  editor does not hear the sync; it compares the part's file with what it opened, so its Save asks too, in the words for a file changed
+  outside Settings (docs/settings.md). Projects (edited in place) are not covered.
 - The signed-in account (its number, login and name) and the repo's name are kept in `app-settings.json`. No token is.
 - Sign out removes the login from the store and keeps the folder and its link to the repo. A later sign-in that is granted the
   same repo carries on without asking.

@@ -328,6 +328,7 @@
       </StackPanel>
       <StackPanel x:Name="PartsSettings" Spacing="10" IsVisible="{Binding IsPartsTab}">
         <TextBlock Text="Each piece of equipment is a file in the equipment folder of the data folder, typed once. A Rig only picks parts, and a part used by several Rigs is one file: a change to it changes every Rig that uses it, and each Rig marks the parts it shares. The telescope, camera and filter set shape the optical path; the rest is optional." TextWrapping="Wrap" Opacity="{DynamicResource AsterlySecondaryStrongOpacity}" />
+        <ContentControl x:Name="PartSyncChoice" Content="{Binding Parts.SyncChoice}" IsVisible="{Binding Parts.HasSyncChoice}" />
         <views:PartsView DataContext="{Binding Parts}" />
       </StackPanel>
       <StackPanel x:Name="RigsSettings" Spacing="10" IsVisible="{Binding IsRigsTab}">

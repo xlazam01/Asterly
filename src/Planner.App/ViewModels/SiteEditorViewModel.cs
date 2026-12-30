@@ -990,6 +990,16 @@ public sealed class SiteEditorViewModel : ViewModelBase, IProfileEditor
 
         if (!_isNew && _selected is { } open && FilesText(open) != _loadedFiles)
         {
+            try
+            {
+                SiteFile.RefuseNewer(_dataFolder, open);         // neither version could be saved: the reason is said, not asked about
+            }
+            catch (DataFileException ex)
+            {
+                Message = "Nothing was saved: " + ex.Message;
+                return;
+            }
+
             SyncChoice = EditorSyncChoice.ForFile($"Site {open}", KeepMine, TakeTheirs);
             Message = $"Nothing was saved: Site {open} was changed outside Settings since you opened it; choose a version on the Sites tab.";
             return;

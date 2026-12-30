@@ -67,6 +67,9 @@ The Rigs tab edits the Rig files in `rigs/` of the data folder directly (ticket 
 - Add filters from the station adds the filters the active station's wheel listed at its last check that the Rig does not have yet, matched by name or by its name on the station, ignoring case (only a NINA lists its wheel today). Their kind is not guessed: it must be chosen before the save. When the station has not listed its wheel the editor says how to connect it.
 - New Rig: its name becomes the file name (letters, digits, `-`, `_`) and may not take the name of an existing file. No rename and no delete in the app; the owner removes a file by hand.
 - Saving the Rig in use plans again; the Rig dropdowns list a new Rig without a restart.
+- A Rig file changed outside Settings (a text editor, for example) is read again when Settings or the Rigs tab opens. With unsaved edits
+  in the form, Save writes nothing and asks which version to keep: "Keep my edits" or "Take the file's". The Sites tab does the same. A
+  part file changed outside is shown again but raises no question, as saving a Rig never writes a part that exists.
 - Each filter may have a "Name on the station" (`stationName` in the file, #125, #340; `ninaName` before, still read and renamed on the next save) when the active station's filter wheel calls it something else. The export, the flats and the station filters check use that name; project goals keep the Rig's name. Empty means the same name.
 - Sites and their horizons have their own tab (see Sites below); the shape all profile editors share is docs/adr/0007.
 

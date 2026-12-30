@@ -21,6 +21,10 @@ public static class SiteFile
         return File.Exists(horizonPath) ? site with { Horizons = Read(horizonPath, HorizonFile.Parse) } : site;
     }
 
+    /// <summary>Throws when the Site's file was written by a newer Asterly, which this one never writes over (SYNC-013).</summary>
+    public static void RefuseNewer(string dataFolder, string name) =>
+        SchemaVersion.KeepNewer(Path.Combine(dataFolder, "sites", name + ".json"));
+
     /// <summary>A Site's file name is also its name: letters, digits, "-" and "_", so it cannot point out of the sites folder.</summary>
     public static bool IsValidName(string name) => RigFile.IsValidName(name);
 

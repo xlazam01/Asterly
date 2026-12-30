@@ -259,7 +259,8 @@ public sealed class SettingsViewModel : ViewModelBase
     /// </summary>
     public void ShowRailChoices(string? site, string? rig)
     {
-        SiteEditor.ReloadIfChanged();                      // a Site file edited outside the app (F5) is not shown with its old values
+        SiteEditor.ReloadIfChanged();                      // a file edited outside the app (F5) is not shown with its old values
+        RigEditor.ReloadIfChanged();
         if (site is not null && !SiteEditor.IsDirty && SiteEditor.Names.Contains(site) && SiteEditor.Selected != site)
             SiteEditor.Selected = site;
         if (rig is not null && !RigEditor.IsDirty && RigEditor.Names.Contains(rig) && RigEditor.Selected != rig)
@@ -305,6 +306,8 @@ public sealed class SettingsViewModel : ViewModelBase
             Raise(nameof(IsAboutTab));
             if (IsLocationsTab)
                 SiteEditor.ReloadIfChanged();
+            if (IsRigsTab)
+                RigEditor.ReloadIfChanged();
             Raise(nameof(IsLocationsTab));
             Raise(nameof(HasSaveAndReset));
         }

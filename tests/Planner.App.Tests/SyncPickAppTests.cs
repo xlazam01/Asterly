@@ -164,6 +164,27 @@ public sealed partial class SyncAppTests
 
         Assert.False(saved);
         Assert.Contains("written by a newer Asterly, update this computer", editor.Message);
+        Assert.False(editor.HasSyncChoice);
+        Assert.Equal(newer, File.ReadAllText(path));
+    }
+
+    [AvaloniaFact]
+    [Trait("Requirement", "SYNC-013")]
+    public async Task A_site_written_by_a_newer_Asterly_is_not_saved_over_and_the_editor_says_why()
+    {
+        var model = Create();
+        await model.RefreshAsync();
+        var editor = model.Settings.SiteEditor;
+        var path = Path.Combine(_data.Folder, "sites", "home.json");
+        var newer = File.ReadAllText(path).Replace("\"schemaVersion\": 1", "\"schemaVersion\": 99");
+        File.WriteAllText(path, newer);
+
+        editor.MinAltitude = "31";
+        var saved = editor.SaveNow();
+
+        Assert.False(saved);
+        Assert.Contains("written by a newer Asterly, update this computer", editor.Message);
+        Assert.False(editor.HasSyncChoice);
         Assert.Equal(newer, File.ReadAllText(path));
     }
 }

@@ -900,7 +900,7 @@ public sealed class RigEditorViewModel : ViewModelBase, IProfileEditor
     /// <summary>The form differs from the file it shows, or is a new Rig not yet saved (#129: the Settings Save bar shows it).</summary>
     public bool IsDirty => _isNew || (_selected is not null && _loadedPrint is not null && Print() != _loadedPrint);
 
-    private string? _loadedPrint;
+    private string? _loadedPrint, _loadedFile, _loadedParts;
 
     private string Print() => string.Join("|", new[]
     {
@@ -939,9 +939,43 @@ public sealed class RigEditorViewModel : ViewModelBase, IProfileEditor
         SyncChoice = new EditorSyncChoice($"Rig {name}", lastChange($"rigs/{name}.json"), KeepMine, TakeTheirs);
     }
 
+    /// <summary>Reads the Rig again when its file or a part it uses was changed outside Settings; a form with unsaved edits stays, and Save asks.</summary>
+    public void ReloadIfChanged()
+    {
+        if (_selected is { } name && !IsDirty && (RigText(name) != _loadedFile || PartsText(name) != _loadedParts))
+            Load(name);
+    }
+
+    /// <summary>The Rig's own file as it is on the disk, to see a change made outside Settings; null when it cannot be read.</summary>
+    private string? RigText(string name) => TextOf(() =>
+    {
+        var path = Path.Combine(_dataFolder, "rigs", name + ".json");
+        return File.Exists(path) ? File.ReadAllText(path) : "";
+    });
+
+    /// <summary>The part files the Rig refers to. Only the values shown depend on them: a Save of the Rig never writes a part that exists.</summary>
+    private string? PartsText(string name) => TextOf(() =>
+    {
+        var parts = RigFile.ReadParts(_dataFolder, name);
+        return string.Join("\n", Enum.GetValues<PartKind>().Select(k => parts.Of(k) is { } part ? EquipmentLibrary.ReadText(_dataFolder, k, part) : ""));
+    });
+
+    private static string? TextOf(Func<string> read)
+    {
+        try
+        {
+            return read();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
     private void KeepMine()
     {
         SyncChoice = null;
+        _loadedFile = _selected is { } name ? RigText(name) : null;   // the other version was seen and turned down
         Save();
         SyncPicked?.Invoke();
     }
@@ -949,8 +983,12 @@ public sealed class RigEditorViewModel : ViewModelBase, IProfileEditor
     private void TakeTheirs()
     {
         var name = _selected;
+        var fromSync = _syncChoice?.IsFromSync ?? true;
         Load(name);
-        Message = $"Took the other computer's version of Rig {name}; your unsaved edits were dropped.";
+        // A file that cannot be read leaves the edits in the form, and the loader's message says why.
+        Message ??= fromSync
+            ? $"Took the other computer's version of Rig {name}; your unsaved edits were dropped."
+            : $"Took the file of Rig {name}; your unsaved edits were dropped.";
         SyncPicked?.Invoke();
     }
 
@@ -988,6 +1026,7 @@ public sealed class RigEditorViewModel : ViewModelBase, IProfileEditor
         if (name is null)
             return;
 
+        var (file, partFiles) = (RigText(name), PartsText(name));
         try
         {
             var rig = RigFile.Load(_dataFolder, name);
@@ -1032,6 +1071,7 @@ public sealed class RigEditorViewModel : ViewModelBase, IProfileEditor
                 RaisePart(kind);
             RaiseShared();
             _loadedPrint = Print();
+            (_loadedFile, _loadedParts) = (file, partFiles);
             Raise(nameof(IsDirty));
             Raise(nameof(HasInlineSections));
             Message = null;
@@ -1130,7 +1170,24 @@ public sealed class RigEditorViewModel : ViewModelBase, IProfileEditor
     {
         if (_syncChoice is { } choice)
         {
-            Message = $"Nothing was saved: {choice.What} was changed on another computer since you opened it; choose a version on the Rigs tab.";
+            Message = $"Nothing was saved: {choice.What} was changed {(choice.IsFromSync ? "on another computer" : "outside Settings")} since you opened it; choose a version on the Rigs tab.";
+            return;
+        }
+
+        if (!_isNew && _selected is { } open && RigText(open) != _loadedFile)
+        {
+            try
+            {
+                RigFile.RefuseNewer(_dataFolder, open);         // neither version could be saved: the reason is said, not asked about
+            }
+            catch (DataFileException ex)
+            {
+                Message = "Nothing was saved: " + ex.Message;
+                return;
+            }
+
+            SyncChoice = EditorSyncChoice.ForFile($"Rig {open}", KeepMine, TakeTheirs);
+            Message = $"Nothing was saved: Rig {open} was changed outside Settings since you opened it; choose a version on the Rigs tab.";
             return;
         }
 

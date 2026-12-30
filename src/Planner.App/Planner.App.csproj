@@ -3,7 +3,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <!-- The version a published build carries (tools/publish.ps1 names the zip after it; Settings' diagnostics shows it). -->
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
